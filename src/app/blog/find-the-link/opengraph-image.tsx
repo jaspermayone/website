@@ -1,7 +1,9 @@
-import { generateOGImage } from "@/lib/og-image";
-import { getPageOGData } from "@/lib/og-utils";
+import { getPost } from "@/lib/blog";
+import { generatePostOGImage } from "@/lib/og-image";
 
-export const alt = "I got tired of commenting LINK | Jasper Mayone";
+const post = getPost("find-the-link");
+
+export const alt = `${post.title} | Jasper Mayone`;
 export const size = {
   width: 1200,
   height: 630,
@@ -9,5 +11,5 @@ export const size = {
 export const contentType = "image/png";
 
 export default async function Image() {
-  return generateOGImage(getPageOGData("/blog/find-the-link"));
+  return generatePostOGImage(post);
 }

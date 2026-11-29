@@ -1,5 +1,3 @@
-import { posts } from "@/lib/defs";
-
 export interface OGImageData {
   title: string;
   subtitle?: string;
@@ -126,15 +124,6 @@ export const getPageOGData = (path: string): OGImageData => {
       description: "Ways to support my work",
     },
   };
-
-  const post = posts.find((item) => `/blog/${item.slug}` === path);
-  if (post) {
-    return {
-      title: post.title,
-      subtitle: "Blog • Jasper Mayone",
-      description: post.description,
-    };
-  }
 
   const fallbackTitle = path
     .replace(/^\//, "")
