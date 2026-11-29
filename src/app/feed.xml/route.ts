@@ -1,10 +1,12 @@
 import { primaryEmail, siteUrl, slashPages } from "@/lib/defs";
+import { publishedPosts } from "@/lib/blog";
 import { Feed } from "feed";
 
 export async function GET() {
   const feed = new Feed({
     title: "Jasper Mayone",
-    description: "Personal website of Jasper Mayone - slash pages and updates",
+    description:
+      "Personal website of Jasper Mayone - blog posts, slash pages and updates",
     id: siteUrl,
     link: siteUrl,
     language: "en",
@@ -21,6 +23,24 @@ export async function GET() {
       email: primaryEmail,
       link: siteUrl,
     },
+  });
+
+  // Add blog posts as feed items, with their real dates
+  publishedPosts().forEach((post) => {
+    feed.addItem({
+      title: post.title,
+      id: `${siteUrl}/blog/${post.slug}`,
+      link: `${siteUrl}/blog/${post.slug}`,
+      description: post.description,
+      author: [
+        {
+          name: "Jasper Mayone",
+          email: primaryEmail,
+          link: siteUrl,
+        },
+      ],
+      date: new Date(`${post.date}T12:00:00Z`),
+    });
   });
 
   // Add slash pages as feed items

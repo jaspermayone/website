@@ -1,3 +1,5 @@
+import { posts } from "@/lib/defs";
+
 export interface OGImageData {
   title: string;
   subtitle?: string;
@@ -113,12 +115,26 @@ export const getPageOGData = (path: string): OGImageData => {
       subtitle: "Slash Pages",
       description: "All the slash pages on this site",
     },
+    "/blog": {
+      title: "Blog",
+      subtitle: "Things I Build",
+      description: "Short posts about projects, tools, and experiments",
+    },
     "/support-me": {
       title: "Support Me",
       subtitle: "Fuel the Projects",
       description: "Ways to support my work",
     },
   };
+
+  const post = posts.find((item) => `/blog/${item.slug}` === path);
+  if (post) {
+    return {
+      title: post.title,
+      subtitle: "Blog • Jasper Mayone",
+      description: post.description,
+    };
+  }
 
   const fallbackTitle = path
     .replace(/^\//, "")

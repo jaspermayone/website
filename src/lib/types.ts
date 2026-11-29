@@ -157,6 +157,15 @@ export interface RepoStats {
   error?: boolean;
 }
 
+export interface BlogPost {
+  slug: string; // route is /blog/<slug>
+  title: string;
+  description: string;
+  date: string; // YYYY-MM-DD
+  tags?: string[];
+  draft?: boolean; // a draft has a page but is not in the index or the feed
+}
+
 export interface SlashPage {
   slug: string;
   name: string;
