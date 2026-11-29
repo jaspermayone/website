@@ -50,8 +50,6 @@ export function getAge(): number {
 const pageRouteAliases: Record<string, string> = {
   home: "/",
   cv: "/to/cv",
-  gpg: "/keys/gpg",
-  ssh: "/keys/ssh",
 };
 
 export function pageHref(slug: string): string {
@@ -75,14 +73,47 @@ export function pageHref(slug: string): string {
   "colophon",
 */
 export const pages: PageItem[] = [
+  // The top nav shows the pages with showInNav, in "order". The /slashes page
+  // lists all pages, so the nav stays short.
   { text: "Home", slug: "home", showInNav: true, order: 1 },
-  { text: "CV", slug: "cv", showInNav: true, order: 2, group: "work" },
+  { text: "Blog", slug: "blog", showInNav: true, order: 2, group: "pages" },
   {
     text: "Portfolio",
     slug: "portfolio",
     showInNav: true,
     order: 3,
     group: "work",
+  },
+  { text: "Now", slug: "now", showInNav: true, order: 4, group: "pages" },
+  {
+    text: "Contact",
+    slug: "contact",
+    showInNav: true,
+    order: 5,
+    group: "identity",
+  },
+  {
+    text: "Slashes",
+    slug: "slashes",
+    showInNav: true,
+    order: 6,
+    group: "pages",
+  },
+  { text: "CV", slug: "cv", showInNav: false, order: 99, group: "work" },
+  { text: "Uses", slug: "uses", showInNav: false, order: 99, group: "pages" },
+  {
+    text: "Concerts",
+    slug: "concerts",
+    showInNav: false,
+    order: 99,
+    group: "pages",
+  },
+  {
+    text: "Events",
+    slug: "events",
+    showInNav: false,
+    order: 99,
+    group: "pages",
   },
   {
     text: "Verify",
@@ -92,40 +123,8 @@ export const pages: PageItem[] = [
     group: "identity",
   },
   {
-    text: "Contact",
-    slug: "contact",
-    showInNav: true,
-    order: 4,
-    group: "identity",
-  },
-  {
-    text: "GPG Keys",
-    slug: "gpg",
-    showInNav: false,
-    order: 99,
-    group: "identity",
-  },
-  {
-    text: "SSH Keys",
-    slug: "ssh",
-    showInNav: false,
-    order: 99,
-    group: "identity",
-  },
-  { text: "PFP", slug: "pfp", showInNav: false, order: 99, group: "identity" },
-  { text: "Now", slug: "now", showInNav: true, order: 5, group: "pages" },
-  { text: "Blog", slug: "blog", showInNav: true, order: 8, group: "pages" },
-  {
     text: "Panera",
     slug: "panera",
-    showInNav: false,
-    order: 99,
-    group: "pages",
-  },
-  { text: "Uses", slug: "uses", showInNav: true, order: 6, group: "pages" },
-  {
-    text: "Hardware",
-    slug: "hardware",
     showInNav: false,
     order: 99,
     group: "pages",
@@ -139,29 +138,8 @@ export const pages: PageItem[] = [
   },
   { text: "Green", slug: "green", showInNav: false, order: 99, group: "pages" },
   {
-    text: "Concerts",
-    slug: "concerts",
-    showInNav: true,
-    order: 7,
-    group: "pages",
-  },
-  {
     text: "Photos",
     slug: "photos",
-    showInNav: false,
-    order: 99,
-    group: "pages",
-  },
-  {
-    text: "Conferences",
-    slug: "conferences",
-    showInNav: false,
-    order: 99,
-    group: "pages",
-  },
-  {
-    text: "Hackathons",
-    slug: "hackathons",
     showInNav: false,
     order: 99,
     group: "pages",
@@ -196,13 +174,6 @@ export const pages: PageItem[] = [
   },
   { text: "Blank", slug: "blank", showInNav: false, order: 99, group: "pages" },
   { text: "Links", slug: "to", showInNav: false, order: 99, group: "pages" },
-  {
-    text: "Slashes",
-    slug: "slashes",
-    showInNav: false,
-    order: 99,
-    group: "pages",
-  },
   {
     text: "Support Me",
     slug: "support-me",
@@ -1268,6 +1239,16 @@ export const posts: BlogPost[] = [
 
 export const slashPages: SlashPage[] = [
   {
+    slug: "portfolio",
+    name: "Portfolio",
+    description: "Projects and work",
+  },
+  {
+    slug: "cv",
+    name: "CV",
+    description: "My resume",
+  },
+  {
     slug: "photos",
     name: "Photos",
     description: "A gallery of photos I've taken",
@@ -1285,12 +1266,7 @@ export const slashPages: SlashPage[] = [
   {
     slug: "uses",
     name: "Uses",
-    description: "Software and tools I use daily",
-  },
-  {
-    slug: "hardware",
-    name: "Hardware",
-    description: "My tech setup and devices",
+    description: "Software, tools, and hardware I use daily",
   },
   {
     slug: "elsewhere",
@@ -1314,14 +1290,10 @@ export const slashPages: SlashPage[] = [
     description: "Live shows I've attended",
   },
   {
-    slug: "conferences",
-    name: "Conferences",
-    description: "Conferences I've attended and worked",
-  },
-  {
-    slug: "hackathons",
-    name: "Hackathons",
-    description: "Hackathons I've attended, worked, and organized",
+    slug: "events",
+    name: "Events",
+    description:
+      "Conferences and hackathons I've attended, worked, and organized",
   },
   {
     slug: "open-source",
@@ -1341,27 +1313,17 @@ export const slashPages: SlashPage[] = [
   {
     slug: "contact",
     name: "Contact",
-    description: "Ways to reach me",
-  },
-  {
-    slug: "keys",
-    name: "Keys",
-    description: "My GPG and SSH public keys",
+    description: "Ways to reach me, and my profile photos",
   },
   {
     slug: "verify",
     name: "Verify",
-    description: "Verify my identity and cryptographic signatures",
+    description: "Verify my identity, with my GPG and SSH public keys",
   },
   {
     slug: "panera",
     name: "Panera",
     description: "My go-to Panera Bread order",
-  },
-  {
-    slug: "pfp",
-    name: "PFP",
-    description: "My profile picture",
   },
   {
     slug: "to",

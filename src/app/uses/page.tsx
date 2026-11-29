@@ -1,4 +1,5 @@
 import FOOTER from "@/components/FOOTER";
+import HardwareSection from "@/components/HardwareSection";
 import MENU from "@/components/MENU";
 import { tools } from "@/lib/defs";
 import { Metadata } from "next";
@@ -8,10 +9,12 @@ import { safeJsonLd } from "@/lib/jsonld";
 export const metadata: Metadata = {
   title: "Uses",
   description:
-    "Tools and software I use daily for development, productivity, and creative work - from code editors to project management apps.",
+    "Tools, software, and hardware I use daily for development, productivity, and creative work - from code editors to my computers and devices.",
   keywords: [
     "tools",
     "software",
+    "hardware",
+    "tech setup",
     "development setup",
     "productivity apps",
     "jasper mayone tools",
@@ -30,7 +33,7 @@ const usesPageSchema = {
       url: "https://jaspermayone.com/uses",
       name: "Uses - Jasper Mayone",
       description:
-        "Tools and software I use daily for development, productivity, and creative work - from code editors to project management apps.",
+        "Tools, software, and hardware I use daily for development, productivity, and creative work - from code editors to my computers and devices.",
       isPartOf: {
         "@id": "https://jaspermayone.com/#website",
       },
@@ -115,6 +118,8 @@ export default function Uses() {
                 </div>
               ))}
             </div>
+
+            <HardwareSection />
           </div>
         </main>
         <FOOTER />

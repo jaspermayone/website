@@ -230,6 +230,43 @@ const nextConfig = {
         destination: "/elsewhere",
         permanent: true,
       },
+      // Pages that are now sections of other pages. These are temporary (307)
+      // so that a merge can be reversed without a cached permanent redirect.
+      {
+        source: "/conferences",
+        destination: "/events#conferences",
+        permanent: false,
+      },
+      {
+        source: "/hackathons",
+        destination: "/events#hackathons",
+        permanent: false,
+      },
+      {
+        source: "/hardware",
+        destination: "/uses#hardware",
+        permanent: false,
+      },
+      {
+        source: "/pfp",
+        destination: "/contact#pfp",
+        permanent: false,
+      },
+      {
+        source: "/keys",
+        destination: "/verify#keys",
+        permanent: false,
+      },
+      {
+        source: "/gpg",
+        destination: "/keys/gpg",
+        permanent: false,
+      },
+      {
+        source: "/ssh",
+        destination: "/keys/ssh",
+        permanent: false,
+      },
       {
         source: "/opengraph-image.png",
         destination: "/opengraph-image",

@@ -1,5 +1,6 @@
 import FOOTER from "@/components/FOOTER";
 import MENU from "@/components/MENU";
+import ProfilePhotos, { profilePhotos } from "@/components/ProfilePhotos";
 import { Metadata } from "next";
 import ExternalLink from "@/components/ExternalLink";
 import { Link } from "next-view-transitions";
@@ -56,6 +57,22 @@ const contactPageSchema = {
           },
         ],
       },
+    },
+    {
+      "@type": "ImageGallery",
+      "@id": "https://jaspermayone.com/contact#pfp",
+      name: "Jasper Mayone Profile Photos",
+      description:
+        "A collection of profile photos used by Jasper Mayone over the years",
+      author: {
+        "@id": "https://jaspermayone.com/#person",
+      },
+      image: profilePhotos.map((photo, index) => ({
+        "@type": "ImageObject",
+        name: photo.name,
+        contentUrl: `https://jaspermayone.com${photo.src}`,
+        position: index + 1,
+      })),
     },
     {
       "@type": "FAQPage",
@@ -137,6 +154,8 @@ export default function Contact() {
                 .
               </p>
             </div>
+
+            <ProfilePhotos />
           </div>
         </main>
         <FOOTER />
