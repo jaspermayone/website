@@ -8,6 +8,7 @@ import {
 } from "react-icons/si";
 import {
   Appearance,
+  BlogPost,
   Conference,
   Domain,
   Friend,
@@ -113,6 +114,7 @@ export const pages: PageItem[] = [
   },
   { text: "PFP", slug: "pfp", showInNav: false, order: 99, group: "identity" },
   { text: "Now", slug: "now", showInNav: true, order: 5, group: "pages" },
+  { text: "Blog", slug: "blog", showInNav: true, order: 8, group: "pages" },
   {
     text: "Panera",
     slug: "panera",
@@ -1252,6 +1254,18 @@ export const hostedServices: HostedService[] = [
 
 // Slash pages - top-level URL pages that may be of interest
 // Inspired by https://slashpages.net/
+// Blog posts. Each post also needs a page at src/app/blog/<slug>/page.tsx.
+export const posts: BlogPost[] = [
+  {
+    slug: "find-the-link",
+    title: "I got tired of commenting LINK",
+    description:
+      'A small agent skill that finds the thing behind a "comment LINK and I\'ll DM you" post, without the comment.',
+    date: "2026-11-29",
+    tags: ["skills", "claude", "tools"],
+  },
+];
+
 export const slashPages: SlashPage[] = [
   {
     slug: "photos",
@@ -1262,6 +1276,11 @@ export const slashPages: SlashPage[] = [
     slug: "now",
     name: "Now",
     description: "What I'm currently up to - auto-updating status",
+  },
+  {
+    slug: "blog",
+    name: "Blog",
+    description: "Short posts about things I build",
   },
   {
     slug: "uses",

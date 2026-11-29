@@ -756,6 +756,15 @@ When adding tests:
    ```
 4. Page automatically appears in navigation if `showInNav: true`
 
+### Adding a Blog Post
+
+1. Add an entry to the `posts` array in `/src/lib/defs.ts` (`slug`, `title`, `description`, `date` as `YYYY-MM-DD`, optional `tags`). Set `draft: true` to keep the post out of the index and the feed.
+2. Create `/src/app/blog/[slug]/page.tsx`. Export `metadata = postMetadata(slug)` and wrap the content in `<PostLayout slug={slug}>`.
+3. Copy `opengraph-image.tsx` from an existing post and change the slug. It calls `generatePostOGImage`, which makes the image from the title, description and date of the post.
+4. Use `Figure` for a graphic with a caption. Keep a post's own graphics in the post's folder.
+
+The index (`/blog`), the blog feeds (`/blog/feed.xml` for Atom, `/blog/rss.xml` for RSS 2.0), the site feed (`/feed.xml`) and the OG image read the `posts` array. No other change is necessary.
+
 ### Adding a New Redirect
 
 **For external link with tracking:**
