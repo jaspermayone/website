@@ -38,7 +38,13 @@ export function postMetadata(slug: string): Metadata {
     title: post.title,
     description: post.description,
     keywords: post.tags,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: {
+        "application/atom+xml": `${siteUrl}/blog/feed.xml`,
+        "application/rss+xml": `${siteUrl}/blog/rss.xml`,
+      },
+    },
     openGraph: {
       type: "article",
       url,

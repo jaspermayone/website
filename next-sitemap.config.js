@@ -3,7 +3,14 @@ module.exports = {
   siteUrl: process.env.SITE_URL || "https://jaspermayone.com",
   generateRobotsTxt: false, // Using Next.js native robots.ts instead
   generateIndexSitemap: true,
-  exclude: ["/icon.png", "/robots.txt", "/blank", "/api/*"],
+  exclude: [
+    "/icon.png",
+    "/robots.txt",
+    "/blank",
+    "/api/*",
+    "/blog/feed.xml",
+    "/blog/rss.xml",
+  ],
   priority: 0.7,
   changefreq: "weekly",
   // Dynamically rendered routes are absent from the prerender manifest and

@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://jaspermayone.com/blog",
     types: {
-      "application/atom+xml": "https://jaspermayone.com/feed.xml",
+      "application/atom+xml": "https://jaspermayone.com/blog/feed.xml",
+      "application/rss+xml": "https://jaspermayone.com/blog/rss.xml",
     },
   },
 };
@@ -58,10 +59,14 @@ export default function Blog() {
               <p className="text-lg text-zinc-600 dark:text-zinc-300">
                 Short posts about things I build, break, and figure out. There
                 is a{" "}
-                <a href="/feed.xml" className="lnk">
+                <a href="/blog/feed.xml" className="lnk">
                   feed
                 </a>{" "}
-                too.
+                too (or{" "}
+                <a href="/blog/rss.xml" className="lnk">
+                  RSS
+                </a>
+                ).
               </p>
             </div>
 

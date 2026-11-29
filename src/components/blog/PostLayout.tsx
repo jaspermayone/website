@@ -95,8 +95,12 @@ const PostLayout = (props: PostLayoutProps) => {
                   All posts
                 </Link>{" "}
                 ·{" "}
-                <a href="/feed.xml" className="lnk">
+                <a href="/blog/feed.xml" className="lnk">
                   Feed
+                </a>{" "}
+                ·{" "}
+                <a href="/blog/rss.xml" className="lnk">
+                  RSS
                 </a>
               </p>
             </footer>

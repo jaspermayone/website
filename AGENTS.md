@@ -763,7 +763,7 @@ When adding tests:
 3. Copy `opengraph-image.tsx` from an existing post and change the path and the `alt` text.
 4. Use `Figure` for a graphic with a caption. Keep a post's own graphics in the post's folder.
 
-The index (`/blog`), the Atom feed (`/feed.xml`) and the OG image read the `posts` array. No other change is necessary.
+The index (`/blog`), the blog feeds (`/blog/feed.xml` for Atom, `/blog/rss.xml` for RSS 2.0), the site feed (`/feed.xml`) and the OG image read the `posts` array. No other change is necessary.
 
 ### Adding a New Redirect
 
