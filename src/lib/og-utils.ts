@@ -58,11 +58,6 @@ export const getPageOGData = (path: string): OGImageData => {
       subtitle: "Podcast Recommendations",
       description: "Curated list of podcasts worth listening to",
     },
-    "/pfp": {
-      title: "Profile Pictures",
-      subtitle: "Avatar Collection",
-      description: "Available profile pictures and avatars",
-    },
     "/verify": {
       title: "Verify",
       subtitle: "Identity Verification",
@@ -73,10 +68,11 @@ export const getPageOGData = (path: string): OGImageData => {
       subtitle: "Live Music",
       description: "Concerts and shows I've been to",
     },
-    "/conferences": {
-      title: "Conferences",
-      subtitle: "Events & Talks",
-      description: "Conferences and events I've attended",
+    "/events": {
+      title: "Events",
+      subtitle: "Conferences & Hackathons",
+      description:
+        "Conferences and hackathons I've attended, worked, and organized",
     },
     "/elsewhere": {
       title: "Elsewhere",
@@ -87,16 +83,6 @@ export const getPageOGData = (path: string): OGImageData => {
       title: "Friends",
       subtitle: "Cool People",
       description: "Websites of friends and people I admire",
-    },
-    "/hackathons": {
-      title: "Hackathons",
-      subtitle: "Building Things Fast",
-      description: "Hackathons I've attended and organized",
-    },
-    "/hardware": {
-      title: "Hardware",
-      subtitle: "Devices & Gear",
-      description: "The hardware I use day to day",
     },
     "/keys": {
       title: "Keys",

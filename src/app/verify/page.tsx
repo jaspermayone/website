@@ -214,7 +214,10 @@ const VerifyPage = () => {
             </ExternalLink>
           </p>
 
-          <p className="mt-4 text-sm text-neutral-700 dark:text-neutral-300">
+          <p
+            id="keys"
+            className="mt-4 scroll-mt-8 text-sm text-neutral-700 dark:text-neutral-300"
+          >
             To view my public cryptographic keys, visit my{" "}
             <Link className="lnk" href="/keys/gpg">
               GPG key page
