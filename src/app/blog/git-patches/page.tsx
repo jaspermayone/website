@@ -5,6 +5,21 @@ import { postMetadata } from "@/lib/blog";
 
 const slug = "git-patches";
 
+// The real threads, on the public archive of the Git mailing list.
+const lore = {
+  rfc: "https://lore.kernel.org/git/20261021173350.67854-1-me@jaspermayone.com/",
+  junioRfc: "https://lore.kernel.org/git/xmqqqzhg5kyd.fsf@gitster.g/",
+  v2: "https://lore.kernel.org/git/20261024165311.57387-1-me@jaspermayone.com/",
+  phillipV2:
+    "https://lore.kernel.org/git/e08fd267-7017-493f-8f1b-d8dfb568b5fd@gmail.com/",
+  v6: "https://lore.kernel.org/git/20261202072850.1555-1-me@jaspermayone.com/",
+  junioV6: "https://lore.kernel.org/git/xmqq1p7uf1rw.fsf@gitster.g/",
+  harald:
+    "https://lore.kernel.org/git/pull.2425.v11.git.git.1795611175.gitgitgadget@gmail.com/",
+  gitlink:
+    "https://lore.kernel.org/git/20261119151436.86191-1-me@jaspermayone.com/",
+};
+
 export const metadata = postMetadata(slug);
 
 // DRAFT. Publish after the topic is in git.git master. Before you publish:
@@ -41,19 +56,33 @@ export default function GitPatches() {
 
       <h2>Version one was the wrong idea</h2>
       <p>
-        My first email was an RFC (a request for comments) that added{" "}
-        <code>--merged</code> to <code>git worktree list</code>, so you could
-        ask for the worktrees whose work had already landed. Junio said it was
-        too narrow, and that a <code>--branch</code> option would let you build
-        the same thing out of commands Git already has. Eric Sunshine agreed, so
-        version two was <code>--branch</code>.
+        My first email was an{" "}
+        <ExternalLink href={lore.rfc} className="lnk">
+          RFC
+        </ExternalLink>{" "}
+        (a request for comments) that added <code>--merged</code> to{" "}
+        <code>git worktree list</code>, so you could ask for the worktrees whose
+        work had already landed. Junio{" "}
+        <ExternalLink href={lore.junioRfc} className="lnk">
+          said it was too narrow
+        </ExternalLink>
+        , and that a <code>--branch</code> option would let you build the same
+        thing out of commands Git already has. Eric Sunshine agreed, so{" "}
+        <ExternalLink href={lore.v2} className="lnk">
+          version two
+        </ExternalLink>{" "}
+        was <code>--branch</code>.
       </p>
       <p>
-        Then Phillip Wood reviewed version two and pointed out something I had
-        not noticed. When a worktree is in the middle of a rebase or a bisect,
-        its HEAD is detached, so <code>git worktree list</code> does not show
-        the branch at all. Git itself still knows the branch is in use there,
-        but the commands that show you where a branch is checked out did not.
+        Then Phillip Wood{" "}
+        <ExternalLink href={lore.phillipV2} className="lnk">
+          reviewed version two
+        </ExternalLink>{" "}
+        and pointed out something I had not noticed. When a worktree is in the
+        middle of a rebase or a bisect, its HEAD is detached, so{" "}
+        <code>git worktree list</code> does not show the branch at all. Git
+        itself still knows the branch is in use there, but the commands that
+        show you where a branch is checked out did not.
       </p>
       <p>
         That was a real bug, and it was a much better patch than the feature I
@@ -90,13 +119,21 @@ export default function GitPatches() {
         <code>%(currentworktree)</code> format atom that Phillip suggested and a
         change to how <code>git branch</code> marks branches. Junio thought the
         last two were not worth it, Phillip agreed, and when I thought about it
-        I did too. So version six was just the first three, with no changes.
+        I did too. So{" "}
+        <ExternalLink href={lore.v6} className="lnk">
+          version six
+        </ExternalLink>{" "}
+        was just the first three, with no changes.
       </p>
       <p>
-        Junio replied to that one with &quot;Thanks for a clearly written
-        description of what this iteration is about. When having to juggle too
-        many topics, it greatly helps.&quot; and marked it ready for{" "}
-        <code>next</code>. I&apos;m not going to lie, that made my whole week.
+        Junio{" "}
+        <ExternalLink href={lore.junioV6} className="lnk">
+          replied to that one
+        </ExternalLink>{" "}
+        with &quot;Thanks for a clearly written description of what this
+        iteration is about. When having to juggle too many topics, it greatly
+        helps.&quot; and marked it ready for <code>next</code>. I&apos;m not
+        going to lie, that made my whole week.
       </p>
 
       <h2>Seen, next, master</h2>
@@ -114,18 +151,24 @@ export default function GitPatches() {
 
       <h2>Reviewing somebody else&apos;s series</h2>
       <p>
-        The whole thing started in a different thread. Harald Nordgren was
-        adding <code>--delete-merged</code> to <code>git branch</code>, and a
-        follow-up that also finds branches that GitHub squash merged, which is
-        exactly my problem. I tested his series on my own repos and sent the
-        results.
+        The whole thing started in{" "}
+        <ExternalLink href={lore.harald} className="lnk">
+          a different thread
+        </ExternalLink>
+        . Harald Nordgren was adding <code>--delete-merged</code> to{" "}
+        <code>git branch</code>, and a follow-up that also finds branches that
+        GitHub squash merged, which is exactly my problem. I tested his series
+        on my own repos and sent the results.
       </p>
       <p>
         On one version Junio pointed out that a submodule at the point where a
-        branch started might break the new check. I tried it, and Git died with
-        &quot;unable to read blob object&quot;. The fix was a few lines that
-        only compare the contents of regular files, and Harald took it into his
-        next version.
+        branch started might break the new check. I{" "}
+        <ExternalLink href={lore.gitlink} className="lnk">
+          tried it
+        </ExternalLink>
+        , and Git died with &quot;unable to read blob object&quot;. The fix was
+        a few lines that only compare the contents of regular files, and Harald
+        took it into his next version.
       </p>
 
       <h2>One thing I did not expect</h2>
