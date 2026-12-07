@@ -1,7 +1,10 @@
+import Figure from "@/components/blog/Figure";
 import PostLayout from "@/components/blog/PostLayout";
 import ResultBlock from "@/components/blog/ResultBlock";
 import ExternalLink from "@/components/ExternalLink";
 import { postMetadata } from "@/lib/blog";
+import BranchFlow from "./BranchFlow";
+import VersionTimeline from "./VersionTimeline";
 
 const slug = "git-patches";
 
@@ -125,6 +128,11 @@ export default function GitPatches() {
         </ExternalLink>{" "}
         was just the first three, with no changes.
       </p>
+
+      <Figure caption="Six versions, and what each review changed.">
+        <VersionTimeline />
+      </Figure>
+
       <p>
         Junio{" "}
         <ExternalLink href={lore.junioV6} className="lnk">
@@ -144,6 +152,10 @@ export default function GitPatches() {
         run Git from source use it for a week or so. If nobody finds a problem,
         it goes to <code>master</code>, and then it ships in the next release.
       </p>
+
+      <Figure caption="The three branches a patch goes through, and then a release.">
+        <BranchFlow />
+      </Figure>
       <p>
         Mine went to <code>next</code> on December 6 and to <code>master</code>{" "}
         a week later.
