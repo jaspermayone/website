@@ -1,3 +1,23 @@
+const fs = require("fs");
+const path = require("path");
+
+// A page that asks not to be indexed (a blog draft, for example) stays out of
+// the sitemap. next-sitemap runs after the build, so it reads the robots tag
+// from the prerendered HTML.
+function isNoindex(route) {
+  const file = path.join(
+    ".next/server/app",
+    `${route === "/" ? "/index" : route}.html`
+  );
+  try {
+    return /<meta name="robots" content="[^"]*noindex/.test(
+      fs.readFileSync(file, "utf8")
+    );
+  } catch {
+    return false;
+  }
+}
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
   siteUrl: process.env.SITE_URL || "https://jaspermayone.com",
@@ -19,6 +39,9 @@ module.exports = {
     await config.transform(config, "/photos"),
   ],
   transform: async (config, path) => {
+    // Leave out a noindex page and its Open Graph image.
+    if (isNoindex(path.replace(/\/opengraph-image$/, "") || "/")) return null;
+
     // Higher priority for main pages
     const highPriority = ["/", "/portfolio", "/contact"];
     const mediumPriority = [

@@ -54,5 +54,8 @@ export function postMetadata(slug: string): Metadata {
       authors: ["Jasper Mayone"],
       tags: post.tags,
     },
+    // A draft has a page, but search engines must not index it. The layout
+    // also writes "index, follow", and crawlers obey the stricter tag.
+    ...(post.draft && { robots: { index: false, follow: false } }),
   };
 }
