@@ -49,16 +49,16 @@ flowchart LR
 
 The comment section shows only when `COMMENTS_GITHUB_REPO`, `COMMENTS_GITHUB_REPO_ID` and `COMMENTS_GITHUB_CATEGORY_ID` are set at build time.
 
-| Variable                        | Value                                                              |
-| ------------------------------- | ------------------------------------------------------------------ |
-| `COMMENTS_GITHUB_REPO`          | `owner/name` of the public repo that holds the discussions         |
-| `COMMENTS_GITHUB_REPO_ID`       | The repo node ID (`R_...`)                                         |
-| `COMMENTS_GITHUB_CATEGORY_ID`   | The discussion category node ID (`DIC_...`)                        |
-| `COMMENTS_GITHUB_CATEGORY`      | The category name, for example `Comments`                          |
-| `COMMENTS_GITHUB_READ_TOKEN`    | A classic PAT with `public_repo`, for reads by signed-out readers  |
-| `COMMENTS_GITHUB_CLIENT_ID`     | The GitHub OAuth App client ID                                     |
-| `COMMENTS_GITHUB_CLIENT_SECRET` | The GitHub OAuth App client secret                                 |
-| `COMMENTS_TOKEN_SECRET`         | 32 or more random characters, to encrypt the reader's token cookie |
+| Variable                        | Value                                                                                                                                         |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `COMMENTS_GITHUB_REPO`          | `owner/name` of the public repo that holds the discussions                                                                                    |
+| `COMMENTS_GITHUB_REPO_ID`       | The repo node ID (`R_...`)                                                                                                                    |
+| `COMMENTS_GITHUB_CATEGORY_ID`   | The discussion category node ID (`DIC_...`)                                                                                                   |
+| `COMMENTS_GITHUB_CATEGORY`      | The category name, for example `Comments`                                                                                                     |
+| `COMMENTS_GITHUB_READ_TOKEN`    | A fine-grained PAT for this repo only, with Discussions read and write. It reads for signed-out readers and opens a discussion for each post. |
+| `COMMENTS_GITHUB_CLIENT_ID`     | The GitHub OAuth App client ID                                                                                                                |
+| `COMMENTS_GITHUB_CLIENT_SECRET` | The GitHub OAuth App client secret                                                                                                            |
+| `COMMENTS_TOKEN_SECRET`         | 32 or more random characters, to encrypt the reader's token cookie                                                                            |
 
 Get the node IDs with:
 
