@@ -8,8 +8,17 @@ const repo = process.env.COMMENTS_GITHUB_REPO ?? "";
 const repoId = process.env.COMMENTS_GITHUB_REPO_ID ?? "";
 const categoryId = process.env.COMMENTS_GITHUB_CATEGORY_ID ?? "";
 
-// Comments stay off until the repo and category are configured.
-export const commentsEnabled = Boolean(repo && repoId && categoryId);
+// Comments stay off until every value below is configured.
+// Sign-in and signed-out reads need the other values too, so all are required.
+export const commentsEnabled = Boolean(
+  repo &&
+  repoId &&
+  categoryId &&
+  process.env.COMMENTS_GITHUB_READ_TOKEN &&
+  process.env.COMMENTS_GITHUB_CLIENT_ID &&
+  process.env.COMMENTS_GITHUB_CLIENT_SECRET &&
+  process.env.COMMENTS_TOKEN_SECRET
+);
 
 const adapter = createGithubDiscussionsAdapter({
   repo,
