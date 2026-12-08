@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "e89d6d7e2fe9",
+  "strategy": "manual-commit",
+  "branch": "feature-blog-comments",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "README.md",
+    "bun.lock",
+    "package.json",
+    "src/app/api/comments/[...comment]/route.ts",
+    "src/app/api/comments/oauth/callback/route.ts",
+    "src/app/api/comments/oauth/login/route.ts",
+    "src/app/api/comments/oauth/logout/route.ts",
+    "src/components/blog/PostComments.tsx",
+    "src/components/blog/PostLayout.tsx",
+    "src/lib/comments.ts",
+    "src/lib/github-oauth.ts",
+    "src/styles/globals.css"
+  ],
+  "sessions": [
+    {
+      "metadata": "/e8/9d6d7e2fe9/0/metadata.json",
+      "transcript": "/e8/9d6d7e2fe9/0/full.jsonl",
+      "compact_transcript": "/e8/9d6d7e2fe9/0/transcript.jsonl",
+      "content_hash": "/e8/9d6d7e2fe9/0/content_hash.txt",
+      "prompt": "/e8/9d6d7e2fe9/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 70,
+    "cache_creation_tokens": 121536,
+    "cache_read_tokens": 4138830,
+    "output_tokens": 11473,
+    "api_call_count": 33
+  },
+  "redaction": {
+    "replacements": 14,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 7,
+      "credentialed_uri": 0,
+      "entropy": 12,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
