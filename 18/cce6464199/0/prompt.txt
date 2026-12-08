@@ -1,0 +1,16 @@
+https://github.com/fuma-nama/fuma-comment lets add this to our blog?
+
+---
+
+<pasted_content id="e60c">
+Setup only you can do:
+1. Turn on Discussions in a public repo (it is off in jaspermayone/website now) and add a "Comments" category.
+2. Make a GitHub OAuth App with the callback https://jaspermayone.com/api/comments/oauth/callback.
+3. Add these variables in Vercel: COMMENTS_GITHUB_REPO, COMMENTS_GITHUB_REPO_ID, COMMENTS_GITHUB_CATEGORY_ID, COMMENTS_GITHUB_CATEGORY, COMMENTS_GITHUB_READ_TOKEN, COMMENTS_GITHUB_CLIENT_ID, COMMENTS_GITHUB_CLIENT_SECRET and COMMENTS_TOKEN_SECRET. The README has the gh api graphql command that gets the two IDs.
+</pasted_content id="e60c">
+
+can u do this with ego lite
+
+---
+
+it should be signed in now
