@@ -34,3 +34,36 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Blog comments
+
+Blog posts use [fuma-comment](https://github.com/fuma-nama/fuma-comment) with the GitHub Discussions adapter. The comments are stored in GitHub Discussions, so the site needs no database. Readers sign in with GitHub.
+
+```mermaid
+flowchart LR
+  Reader -->|sign in| OAuth["/api/comments/oauth/*"]
+  OAuth -->|token in encrypted cookie| Reader
+  Reader -->|read and post| API["/api/comments/*"]
+  API -->|GraphQL| Discussions["GitHub Discussions"]
+```
+
+The comment section shows only when `COMMENTS_GITHUB_REPO`, `COMMENTS_GITHUB_REPO_ID` and `COMMENTS_GITHUB_CATEGORY_ID` are set at build time.
+
+| Variable                        | Value                                                              |
+| ------------------------------- | ------------------------------------------------------------------ |
+| `COMMENTS_GITHUB_REPO`          | `owner/name` of the public repo that holds the discussions         |
+| `COMMENTS_GITHUB_REPO_ID`       | The repo node ID (`R_...`)                                         |
+| `COMMENTS_GITHUB_CATEGORY_ID`   | The discussion category node ID (`DIC_...`)                        |
+| `COMMENTS_GITHUB_CATEGORY`      | The category name, for example `Comments`                          |
+| `COMMENTS_GITHUB_READ_TOKEN`    | A classic PAT with `public_repo`, for reads by signed-out readers  |
+| `COMMENTS_GITHUB_CLIENT_ID`     | The GitHub OAuth App client ID                                     |
+| `COMMENTS_GITHUB_CLIENT_SECRET` | The GitHub OAuth App client secret                                 |
+| `COMMENTS_TOKEN_SECRET`         | 32 or more random characters, to encrypt the reader's token cookie |
+
+Get the node IDs with:
+
+```bash
+gh api graphql -f query='{ repository(owner:"OWNER", name:"REPO"){ id discussionCategories(first:25){ nodes { id name } } } }'
+```
+
+Set the OAuth App callback URL to `https://jaspermayone.com/api/comments/oauth/callback`.
