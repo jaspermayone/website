@@ -1,5 +1,7 @@
 import FOOTER from "@/components/FOOTER";
 import MENU from "@/components/MENU";
+import PostComments from "@/components/blog/PostComments";
+import { commentsEnabled } from "@/lib/comments";
 import { formatPostDate, getPost, postDate } from "@/lib/blog";
 import { siteUrl } from "@/lib/defs";
 import { safeJsonLd } from "@/lib/jsonld";
@@ -72,6 +74,10 @@ const PostLayout = (props: PostLayoutProps) => {
             </header>
 
             <div className={bodyStyles}>{children}</div>
+
+            {commentsEnabled && !post.draft && (
+              <PostComments slug={post.slug} />
+            )}
 
             <footer className="mt-16 border-t border-dashed border-zinc-300 pt-6 dark:border-zinc-700">
               {post.tags && post.tags.length > 0 && (
