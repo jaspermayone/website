@@ -5,6 +5,7 @@ import {
   randomBytes,
   timingSafeEqual,
 } from "node:crypto";
+import { siteUrl } from "@/lib/defs";
 import { NextResponse } from "next/server";
 import type { CustomRequest } from "@fuma-comment/server/custom";
 
@@ -78,7 +79,11 @@ function readCookie(header: string | null, name: string): string | null {
     const idx = part.indexOf("=");
     if (idx === -1) continue;
     if (part.slice(0, idx).trim() !== name) continue;
-    return decodeURIComponent(part.slice(idx + 1).trim());
+    try {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    } catch {
+      return null;
+    }
   }
   return null;
 }
@@ -117,6 +122,8 @@ const GITHUB_ACCESS_TOKEN = "https://github.com/login/oauth/access_token";
 const CALLBACK_PATH = "/api/comments/oauth/callback";
 
 function origin(request: Request): string {
+  // In production, use the fixed site URL, not the forwarded headers.
+  if (process.env.VERCEL_ENV === "production") return siteUrl;
   const h = request.headers;
   const proto =
     h.get("x-forwarded-proto") ??

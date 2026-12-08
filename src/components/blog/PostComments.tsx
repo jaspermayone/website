@@ -31,7 +31,13 @@ const PostComments = (props: PostCommentsProps) => {
         className="text-base"
       />
       <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
-        Comments are stored in GitHub Discussions. Sign in with GitHub to post.
+        Comments are stored in GitHub Discussions. Sign in with GitHub to post.{" "}
+        <a
+          href={`/api/comments/oauth/logout?return=/blog/${slug}%23comments`}
+          className="lnk"
+        >
+          Sign out
+        </a>
       </p>
     </section>
   );

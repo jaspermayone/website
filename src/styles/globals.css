@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fuma-comment/react/preset.css";
+@import "./fuma-comment.css";
 
 /* @plugin "@tailwindcss/typography";ç */
 
@@ -158,10 +158,12 @@ a {
   --color-fc-ring: #56ba8e;
 }
 
-.dark {
-  --color-fc-background: transparent;
-  --color-fc-border: var(--color-zinc-700);
-  --color-fc-primary: #56ba8e;
-  --color-fc-primary-foreground: #09090b;
-  --color-fc-ring: #56ba8e;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fc-background: transparent;
+    --color-fc-border: var(--color-zinc-700);
+    --color-fc-primary: #56ba8e;
+    --color-fc-primary-foreground: #09090b;
+    --color-fc-ring: #56ba8e;
+  }
 }

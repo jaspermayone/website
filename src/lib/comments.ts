@@ -11,7 +11,7 @@ const categoryId = process.env.COMMENTS_GITHUB_CATEGORY_ID ?? "";
 // Comments stay off until the repo and category are configured.
 export const commentsEnabled = Boolean(repo && repoId && categoryId);
 
-export const commentsAdapter = createGithubDiscussionsAdapter({
+const adapter = createGithubDiscussionsAdapter({
   repo,
   repoId,
   categoryId,
@@ -22,3 +22,19 @@ export const commentsAdapter = createGithubDiscussionsAdapter({
   pageToUrl: (page) => `${siteUrl}/blog/${page}`,
   getToken: getTokenFromRequest,
 });
+
+// A revoked or expired reader token makes the GitHub call throw, which would
+// break the comments for that reader on every post. Treat it as signed out.
+export const commentsAdapter: typeof adapter = {
+  ...adapter,
+  auth: {
+    ...adapter.auth,
+    async getSession(request) {
+      try {
+        return await adapter.auth.getSession(request);
+      } catch {
+        return null;
+      }
+    },
+  },
+};
