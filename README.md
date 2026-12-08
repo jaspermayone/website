@@ -47,7 +47,7 @@ flowchart LR
   API -->|GraphQL| Discussions["GitHub Discussions"]
 ```
 
-The comment section shows only when all the variables below are set at build time. The API routes read them at run time too, so set them for both. Only published posts in `defs.ts` get a thread.
+The comment section shows only when all the variables below are set at build time. `COMMENTS_GITHUB_CATEGORY` is optional. The API routes read them at run time too, so set them for both. Only published posts in `defs.ts` get a thread.
 
 | Variable                        | Value                                                                                                                                         |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |

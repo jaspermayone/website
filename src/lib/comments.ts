@@ -41,8 +41,16 @@ export const commentsAdapter: typeof adapter = {
     async getSession(request) {
       try {
         return await adapter.auth.getSession(request);
-      } catch {
-        return null;
+      } catch (error) {
+        // Only a rejected token means "signed out". Other failures, such as a
+        // GitHub outage, are real errors.
+        if (
+          error instanceof Error &&
+          /GitHub GraphQL 401/.test(error.message)
+        ) {
+          return null;
+        }
+        throw error;
       }
     },
   },

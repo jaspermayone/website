@@ -75,7 +75,9 @@ const PostLayout = (props: PostLayoutProps) => {
 
             <div className={bodyStyles}>{children}</div>
 
-            {commentsEnabled && <PostComments slug={post.slug} />}
+            {commentsEnabled && !post.draft && (
+              <PostComments slug={post.slug} />
+            )}
 
             <footer className="mt-16 border-t border-dashed border-zinc-300 pt-6 dark:border-zinc-700">
               {post.tags && post.tags.length > 0 && (
