@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01EB6aVms19P3uKXzb22SNLc",
+  "agent_id": "a9e95b93aa92b7bb0",
+  "subagent_type": "general-purpose",
+  "task_description": "Opus review round 2",
+  "token_usage": {
+    "input_tokens": 32,
+    "cache_creation_tokens": 97584,
+    "cache_read_tokens": 1459741,
+    "output_tokens": 14477,
+    "api_call_count": 16
+  },
+  "started_at": "2026-12-08T10:07:51.390871-05:00",
+  "completed_at": "2026-12-08T10:31:59.563796-05:00"
+}

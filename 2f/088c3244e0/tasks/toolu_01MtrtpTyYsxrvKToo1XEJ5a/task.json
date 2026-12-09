@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01MtrtpTyYsxrvKToo1XEJ5a",
+  "agent_id": "a77fb9708fbce8372",
+  "subagent_type": "general-purpose",
+  "task_description": "Opus adversarial review",
+  "token_usage": {
+    "input_tokens": 32,
+    "cache_creation_tokens": 118015,
+    "cache_read_tokens": 1473754,
+    "output_tokens": 13832,
+    "api_call_count": 16
+  },
+  "started_at": "2026-12-08T10:01:50.702928-05:00",
+  "completed_at": "2026-12-08T10:31:59.545301-05:00"
+}
