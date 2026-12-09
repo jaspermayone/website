@@ -211,7 +211,15 @@ const VerifyPage = () => {
               className="lnk break-all"
             >
               keyoxide.org/00E643C21FAC965FFB28D3B714D0D45A1DADAAFA
+            </ExternalLink>{" "}
+            and{" "}
+            <ExternalLink
+              href="https://keytrace.dev/@jaspermayone.com"
+              className="lnk break-all"
+            >
+              keytrace.dev/@jaspermayone.com
             </ExternalLink>
+            .
           </p>
 
           <p
