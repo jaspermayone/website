@@ -1,0 +1,40 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "3053ed3c456e",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "src/app/verify/page.tsx"
+  ],
+  "sessions": [
+    {
+      "metadata": "/30/53ed3c456e/0/metadata.json",
+      "transcript": "/30/53ed3c456e/0/full.jsonl",
+      "compact_transcript": "/30/53ed3c456e/0/transcript.jsonl",
+      "content_hash": "/30/53ed3c456e/0/content_hash.txt",
+      "prompt": "/30/53ed3c456e/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 62151,
+    "cache_read_tokens": 370468,
+    "output_tokens": 1288,
+    "api_call_count": 5
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
