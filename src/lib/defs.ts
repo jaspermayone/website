@@ -354,6 +354,14 @@ export const links: RedirectItem[] = [
     username: "@jaspermayone",
   },
   {
+    slug: "claude",
+    destination: "https://claude.ai/u/jsp",
+    linkrelme: true,
+    slashToLink: true,
+    social: true,
+    username: "jsp",
+  },
+  {
     slug: "patchwork",
     destination: "https://www.patchworklabs.org/",
     linkrelme: false,

@@ -4,6 +4,7 @@ import { Link } from "next-view-transitions";
 import {
   SiBluesky,
   SiBuymeacoffee,
+  SiClaude,
   SiCloudflare,
   SiDevdotto,
   SiFigma,
@@ -166,6 +167,8 @@ const getIcon = (platform: string) => {
       return <SiFlickr className="size-4" />;
     case "raycast":
       return <SiRaycast className="size-4" />;
+    case "claude":
+      return <SiClaude className="size-4" />;
     default:
       return <AtSign className="size-4" />;
   }
