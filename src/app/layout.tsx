@@ -176,6 +176,87 @@ function getJsonLdData() {
             link.linkrelme ? [link.destination] : []
           ),
         ],
+        // Articles and pages about Jasper. subjectOf, not mentions: mentions
+        // has a CreativeWork domain, so it is not valid on a Person.
+        subjectOf: [
+          {
+            "@type": "NewsArticle",
+            url: "https://wit.edu/news/wentworth-launches-esports-program-names-josh-guptill-first-coach",
+            headline:
+              "Wentworth Launches eSports Program, Names Josh Guptill First Coach",
+            author: "Greg Abazorius",
+            publisher: "Wentworth Institute of Technology",
+            datePublished: "2026-11-24",
+          },
+          {
+            "@type": "Article",
+            url: "https://www.valleyplayers.com/oliver-2019",
+            image:
+              "https://static.wixstatic.com/media/70c1f7_16617a7e14a342168a8dc67e26375db1~mv2.jpg/v1/fill/w_582,h_442,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/P1100936%20(2)_JPG.jpg",
+            author: "Valley Players",
+            headline: "Oliver - The Musical",
+            publisher: "Valley Players",
+          },
+          {
+            "@type": "Article",
+            url: "https://www.valleyplayers.com/past-shows-1/oliver---revival",
+            image:
+              "https://static.wixstatic.com/media/70c1f7_16617a7e14a342168a8dc67e26375db1~mv2.jpg/v1/fill/w_582,h_442,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/P1100936%20(2)_JPG.jpg",
+            author: "Valley Players",
+            publisher: "Valley Players",
+          },
+          {
+            "@type": "Article",
+            url: "https://www.ourherald.com/articles/the-valley-players-will-present-the-mousetrap-in-waitsfield/",
+            publisher: "Our Herald",
+          },
+          {
+            "@type": "Article",
+            url: "https://www.waterburyroundabout.org/community-archive/whwso8o3u19jbcj9gi50mzcdi6tm8d",
+            publisher: "Waterbury Roundabout",
+          },
+          {
+            "@type": "Article",
+            url: "https://theaterengine.com/productions/2702",
+            publisher: "Theater Engine",
+          },
+          {
+            "@type": "Article",
+            url: "https://huhsnewspaper.com/staff_name/jasper-mayone/",
+            publisher: "Harwood Union High School Newspaper",
+          },
+          {
+            "@type": "WebPage",
+            url: "https://www.madrivermentoring.com/staff",
+            name: "Mad River Mentoring Staff",
+            publisher: "Mad River Mentoring",
+          },
+          {
+            "@type": "Article",
+            url: "https://www.waterburyroundabout.org/education/yc7o3f5vz3lvmvi8ea3lgxzett17y7",
+            publisher: "Waterbury Roundabout",
+          },
+          {
+            "@type": "Article",
+            url: "https://www.sevendaysvt.com/guides/the-art-of-a-frame-building-35270341",
+            publisher: "Seven Days",
+          },
+          {
+            "@type": "Article",
+            url: "https://archive.nytimes.com/query.nytimes.com/gst/fullpage-9F06E4DE153AF936A35750C0A96F9C8B63.html",
+            publisher: "New York Times",
+          },
+          {
+            "@type": "Article",
+            url: "https://www.valleyreporter.com/index.php/news/artsent/18053-willy-wonka-a-world-of-pure-imagination",
+            publisher: "The Valley Reporter",
+          },
+          {
+            "@type": "Article",
+            url: "https://www.valleyreporter.com/index.php/news/artsent/18031-willy-wonka-coming-to-the-valley-players",
+            publisher: "The Valley Reporter",
+          },
+        ],
       },
       {
         "@type": "WebSite",
@@ -227,84 +308,6 @@ function getJsonLdData() {
             },
           ],
         },
-      },
-    ],
-    mentions: [
-      {
-        "@type": "NewsArticle",
-        url: "https://wit.edu/news/wentworth-launches-esports-program-names-josh-guptill-first-coach",
-        headline:
-          "Wentworth Launches eSports Program, Names Josh Guptill First Coach",
-        author: "Greg Abazorius",
-        publisher: "Wentworth Institute of Technology",
-        datePublished: "2026-11-24",
-      },
-      {
-        "@type": "Article",
-        url: "https://www.valleyplayers.com/oliver-2019",
-        image:
-          "https://static.wixstatic.com/media/70c1f7_16617a7e14a342168a8dc67e26375db1~mv2.jpg/v1/fill/w_582,h_442,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/P1100936%20(2)_JPG.jpg",
-        author: "Valley Players",
-        headline: "Oliver - The Musical",
-        publisher: "Valley Players",
-      },
-      {
-        "@type": "Article",
-        url: "https://www.valleyplayers.com/past-shows-1/oliver---revival",
-        image:
-          "https://static.wixstatic.com/media/70c1f7_16617a7e14a342168a8dc67e26375db1~mv2.jpg/v1/fill/w_582,h_442,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/P1100936%20(2)_JPG.jpg",
-        author: "Valley Players",
-        publisher: "Valley Players",
-      },
-      {
-        "@type": "Article",
-        url: "https://www.ourherald.com/articles/the-valley-players-will-present-the-mousetrap-in-waitsfield/",
-        publisher: "Our Herald",
-      },
-      {
-        "@type": "Article",
-        url: "https://www.waterburyroundabout.org/community-archive/whwso8o3u19jbcj9gi50mzcdi6tm8d",
-        publisher: "Waterbury Roundabout",
-      },
-      {
-        "@type": "Article",
-        url: "https://theaterengine.com/productions/2702",
-        publisher: "Theater Engine",
-      },
-      {
-        "@type": "Article",
-        url: "https://huhsnewspaper.com/staff_name/jasper-mayone/",
-        publisher: "Harwood Union High School Newspaper",
-      },
-      {
-        "@type": "Organization",
-        url: "https://www.madrivermentoring.com/staff",
-        name: "Mad River Mentoring",
-      },
-      {
-        "@type": "Article",
-        url: "https://www.waterburyroundabout.org/education/yc7o3f5vz3lvmvi8ea3lgxzett17y7",
-        publisher: "Waterbury Roundabout",
-      },
-      {
-        "@type": "Article",
-        url: "https://www.sevendaysvt.com/guides/the-art-of-a-frame-building-35270341",
-        publisher: "Seven Days",
-      },
-      {
-        "@type": "Article",
-        url: "https://archive.nytimes.com/query.nytimes.com/gst/fullpage-9F06E4DE153AF936A35750C0A96F9C8B63.html",
-        publisher: "New York Times",
-      },
-      {
-        "@type": "Article",
-        url: "https://www.valleyreporter.com/index.php/news/artsent/18053-willy-wonka-a-world-of-pure-imagination",
-        publisher: "The Valley Reporter",
-      },
-      {
-        "@type": "Article",
-        url: "https://www.valleyreporter.com/index.php/news/artsent/18031-willy-wonka-coming-to-the-valley-players",
-        publisher: "The Valley Reporter",
       },
     ],
   };
