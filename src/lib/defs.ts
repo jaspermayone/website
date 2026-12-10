@@ -841,6 +841,15 @@ export const hackathons: Hackathon[] = [
 
 export const appearances: Appearance[] = [
   {
+    title: "Wentworth Launches eSports Program, Names Josh Guptill First Coach",
+    date: "2026-11-24",
+    platform: "Wentworth Institute of Technology",
+    url: "https://wit.edu/news/wentworth-launches-esports-program-names-josh-guptill-first-coach",
+    type: "article",
+    description:
+      "Credited with helping set up the new eSports facility for Wentworth's first competitive eSports program.",
+  },
+  {
     title: "Building Communities around Tech",
     date: "2025-07-07",
     platform: "MLH Global Hack Week: Season Launch",

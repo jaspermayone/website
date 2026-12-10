@@ -231,6 +231,15 @@ function getJsonLdData() {
     ],
     mentions: [
       {
+        "@type": "NewsArticle",
+        url: "https://wit.edu/news/wentworth-launches-esports-program-names-josh-guptill-first-coach",
+        headline:
+          "Wentworth Launches eSports Program, Names Josh Guptill First Coach",
+        author: "Greg Abazorius",
+        publisher: "Wentworth Institute of Technology",
+        datePublished: "2026-11-24",
+      },
+      {
         "@type": "Article",
         url: "https://www.valleyplayers.com/oliver-2019",
         image:
