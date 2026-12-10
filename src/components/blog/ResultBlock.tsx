@@ -1,13 +1,15 @@
 interface ResultBlockProps {
   label: string;
-  status: "FOUND" | "NOT_PUBLIC" | "UNREADABLE";
+  status: "FOUND" | "NOT_PUBLIC" | "UNREADABLE" | "MERGED";
   rows: [string, string][];
 }
 
-// The fixed result block that the find-the-link skill prints, as a card.
+// A result card: the block that the find-the-link skill prints, and other
+// short results such as a merged patch series.
 const ResultBlock = (props: ResultBlockProps) => {
   const { label, status, rows } = props;
-  const statusColor = status === "FOUND" ? "#56ba8e" : "#ed68ab";
+  const statusColor =
+    status === "FOUND" || status === "MERGED" ? "#56ba8e" : "#ed68ab";
   return (
     <div className="my-8 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-700">
       <div

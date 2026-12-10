@@ -1236,6 +1236,16 @@ export const hostedServices: HostedService[] = [
 // Blog posts. Each post also needs a page at src/app/blog/<slug>/page.tsx.
 export const posts: BlogPost[] = [
   {
+    slug: "git-patches",
+    title: "My first patches in Git",
+    description:
+      "Six versions, three patches, and none of them do what I set out to do. What sending patches to the Git mailing list is like.",
+    // Set to the day the topic is in git.git master, then remove draft.
+    date: "2026-12-13",
+    tags: ["git", "open source"],
+    draft: true,
+  },
+  {
     slug: "find-the-link",
     title: "I got tired of commenting LINK",
     description:
