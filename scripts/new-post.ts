@@ -28,19 +28,43 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+// A slug starts with a letter, because it also makes the component name.
+if (!slug || !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(slug)) {
   fail("Usage: bun run new-post <slug> [YYYY-MM-DD] [--draft]");
 }
 const postDate =
   date ??
   new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-if (!/^\d{4}-\d{2}-\d{2}$/.test(postDate) || isNaN(Date.parse(postDate))) {
+// The date must exist: 2026-02-31 fails, because it turns into March 3.
+const parsed = new Date(`${postDate}T12:00:00Z`);
+if (
+  !/^\d{4}-\d{2}-\d{2}$/.test(postDate) ||
+  isNaN(parsed.getTime()) ||
+  parsed.toISOString().slice(0, 10) !== postDate
+) {
   fail(`"${postDate}" is not a date in the form YYYY-MM-DD.`);
 }
 
 const dir = join(root, "src/app/blog", slug);
 if (existsSync(dir)) {
   fail(`src/app/blog/${slug} already exists.`);
+}
+
+// Check both files before the first write, so a failure changes nothing.
+const contentPath = join(root, "src/lib/blog-content.ts");
+const defsPath = join(root, "src/lib/defs.ts");
+const contentMarker = /(export const postContent[^{]*\{\n)/;
+const defsMarker = "export const posts: BlogPost[] = [\n";
+let content = readFileSync(contentPath, "utf8");
+const defs = readFileSync(defsPath, "utf8");
+if (!contentMarker.test(content)) {
+  fail("Could not find postContent in src/lib/blog-content.ts.");
+}
+if (!defs.includes(defsMarker)) {
+  fail("Could not find the posts array in src/lib/defs.ts.");
+}
+if (defs.includes(`slug: "${slug}",`)) {
+  fail(`A post with the slug "${slug}" is already in src/lib/defs.ts.`);
 }
 
 // PascalCase name for the body component, for example FindTheLinkContent.
@@ -115,27 +139,16 @@ export default async function Image() {
 );
 
 // Register the body for the feeds.
-const contentPath = join(root, "src/lib/blog-content.ts");
-let content = readFileSync(contentPath, "utf8");
 const lastImport = content.lastIndexOf("\nimport ");
 const importEnd = content.indexOf("\n", lastImport + 1);
 content =
   content.slice(0, importEnd + 1) +
   `import ${name} from "@/app/blog/${slug}/content";\n` +
   content.slice(importEnd + 1);
-content = content.replace(
-  /(export const postContent[^{]*\{\n)/,
-  `$1  "${slug}": ${name},\n`
-);
+content = content.replace(contentMarker, `$1  "${slug}": ${name},\n`);
 writeFileSync(contentPath, content);
 
 // Add the entry to the posts array.
-const defsPath = join(root, "src/lib/defs.ts");
-const defs = readFileSync(defsPath, "utf8");
-const marker = "export const posts: BlogPost[] = [\n";
-if (!defs.includes(marker)) {
-  fail("Could not find the posts array in src/lib/defs.ts.");
-}
 const entry = `  {
     slug: "${slug}",
     title: "TODO",
@@ -145,7 +158,7 @@ const entry = `  {
     // social: "The text for Bluesky, X and Threads (default: title + description)",
   },
 `;
-writeFileSync(defsPath, defs.replace(marker, marker + entry));
+writeFileSync(defsPath, defs.replace(defsMarker, defsMarker + entry));
 
 console.log(
   `Made src/app/blog/${slug}/ for ${postDate}${draft ? " (draft)" : ""}.`

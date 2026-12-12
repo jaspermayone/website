@@ -1,8 +1,19 @@
 import { postDate, publishedPosts } from "@/lib/blog";
 import { postContent } from "@/lib/blog-content";
-import { primaryEmail, siteUrl } from "@/lib/defs";
+import { posts, primaryEmail, siteUrl } from "@/lib/defs";
 import { Feed } from "feed";
 import { createElement } from "react";
+
+// A scheduled post is not in the feeds at build time, so the check in
+// renderPostHtml would fail only on its date, when the hourly rebuild of
+// the feeds tries it. Check every post that is not a draft at build time.
+for (const post of posts) {
+  if (!post.draft && !postContent[post.slug]) {
+    throw new Error(
+      `No content for the blog post "${post.slug}" in blog-content.ts`
+    );
+  }
+}
 
 export const blogAtomUrl = `${siteUrl}/blog/feed.xml`;
 export const blogRssUrl = `${siteUrl}/blog/rss.xml`;

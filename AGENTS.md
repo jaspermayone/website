@@ -779,18 +779,18 @@ The blog pages and feeds revalidate each hour (`revalidate = 3600` in `/src/app/
 flowchart LR
   cron[Daily cron] --> due{Post dated today?}
   due -- no --> stop[Stop]
-  due -- yes --> wait[Wait for the post in /blog/feed.xml]
-  wait --> bsky[Post to Bluesky]
+  due -- yes --> wait[Wait for the post in /blog/feed.xml and its page without noindex]
   wait --> indexnow[IndexNow]
-  wait --> email[Email with X and Threads text]
+  wait --> email[Email with Bluesky, X and Threads text]
   wait --> dev[DEV job imports it from the feed]
 ```
 
 - Optional `social` on a post sets the text for Bluesky, X and Threads. The default is the title and the description.
-- The email (sent with Resend) has one-tap compose links for X and Threads, and for Bluesky when the job did not post there. Without the Resend settings, the job opens a GitHub issue with the same links.
-- Bluesky posts only when the `BLUESKY_HANDLE` variable and the `BLUESKY_APP_PASSWORD` secret exist. It does not post the same link twice.
+- The email (sent with Resend) has one-tap compose links for Bluesky, X and Threads. Nothing posts by itself. When Resend is not set up or the send fails, the job opens a GitHub issue with the same links.
+- The job finds posts by `date === today`. A post that misses its run is not tried again the next day, and a run again sends a second email.
 - To announce a post that missed its day, run the workflow by hand with its slug. Use `dry_run` to see the text first.
-- Secrets: `BLUESKY_APP_PASSWORD`, `RESEND_API_KEY`, `BLOG_EMAIL_TO`. Variables: `BLUESKY_HANDLE`, `BLOG_EMAIL_FROM`.
+- Secrets: `RESEND_API_KEY`, `BLOG_EMAIL_TO`. Variable: `BLOG_EMAIL_FROM`.
+- The build fails when a post that is not a draft has no entry in `blog-content.ts`, scheduled posts too (see `blog-feed.ts`).
 
 ### Adding a New Redirect
 
