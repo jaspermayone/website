@@ -1,0 +1,82 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "2d762d91cb01",
+  "session_id": "6726fb6e-2028-4f13-bded-6691f6938d04",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-12T23:47:03.933531Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    ".github/workflows/blog-scheduled.yml",
+    "AGENTS.md",
+    "package.json",
+    "scripts/blog-announce.ts",
+    "scripts/new-post.ts",
+    "src/components/blog/PostLayout.tsx",
+    "src/lib/blog.ts",
+    "src/lib/types.ts"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "61452d7a5642",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 0,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 0,
+    "output_tokens": 0,
+    "api_call_count": 0
+  },
+  "redaction": {
+    "replacements": 3,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01L2zvnfDpJ2KugEDU5bYRrG",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "split-commits"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "61452d7a5642",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 370,
+        "end": 371,
+        "entry_ids": [
+          "797a7644-45a2-451d-b9b4-f375301a8d4a"
+        ],
+        "tool_use_id": "toolu_01L2zvnfDpJ2KugEDU5bYRrG"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01L2zvnfDpJ2KugEDU5bYRrG"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: split-commits",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 1
+  }
+}
