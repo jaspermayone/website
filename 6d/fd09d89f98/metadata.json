@@ -3,7 +3,7 @@
   "checkpoint_id": "6dfd09d89f98",
   "strategy": "manual-commit",
   "branch": "main",
-  "checkpoints_count": 7,
+  "checkpoints_count": 8,
   "files_touched": [
     "AGENTS.md"
   ],
@@ -28,14 +28,21 @@
       "compact_transcript": "/6d/fd09d89f98/2/transcript.jsonl",
       "content_hash": "/6d/fd09d89f98/2/content_hash.txt",
       "prompt": "/6d/fd09d89f98/2/prompt.txt"
+    },
+    {
+      "metadata": "/6d/fd09d89f98/3/metadata.json",
+      "transcript": "/6d/fd09d89f98/3/full.jsonl",
+      "compact_transcript": "/6d/fd09d89f98/3/transcript.jsonl",
+      "content_hash": "/6d/fd09d89f98/3/content_hash.txt",
+      "prompt": "/6d/fd09d89f98/3/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 156,
-    "cache_creation_tokens": 254382,
-    "cache_read_tokens": 8947745,
-    "output_tokens": 49029,
-    "api_call_count": 69,
+    "input_tokens": 158,
+    "cache_creation_tokens": 254809,
+    "cache_read_tokens": 9064011,
+    "output_tokens": 49773,
+    "api_call_count": 70,
     "subagent_tokens": {
       "input_tokens": 16,
       "cache_creation_tokens": 99754,
@@ -45,14 +52,14 @@
     }
   },
   "redaction": {
-    "replacements": 17,
+    "replacements": 24,
     "layers": {
       "betterleaks": 0,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 2,
       "credentialed_uri": 0,
-      "entropy": 15,
+      "entropy": 22,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
