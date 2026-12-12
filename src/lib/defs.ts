@@ -1242,7 +1242,8 @@ export const hostedServices: HostedService[] = [
 
 // Slash pages - top-level URL pages that may be of interest
 // Inspired by https://slashpages.net/
-// Blog posts. Each post also needs a page at src/app/blog/<slug>/page.tsx.
+// Blog posts. Each post also needs its body at src/app/blog/<slug>/content.tsx,
+// a page at src/app/blog/<slug>/page.tsx and an entry in src/lib/blog-content.ts.
 export const posts: BlogPost[] = [
   {
     slug: "find-the-link",

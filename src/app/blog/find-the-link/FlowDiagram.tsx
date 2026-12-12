@@ -38,14 +38,14 @@ const Box = ({ x, y, w, label, fill, dashed }: BoxProps) => (
   </g>
 );
 
-const label =
+export const flowDiagramLabel =
   "How the skill finds a link. It reads the caption of the reel and asks who made the thing. If someone else made it, the skill searches for the original and usually finds it. If the creator made it, the skill checks the bio and the cross-posts and often reports that it is not public.";
 
 const WideDiagram = () => (
   <svg
     viewBox="0 0 580 280"
     role="img"
-    aria-label={label}
+    aria-label={flowDiagramLabel}
     className="mx-auto hidden w-full max-w-[640px] text-zinc-700 sm:block dark:text-zinc-300"
     style={{ fontFamily: "var(--font-balgin), sans-serif" }}
   >
@@ -121,7 +121,7 @@ const TallDiagram = () => (
   <svg
     viewBox="0 0 300 410"
     role="img"
-    aria-label={label}
+    aria-label={flowDiagramLabel}
     className="mx-auto w-full max-w-[340px] text-zinc-700 sm:hidden dark:text-zinc-300"
     style={{ fontFamily: "var(--font-balgin), sans-serif" }}
   >

@@ -166,6 +166,11 @@ export interface BlogPost {
   draft?: boolean; // a draft has a page but is not in the index or the feed
 }
 
+// Props of a post body component (src/app/blog/<slug>/content.tsx).
+export interface PostContentProps {
+  feed?: boolean; // render plain HTML for the blog feeds
+}
+
 export interface SlashPage {
   slug: string;
   name: string;

@@ -1,0 +1,9 @@
+import FindTheLinkContent from "@/app/blog/find-the-link/content";
+import { PostContentProps } from "@/lib/types";
+import { ComponentType } from "react";
+
+// The body component of each post, by slug. The blog feeds render these to
+// put the full text of each post in the feed.
+export const postContent: Record<string, ComponentType<PostContentProps>> = {
+  "find-the-link": FindTheLinkContent,
+};

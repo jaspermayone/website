@@ -1,13 +1,28 @@
 import { postDate, publishedPosts } from "@/lib/blog";
+import { postContent } from "@/lib/blog-content";
 import { primaryEmail, siteUrl } from "@/lib/defs";
 import { Feed } from "feed";
+import { createElement } from "react";
 
 export const blogAtomUrl = `${siteUrl}/blog/feed.xml`;
 export const blogRssUrl = `${siteUrl}/blog/rss.xml`;
 
+// The full HTML of a post, for content:encoded (RSS) and content (Atom).
+// DEV and other importers take the post body from this field.
+async function renderPostHtml(slug: string): Promise<string> {
+  const Content = postContent[slug];
+  if (!Content) {
+    throw new Error(
+      `No content for the blog post "${slug}" in blog-content.ts`
+    );
+  }
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  return renderToStaticMarkup(createElement(Content, { feed: true }));
+}
+
 // The feed for the blog only. Each item has the real date of its post, so
 // a feed reader shows a post one time.
-export function buildBlogFeed(): Feed {
+export async function buildBlogFeed(): Promise<Feed> {
   const posts = publishedPosts();
   const author = {
     name: "Jasper Mayone",
@@ -33,18 +48,19 @@ export function buildBlogFeed(): Feed {
     author,
   });
 
-  posts.forEach((post) => {
+  for (const post of posts) {
     const url = `${siteUrl}/blog/${post.slug}`;
     feed.addItem({
       title: post.title,
       id: url,
       link: url,
       description: post.description,
+      content: await renderPostHtml(post.slug),
       author: [author],
       date: postDate(post),
       category: post.tags?.map((tag) => ({ name: tag })),
     });
-  });
+  }
 
   return feed;
 }
