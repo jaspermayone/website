@@ -1,0 +1,84 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "7f5380595125",
+  "session_id": "4e3cad12-8a47-464c-93f3-ad09c1003108",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-12T16:51:41.249568Z",
+  "branch": "fix-blog-feed-full-content",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "public/images/blog/find-the-link-flow.png",
+    "src/app/blog/find-the-link/content.tsx"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "57b9e038ebd4",
+  "checkpoint_transcript_start": 179,
+  "transcript_lines_at_start": 179,
+  "compact_transcript_start": 22,
+  "token_usage": {
+    "input_tokens": 36,
+    "cache_creation_tokens": 20596,
+    "cache_read_tokens": 1870375,
+    "output_tokens": 6894,
+    "api_call_count": 14,
+    "subagent_tokens": {
+      "input_tokens": 30,
+      "cache_creation_tokens": 123915,
+      "cache_read_tokens": 1015582,
+      "output_tokens": 4610,
+      "api_call_count": 15
+    }
+  },
+  "redaction": {
+    "replacements": 3,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01My1nnT2mMXRC7ap3JuXgwH",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "adversarial-review"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "57b9e038ebd4",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 186,
+        "end": 187,
+        "entry_ids": [
+          "ed0a9cf8-a190-4c24-bd05-0737dd62c09c"
+        ],
+        "tool_use_id": "toolu_01My1nnT2mMXRC7ap3JuXgwH"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01My1nnT2mMXRC7ap3JuXgwH"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: adversarial-review",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 2
+  }
+}

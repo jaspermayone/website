@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "7f5380595125",
+  "strategy": "manual-commit",
+  "branch": "fix-blog-feed-full-content",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "public/images/blog/find-the-link-flow.png",
+    "src/app/blog/find-the-link/content.tsx"
+  ],
+  "sessions": [
+    {
+      "metadata": "/7f/5380595125/0/metadata.json",
+      "transcript": "/7f/5380595125/0/full.jsonl",
+      "compact_transcript": "/7f/5380595125/0/transcript.jsonl",
+      "content_hash": "/7f/5380595125/0/content_hash.txt",
+      "prompt": "/7f/5380595125/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 36,
+    "cache_creation_tokens": 20596,
+    "cache_read_tokens": 1870375,
+    "output_tokens": 6894,
+    "api_call_count": 14,
+    "subagent_tokens": {
+      "input_tokens": 30,
+      "cache_creation_tokens": 123915,
+      "cache_read_tokens": 1015582,
+      "output_tokens": 4610,
+      "api_call_count": 15
+    }
+  },
+  "redaction": {
+    "replacements": 3,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
