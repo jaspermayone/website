@@ -38,6 +38,40 @@
       "shell_stdin": 0
     }
   },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01TWXHU43pLvYYjXuchMQ9Ce",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "adversarial-review"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "a75a1131fea6",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 227,
+        "end": 228,
+        "entry_ids": [
+          "9318f07a-6b58-4920-b45e-7d9e37d52997"
+        ],
+        "tool_use_id": "toolu_01TWXHU43pLvYYjXuchMQ9Ce"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01TWXHU43pLvYYjXuchMQ9Ce"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: adversarial-review",
+        "default_collapsed": true
+      }
+    }
+  ],
   "session_metrics": {
     "turn_count": 2
   }
