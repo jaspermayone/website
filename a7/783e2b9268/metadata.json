@@ -1,0 +1,53 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "a7783e2b9268",
+  "strategy": "manual-commit",
+  "branch": "fix-blog-feed-full-content",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "bun.lock",
+    "next.config.ts",
+    "package.json",
+    "src/app/blog/find-the-link/FlowDiagram.tsx",
+    "src/app/blog/find-the-link/content.tsx",
+    "src/app/blog/find-the-link/flow-diagram/route.ts",
+    "src/lib/svg-png.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/a7/783e2b9268/0/metadata.json",
+      "transcript": "/a7/783e2b9268/0/full.jsonl",
+      "compact_transcript": "/a7/783e2b9268/0/transcript.jsonl",
+      "content_hash": "/a7/783e2b9268/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 32,
+    "cache_creation_tokens": 12309,
+    "cache_read_tokens": 2228645,
+    "output_tokens": 7736,
+    "api_call_count": 15,
+    "subagent_tokens": {
+      "input_tokens": 4,
+      "cache_creation_tokens": 611,
+      "cache_read_tokens": 172398,
+      "output_tokens": 1436,
+      "api_call_count": 2
+    }
+  },
+  "redaction": {
+    "replacements": 3,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
