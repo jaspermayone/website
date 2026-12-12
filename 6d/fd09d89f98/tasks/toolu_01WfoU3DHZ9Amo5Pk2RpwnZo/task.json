@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01WfoU3DHZ9Amo5Pk2RpwnZo",
+  "agent_id": "a72de2b96f009bf33",
+  "subagent_type": "general-purpose",
+  "task_description": "Sonnet fix-check DEV job",
+  "token_usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 53784,
+    "cache_read_tokens": 222226,
+    "output_tokens": 3608,
+    "api_call_count": 4
+  },
+  "started_at": "2026-12-12T12:16:30.359599-05:00",
+  "completed_at": "2026-12-12T12:24:13.290941-05:00"
+}

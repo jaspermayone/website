@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_017eZjzUjtAXg1U5GDDuDxNn",
+  "agent_id": "a1baa0732a4b1b6a1",
+  "subagent_type": "general-purpose",
+  "task_description": "Opus review DEV job",
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 86716,
+    "cache_read_tokens": 825394,
+    "output_tokens": 12036,
+    "api_call_count": 12
+  },
+  "started_at": "2026-12-12T12:13:01.774179-05:00",
+  "completed_at": "2026-12-12T12:24:13.249157-05:00"
+}

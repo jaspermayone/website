@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01PdszeHNXraj2B7ZYH8jDqW",
+  "agent_id": "a4e9e1dca7f3fd61a",
+  "subagent_type": "general-purpose",
+  "task_description": "Sonnet review blog index",
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 51454,
+    "cache_read_tokens": 291792,
+    "output_tokens": 1156,
+    "api_call_count": 5
+  },
+  "started_at": "2026-12-12T12:00:35.877041-05:00",
+  "completed_at": "2026-12-12T12:24:13.165363-05:00"
+}
