@@ -758,14 +758,39 @@ When adding tests:
 
 ### Adding a Blog Post
 
+Run `bun run new-post <slug> [YYYY-MM-DD] [--draft]` to make steps 1 to 5 below. Then set the title and description in `defs.ts` and write the body in `content.tsx`.
+
 1. Add an entry to the `posts` array in `/src/lib/defs.ts` (`slug`, `title`, `description`, `date` as `YYYY-MM-DD`, optional `tags`). Set `draft: true` to keep the post out of the index and the feed.
 2. Write the body in `/src/app/blog/[slug]/content.tsx`. Export a component that takes `PostContentProps` and passes its `feed` prop to `Figure`, `ResultBlock` and `PostLink`. With `feed`, they render plain HTML for the feeds.
 3. Add the component to `postContent` in `/src/lib/blog-content.ts`. The feeds put the full body of each post in `content:encoded` (RSS) and `content` (Atom), so DEV and other importers get the whole post. A published post without an entry fails the build.
-4. Create `/src/app/blog/[slug]/page.tsx`. Export `metadata = postMetadata(slug)` and render the content component in `<PostLayout slug={slug}>`.
+4. Create `/src/app/blog/[slug]/page.tsx`. Export `generateMetadata()` that returns `postMetadata(slug)` (a function, so the hourly rebuild checks again if the post is live) and render the content component in `<PostLayout slug={slug}>`.
 5. Copy `opengraph-image.tsx` from an existing post and change the slug. It calls `generatePostOGImage`, which makes the image from the title, description and date of the post.
 6. Use `Figure` for a graphic with a caption. Keep a post's own graphics in the post's folder. DEV and most feed readers remove inline SVG, so in feed mode show an SVG diagram as a PNG: add a `route.ts` that calls `svgPngResponse` from `/src/lib/svg-png.ts` (see `/src/app/blog/find-the-link/flow-diagram/route.ts`).
 
 The index (`/blog`), the blog feeds (`/blog/feed.xml` for Atom, `/blog/rss.xml` for RSS 2.0), the site feed (`/feed.xml`) and the OG image read the `posts` array.
+
+### Scheduling a Blog Post
+
+A post with a `date` after today (in `America/New_York`) is scheduled. Until its date it acts like a draft: it has a page with `noindex`, but it is not in the index, the feeds or comments. `isPostLive` in `/src/lib/blog.ts` makes this decision.
+
+The blog pages and feeds revalidate each hour (`revalidate = 3600` in `/src/app/blog/layout.tsx` and the feed routes), so a scheduled post goes live on its date with no new deploy. Compute anything that depends on the date at render time, not at module level. The `blog-scheduled` workflow (`.github/workflows/blog-scheduled.yml`) runs `scripts/blog-announce.ts` each day at 14:00 UTC:
+
+```mermaid
+flowchart LR
+  cron[Daily cron] --> due{Post dated today?}
+  due -- no --> stop[Stop]
+  due -- yes --> wait[Wait for the post in /blog/feed.xml]
+  wait --> bsky[Post to Bluesky]
+  wait --> indexnow[IndexNow]
+  wait --> email[Email with X and Threads text]
+  wait --> dev[DEV job imports it from the feed]
+```
+
+- Optional `social` on a post sets the text for Bluesky, X and Threads. The default is the title and the description.
+- The email (sent with Resend) has one-tap compose links for X and Threads, and for Bluesky when the job did not post there. Without the Resend settings, the job opens a GitHub issue with the same links.
+- Bluesky posts only when the `BLUESKY_HANDLE` variable and the `BLUESKY_APP_PASSWORD` secret exist. It does not post the same link twice.
+- To announce a post that missed its day, run the workflow by hand with its slug. Use `dry_run` to see the text first.
+- Secrets: `BLUESKY_APP_PASSWORD`, `RESEND_API_KEY`, `BLOG_EMAIL_TO`. Variables: `BLUESKY_HANDLE`, `BLOG_EMAIL_FROM`.
 
 ### Adding a New Redirect
 

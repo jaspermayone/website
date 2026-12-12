@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "analyze": "ANALYZE=true bunx --bun next build",
     "prepare": "husky",
-    "indexnow": "bun run scripts/submit-indexnow.ts"
+    "indexnow": "bun run scripts/submit-indexnow.ts",
+    "new-post": "bun run scripts/new-post.ts"
   },
   "dependencies": {
     "@fuma-comment/github-discussions": "1.6.0",

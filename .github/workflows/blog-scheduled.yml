@@ -1,0 +1,55 @@
+name: Publish scheduled blog posts
+
+# A post dated after today goes live on its date, because the blog pages
+# are made again each hour. Each morning this job finds the posts dated
+# today, waits for each to be live, posts it to Bluesky and emails ready
+# text for X and Threads. See scripts/blog-announce.ts.
+on:
+  schedule:
+    # 14:00 UTC is 9:00 (winter) or 10:00 (summer) in New York.
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Announce this live post now, whatever its date"
+        type: string
+        default: ""
+      dry_run:
+        description: "Only print what would be posted"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: blog-scheduled
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Publish and announce
+        env:
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          BLOG_EMAIL_TO: ${{ secrets.BLOG_EMAIL_TO }}
+          BLOG_EMAIL_FROM: ${{ vars.BLOG_EMAIL_FROM }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SLUG: ${{ inputs.slug }}
+        run: >
+          bun run scripts/blog-announce.ts
+          ${{ inputs.dry_run && '--dry-run' || '' }}
+          ${{ inputs.slug != '' && '--slug "$SLUG"' || '' }}

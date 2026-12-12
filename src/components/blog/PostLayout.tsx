@@ -2,7 +2,7 @@ import FOOTER from "@/components/FOOTER";
 import MENU from "@/components/MENU";
 import PostComments from "@/components/blog/PostComments";
 import { commentsEnabled } from "@/lib/comments";
-import { formatPostDate, getPost, postDate } from "@/lib/blog";
+import { formatPostDate, getPost, isPostLive, postDate } from "@/lib/blog";
 import { siteUrl } from "@/lib/defs";
 import { safeJsonLd } from "@/lib/jsonld";
 import { Link } from "next-view-transitions";
@@ -75,7 +75,7 @@ const PostLayout = (props: PostLayoutProps) => {
 
             <div className={bodyStyles}>{children}</div>
 
-            {commentsEnabled && !post.draft && (
+            {commentsEnabled && isPostLive(post) && (
               <PostComments slug={post.slug} />
             )}
 

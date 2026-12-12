@@ -2,10 +2,28 @@ import { posts, siteUrl } from "@/lib/defs";
 import { BlogPost } from "@/lib/types";
 import { Metadata } from "next";
 
-// Posts that are not drafts, newest first.
+// Scheduled posts go live on their date in this time zone.
+export const blogTimeZone = "America/New_York";
+
+// Today as YYYY-MM-DD in the blog's time zone. The site is static, so this
+// is the day of the build: a daily rebuild puts scheduled posts live (see
+// .github/workflows/blog-scheduled.yml).
+export function blogToday(now: Date = new Date()): string {
+  return now.toLocaleDateString("en-CA", { timeZone: blogTimeZone });
+}
+
+// A post is live when it is not a draft and its date is today or earlier.
+// A post with a later date is scheduled: like a draft, it has a page but is
+// not in the index or the feeds.
+export function isPostLive(post: BlogPost, today: string = blogToday()) {
+  return !post.draft && post.date <= today;
+}
+
+// Live posts, newest first.
 export function publishedPosts(): BlogPost[] {
+  const today = blogToday();
   return posts
-    .filter((post) => !post.draft)
+    .filter((post) => isPostLive(post, today))
     .toSorted((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -73,5 +91,7 @@ export function postMetadata(slug: string): Metadata {
       authors: ["Jasper Mayone"],
       tags: post.tags,
     },
+    // Keep drafts and scheduled posts out of search until they are live.
+    ...(isPostLive(post) ? {} : { robots: { index: false, follow: false } }),
   };
 }

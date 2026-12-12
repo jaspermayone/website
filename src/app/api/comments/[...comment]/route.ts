@@ -10,10 +10,12 @@ const handlers = NextComment({
 
 type Handler = typeof handlers.GET;
 
-// Every fuma-comment route starts with /api/comments/<page>. Only real posts
+// Every fuma-comment route starts with /api/comments/<page>. Only live posts
 // may have a thread. Without this check, any signed-in reader could make the
-// server token open a discussion for any page name.
-const postSlugs = new Set(publishedPosts().map((post) => post.slug));
+// server token open a discussion for any page name. The list is made for
+// each request, because a scheduled post goes live while the server runs.
+const isLivePostSlug = (slug: string) =>
+  publishedPosts().some((post) => post.slug === slug);
 
 function onlyPosts(handler: Handler): Handler {
   return async (request, context) => {
@@ -24,7 +26,7 @@ function onlyPosts(handler: Handler): Handler {
     } catch {
       page = "";
     }
-    if (!postSlugs.has(page)) {
+    if (!isLivePostSlug(page)) {
       return NextResponse.json({ message: "Not found" }, { status: 404 });
     }
     return handler(request, context);

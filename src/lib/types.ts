@@ -161,9 +161,10 @@ export interface BlogPost {
   slug: string; // route is /blog/<slug>
   title: string;
   description: string;
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD; a later date schedules the post (see blog.ts)
   tags?: string[];
   draft?: boolean; // a draft has a page but is not in the index or the feed
+  social?: string; // the text for Bluesky, X and Threads; default: title + description
 }
 
 // Props of a post body component (src/app/blog/<slug>/content.tsx).
