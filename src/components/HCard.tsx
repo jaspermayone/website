@@ -47,7 +47,7 @@ export default function HCard() {
       {/* === VISUAL IDENTITY === */}
       <Image
         className="u-photo"
-        src="/images/jmdark-min.webp"
+        src="/images/jmlite-min.webp"
         alt="Jasper Mayone"
         width={200}
         height={200}

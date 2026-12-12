@@ -36,7 +36,7 @@ export async function buildBlogFeed(): Promise<Feed> {
     id: `${siteUrl}/blog`,
     link: `${siteUrl}/blog`,
     language: "en",
-    image: `${siteUrl}/images/jmdark-min.webp`,
+    image: `${siteUrl}/images/jmlite-min.webp`,
     favicon: `${siteUrl}/favicon.ico`,
     copyright: `All rights reserved ${new Date().getFullYear()}, Jasper Mayone`,
     // The newest post sets the date, so the feed changes only with a new post.

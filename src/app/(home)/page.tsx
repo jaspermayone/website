@@ -5,37 +5,10 @@ import FOOTER from "@/components/FOOTER";
 import MENU from "@/components/MENU";
 import RoundedImage from "@/components/RoundedImage";
 import { getAge } from "@/lib/defs";
-import JmDark from "@public/images/jmdark-min.webp";
 import JmLight from "@public/images/jmlite-min.webp";
 import { Link } from "next-view-transitions";
-import { useSyncExternalStore } from "react";
-
-// Subscribe function for useSyncExternalStore
-function subscribeToLightMode(callback: () => void) {
-  const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
-  mediaQuery.addEventListener("change", callback);
-  return () => mediaQuery.removeEventListener("change", callback);
-}
-
-// Get current snapshot for client
-function getLightModeSnapshot() {
-  return window.matchMedia("(prefers-color-scheme: light)").matches;
-}
-
-// Get snapshot for server-side rendering
-function getLightModeServerSnapshot() {
-  return false;
-}
 
 export default function Home() {
-  const isLightMode = useSyncExternalStore(
-    subscribeToLightMode,
-    getLightModeSnapshot,
-    getLightModeServerSnapshot
-  );
-
-  const imgpath = isLightMode ? JmDark : JmLight;
-
   return (
     <div className="mx-auto flex min-h-screen min-w-screen flex-col">
       <MENU pageFirstWord="Jasper" pageSecondWord="Mayone" />
@@ -44,7 +17,7 @@ export default function Home() {
         <div className="mx-5 mt-5 mb-5 flex flex-col gap-8 md:flex-row">
           <div className="mx-auto mt-8 w-64 shrink-0 overflow-hidden md:mx-0 md:self-start">
             <RoundedImage
-              src={imgpath}
+              src={JmLight}
               alt="Jasper Mayone"
               size={250}
               isPriority={true} // Add priority for above-the-fold images
