@@ -1,6 +1,7 @@
 import Figure from "@/components/blog/Figure";
 import PostLink from "@/components/blog/PostLink";
 import ResultBlock from "@/components/blog/ResultBlock";
+import { siteUrl } from "@/lib/defs";
 import { PostContentProps } from "@/lib/types";
 import FlowDiagram, { flowDiagramLabel } from "./FlowDiagram";
 
@@ -35,7 +36,18 @@ export default function FindTheLinkContent({ feed = false }: PostContentProps) {
       </p>
 
       <Figure feed={feed} caption="The whole skill, more or less.">
-        {feed ? <p>{flowDiagramLabel}</p> : <FlowDiagram />}
+        {feed ? (
+          // DEV and most feed readers remove inline SVG, so the feed uses a
+          // PNG of the same diagram, made at build time by flow-diagram/route.ts.
+          <img
+            src={`${siteUrl}/blog/find-the-link/flow-diagram`}
+            alt={flowDiagramLabel}
+            width={1160}
+            height={560}
+          />
+        ) : (
+          <FlowDiagram />
+        )}
       </Figure>
 
       <h2>Two reels</h2>

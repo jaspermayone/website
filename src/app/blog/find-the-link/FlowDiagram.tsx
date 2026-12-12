@@ -41,14 +41,34 @@ const Box = ({ x, y, w, label, fill, dashed }: BoxProps) => (
 export const flowDiagramLabel =
   "How the skill finds a link. It reads the caption of the reel and asks who made the thing. If someone else made it, the skill searches for the original and usually finds it. If the creator made it, the skill checks the bio and the cross-posts and often reports that it is not public.";
 
-const WideDiagram = () => (
+// The props for a standalone SVG file, which has no page CSS: a namespace,
+// a fixed size, the text colour of the light theme and a font by name.
+const standaloneProps = {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: 1160,
+  height: 560,
+  color: "#3f3f46",
+  fontFamily: "Balgin Text, sans-serif",
+};
+
+const pageProps = {
+  className:
+    "mx-auto hidden w-full max-w-[640px] text-zinc-700 sm:block dark:text-zinc-300",
+  style: { fontFamily: "var(--font-balgin), sans-serif" },
+};
+
+interface WideDiagramProps {
+  standalone?: boolean; // for the PNG in the blog feeds
+}
+
+export const WideDiagram = ({ standalone = false }: WideDiagramProps) => (
   <svg
     viewBox="0 0 580 280"
     role="img"
     aria-label={flowDiagramLabel}
-    className="mx-auto hidden w-full max-w-[640px] text-zinc-700 sm:block dark:text-zinc-300"
-    style={{ fontFamily: "var(--font-balgin), sans-serif" }}
+    {...(standalone ? standaloneProps : pageProps)}
   >
+    {standalone && <rect width="100%" height="100%" fill="#ffffff" />}
     <defs>
       <marker
         id="flow-arrow"

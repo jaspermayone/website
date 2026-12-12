@@ -50,6 +50,8 @@ interface NextRedirectItem {
 /** @type {NextConfig} */
 const nextConfig = {
   productionBrowserSourceMaps: false,
+  // resvg has a native binary, which the bundler cannot pack.
+  serverExternalPackages: ["@resvg/resvg-js"],
   experimental: {
     serverSourceMaps: false,
     optimizePackageImports: ["@opentelemetry/api", "ua-parser-js"],
