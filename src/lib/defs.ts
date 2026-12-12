@@ -1251,6 +1251,15 @@ export const posts: BlogPost[] = [
     date: "2026-11-29",
     tags: ["skills", "claude", "tools"],
   },
+  {
+    slug: "phial",
+    title: "My agents kept forgetting things, so I built phial",
+    description:
+      "A memory server for my coding and chat agents, with one record for each fact, nothing deleted, and a review queue that I decide.",
+    date: "2026-12-12",
+    tags: ["phial", "memory", "mcp", "agents"],
+    draft: true,
+  },
 ];
 
 export const slashPages: SlashPage[] = [
