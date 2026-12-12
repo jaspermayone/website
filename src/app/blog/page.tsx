@@ -1,6 +1,6 @@
 import FOOTER from "@/components/FOOTER";
 import MENU from "@/components/MENU";
-import { formatPostDate, publishedPosts } from "@/lib/blog";
+import { formatShortPostDate, postsByYear, publishedPosts } from "@/lib/blog";
 import { siteUrl } from "@/lib/defs";
 import { safeJsonLd } from "@/lib/jsonld";
 import { Metadata } from "next";
@@ -70,29 +70,40 @@ export default function Blog() {
               </p>
             </div>
 
-            <ul className="space-y-8">
-              {posts.map((post) => (
-                <li key={post.slug}>
-                  <time
-                    dateTime={post.date}
-                    className="font-mono text-sm text-zinc-500 dark:text-zinc-400"
-                  >
-                    {formatPostDate(post)}
-                  </time>
+            <div className="space-y-10">
+              {postsByYear().map(([year, yearPosts]) => (
+                <section key={year} aria-labelledby={`year-${year}`}>
                   <h2
-                    className="mt-1 text-2xl font-semibold"
-                    style={{ fontFamily: "var(--font-balgin)" }}
+                    id={`year-${year}`}
+                    className="mb-2 font-mono text-sm text-zinc-400 dark:text-zinc-500"
                   >
-                    <Link href={`/blog/${post.slug}`} className="lnk">
-                      {post.title}
-                    </Link>
+                    {year}
                   </h2>
-                  <p className="mt-2 leading-relaxed text-zinc-600 dark:text-zinc-300">
-                    {post.description}
-                  </p>
-                </li>
+                  <ul>
+                    {yearPosts.map((post) => (
+                      <li key={post.slug}>
+                        <h3>
+                          <Link
+                            href={`/blog/${post.slug}`}
+                            className="group -mx-3 flex items-baseline gap-4 rounded-lg px-3 py-2 transition-colors hover:bg-zinc-100 sm:gap-6 dark:hover:bg-zinc-800/60"
+                          >
+                            <time
+                              dateTime={post.date}
+                              className="w-14 shrink-0 font-mono text-sm text-zinc-500 tabular-nums dark:text-zinc-400"
+                            >
+                              {formatShortPostDate(post)}
+                            </time>
+                            <span className="text-lg text-zinc-900 decoration-wavy underline-offset-4 group-hover:text-[#56ba8e] group-hover:underline dark:text-zinc-100">
+                              {post.title}
+                            </span>
+                          </Link>
+                        </h3>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
           </div>
         </main>
         <FOOTER />

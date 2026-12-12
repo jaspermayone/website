@@ -31,6 +31,25 @@ export function formatPostDate(post: BlogPost): string {
   });
 }
 
+// The short date for a row in the blog index, which groups posts by year.
+export function formatShortPostDate(post: BlogPost): string {
+  return postDate(post).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+// Published posts grouped by year, newest year first.
+export function postsByYear(): [string, BlogPost[]][] {
+  const groups = new Map<string, BlogPost[]>();
+  for (const post of publishedPosts()) {
+    const year = post.date.slice(0, 4);
+    groups.set(year, [...(groups.get(year) ?? []), post]);
+  }
+  return [...groups.entries()];
+}
+
 export function postMetadata(slug: string): Metadata {
   const post = getPost(slug);
   const url = `${siteUrl}/blog/${post.slug}`;
