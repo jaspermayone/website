@@ -44,6 +44,8 @@ export default function FindTheLinkContent({ feed = false }: PostContentProps) {
             alt={flowDiagramLabel}
             width={1160}
             height={560}
+            // Without lazy, React adds a <link rel="preload"> to the markup.
+            loading="lazy"
           />
         ) : (
           <FlowDiagram />

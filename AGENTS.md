@@ -759,11 +759,13 @@ When adding tests:
 ### Adding a Blog Post
 
 1. Add an entry to the `posts` array in `/src/lib/defs.ts` (`slug`, `title`, `description`, `date` as `YYYY-MM-DD`, optional `tags`). Set `draft: true` to keep the post out of the index and the feed.
-2. Create `/src/app/blog/[slug]/page.tsx`. Export `metadata = postMetadata(slug)` and wrap the content in `<PostLayout slug={slug}>`.
-3. Copy `opengraph-image.tsx` from an existing post and change the slug. It calls `generatePostOGImage`, which makes the image from the title, description and date of the post.
-4. Use `Figure` for a graphic with a caption. Keep a post's own graphics in the post's folder.
+2. Write the body in `/src/app/blog/[slug]/content.tsx`. Export a component that takes `PostContentProps` and passes its `feed` prop to `Figure`, `ResultBlock` and `PostLink`. With `feed`, they render plain HTML for the feeds.
+3. Add the component to `postContent` in `/src/lib/blog-content.ts`. The feeds put the full body of each post in `content:encoded` (RSS) and `content` (Atom), so DEV and other importers get the whole post. A published post without an entry fails the build.
+4. Create `/src/app/blog/[slug]/page.tsx`. Export `metadata = postMetadata(slug)` and render the content component in `<PostLayout slug={slug}>`.
+5. Copy `opengraph-image.tsx` from an existing post and change the slug. It calls `generatePostOGImage`, which makes the image from the title, description and date of the post.
+6. Use `Figure` for a graphic with a caption. Keep a post's own graphics in the post's folder. DEV and most feed readers remove inline SVG, so in feed mode show an SVG diagram as a PNG: add a `route.ts` that calls `svgPngResponse` from `/src/lib/svg-png.ts` (see `/src/app/blog/find-the-link/flow-diagram/route.ts`).
 
-The index (`/blog`), the blog feeds (`/blog/feed.xml` for Atom, `/blog/rss.xml` for RSS 2.0), the site feed (`/feed.xml`) and the OG image read the `posts` array. No other change is necessary.
+The index (`/blog`), the blog feeds (`/blog/feed.xml` for Atom, `/blog/rss.xml` for RSS 2.0), the site feed (`/feed.xml`) and the OG image read the `posts` array.
 
 ### Adding a New Redirect
 

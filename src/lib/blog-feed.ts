@@ -9,7 +9,7 @@ export const blogRssUrl = `${siteUrl}/blog/rss.xml`;
 
 // The full HTML of a post, for content:encoded (RSS) and content (Atom).
 // DEV and other importers take the post body from this field.
-async function renderPostHtml(slug: string): Promise<string> {
+export async function renderPostHtml(slug: string): Promise<string> {
   const Content = postContent[slug];
   if (!Content) {
     throw new Error(
