@@ -158,6 +158,12 @@ async function main() {
           `Update returned ${update.status}: ${await update.text()}`
         );
       }
+      // The job skips a draft with a cover next time, so a draft that DEV
+      // saved but did not publish must fail now, or nobody would see it.
+      const saved = (await update.json()) as { published?: boolean };
+      if (saved.published !== true) {
+        throw new Error("DEV saved the cover but did not publish the post");
+      }
       console.log(`Published "${draft.title}" with ${cover}`);
     } catch (error) {
       const message = `"${draft.title}": ${(error as Error).message}`;

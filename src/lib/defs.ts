@@ -65,7 +65,6 @@ export function pageHref(slug: string): string {
   "gpg",
   "ssh",
   "pfp",
-  "now",
   "panera",
   "uses",
   "podroll",
@@ -84,7 +83,6 @@ export const pages: PageItem[] = [
     order: 3,
     group: "work",
   },
-  { text: "Now", slug: "now", showInNav: true, order: 4, group: "pages" },
   {
     text: "Contact",
     slug: "contact",
@@ -1270,11 +1268,6 @@ export const slashPages: SlashPage[] = [
     slug: "photos",
     name: "Photos",
     description: "A gallery of photos I've taken",
-  },
-  {
-    slug: "now",
-    name: "Now",
-    description: "What I'm currently up to - auto-updating status",
   },
   {
     slug: "blog",

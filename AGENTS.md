@@ -567,7 +567,7 @@ title: {
 
 - Homepage: 1.0 (weekly)
 - High-priority pages (/portfolio, /contact): 1.0 (weekly)
-- Medium-priority (/now, /uses, etc.): 0.7 (weekly)
+- Medium-priority (/uses, etc.): 0.7 (weekly)
 - Other pages: 0.5 (monthly)
 
 **Excluded:** `/icon.png`, `/robots.txt`, `/blank`, `/api/*`

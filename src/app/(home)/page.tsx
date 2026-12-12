@@ -136,12 +136,7 @@ export default function Home() {
               </p>
 
               <p className="text-sm text-zinc-600 dark:text-white/70">
-                This site has more corners than the menu lets on. See what
-                Jasper is up to{" "}
-                <Link className="lnk" href="/now">
-                  right now
-                </Link>
-                , the{" "}
+                This site has more corners than the menu lets on. See the{" "}
                 <Link className="lnk" href="/uses">
                   tools they swear by
                 </Link>
