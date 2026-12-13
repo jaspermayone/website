@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "f81cc4ff56a5",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 6,
+  "files_touched": [
+    ".github/workflows/blog-scheduled.yml",
+    "AGENTS.md",
+    "bun.lock",
+    "package.json",
+    "scripts/blog-announce.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f8/1cc4ff56a5/0/metadata.json",
+      "transcript": "/f8/1cc4ff56a5/0/full.jsonl",
+      "compact_transcript": "/f8/1cc4ff56a5/0/transcript.jsonl",
+      "content_hash": "/f8/1cc4ff56a5/0/content_hash.txt",
+      "prompt": "/f8/1cc4ff56a5/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 118,
+    "cache_creation_tokens": 55219,
+    "cache_read_tokens": 11492051,
+    "output_tokens": 22177,
+    "api_call_count": 51,
+    "subagent_tokens": {
+      "input_tokens": 22,
+      "cache_creation_tokens": 72882,
+      "cache_read_tokens": 672588,
+      "output_tokens": 7870,
+      "api_call_count": 9
+    }
+  },
+  "redaction": {
+    "replacements": 23,
+    "layers": {
+      "betterleaks": 4,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 20,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 1
+    }
+  }
+}
