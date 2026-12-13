@@ -786,10 +786,10 @@ flowchart LR
 ```
 
 - Optional `social` on a post sets the text for Bluesky, X and Threads. The default is the title and the description.
-- The email (sent with Resend) has one-tap compose links for Bluesky, X and Threads. Nothing posts by itself. When Resend is not set up or the send fails, the job opens a GitHub issue with the same links.
+- The email (sent over Gmail SMTP as the automate account, with its own app password) has one-tap compose links for Bluesky, X and Threads. Nothing posts by itself. When SMTP is not set up or the send fails, the job opens a GitHub issue with the same links.
 - The job finds posts by `date === today`. A post that misses its run is not tried again the next day, and a run again sends a second email.
 - To announce a post that missed its day, run the workflow by hand with its slug. Use `dry_run` to see the text first.
-- Secrets: `RESEND_API_KEY`, `BLOG_EMAIL_TO`. Variable: `BLOG_EMAIL_FROM`.
+- Secrets: `SMTP_PASSWORD`, `BLOG_EMAIL_TO`. Variable: `SMTP_USER`.
 - The build fails when a post that is not a draft has no entry in `blog-content.ts`, scheduled posts too (see `blog-feed.ts`).
 
 ### Adding a New Redirect

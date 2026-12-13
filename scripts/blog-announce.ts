@@ -10,8 +10,8 @@
  *   1. waits until the post is in the live blog feed and its page is no
  *      longer noindex,
  *   2. tells IndexNow about the new URL,
- *   3. emails you (with Resend) ready text and one-tap compose links for
- *      Bluesky, X and Threads. Without Resend, or when the send fails, it
+ *   3. emails you (over SMTP) ready text and one-tap compose links for
+ *      Bluesky, X and Threads. Without SMTP, or when the send fails, it
  *      opens a GitHub issue with the same links.
  *
  * Usage:
@@ -21,10 +21,11 @@
  * again). --dry-run prints the text and changes nothing, and --html adds the
  * email HTML to it.
  *
- * Env: RESEND_API_KEY, BLOG_EMAIL_TO, BLOG_EMAIL_FROM, GITHUB_TOKEN,
+ * Env: SMTP_USER, SMTP_PASSWORD, BLOG_EMAIL_TO, GITHUB_TOKEN,
  * GITHUB_REPOSITORY.
  */
 
+import { createTransport } from "nodemailer";
 import { blogToday, getPost, isPostLive } from "../src/lib/blog";
 import { posts, siteUrl } from "../src/lib/defs";
 import type { BlogPost } from "../src/lib/types";
@@ -211,28 +212,32 @@ export function issueBody(post: BlogPost, text: SocialText) {
   ].join("\n");
 }
 
-// Send the share email with Resend. Returns false when it is not set up.
+// Send the share email over SMTP (Gmail, as the automate account).
+// Returns false when it is not set up.
 async function sendEmail(subject: string, html: string): Promise<boolean> {
-  const key = env("RESEND_API_KEY");
+  const user = env("SMTP_USER");
+  // Google shows an app password in groups with spaces. Drop them.
+  const pass = env("SMTP_PASSWORD")?.replace(/\s+/g, "");
   const to = env("BLOG_EMAIL_TO");
-  const from = env("BLOG_EMAIL_FROM");
-  if (!key || !to || !from) {
-    console.log("Resend is not set up: not sending an email.");
+  if (!user || !pass || !to) {
+    console.log("SMTP is not set up: not sending an email.");
     return false;
   }
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    signal: timeout(),
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-      "User-Agent": "blog-announce",
-    },
-    body: JSON.stringify({ from, to: [to], subject, html }),
+  const transport = createTransport({
+    host: "smtp.gmail.com",
+    port: 587,
+    secure: false,
+    requireTLS: true,
+    auth: { user, pass },
+    connectionTimeout: 30_000,
+    socketTimeout: 30_000,
   });
-  if (!response.ok) {
-    throw new Error(`Resend: ${response.status} ${await response.text()}`);
-  }
+  await transport.sendMail({
+    from: { name: "Blog bot", address: user },
+    to,
+    subject,
+    html,
+  });
   console.log("Sent the share email.");
   return true;
 }

@@ -42,9 +42,9 @@ jobs:
 
       - name: Publish and announce
         env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SMTP_USER: ${{ vars.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           BLOG_EMAIL_TO: ${{ secrets.BLOG_EMAIL_TO }}
-          BLOG_EMAIL_FROM: ${{ vars.BLOG_EMAIL_FROM }}
           GITHUB_TOKEN: ${{ github.token }}
           SLUG: ${{ inputs.slug }}
         run: >
