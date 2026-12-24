@@ -1,6 +1,7 @@
 import { NowPlaying, NowPlayingResponse } from "./types";
 
 const API = "https://api.spotify.com/v1/me";
+const HOME = "https://open.spotify.com";
 const TOP_ARTIST_CACHE = 6 * 60 * 60 * 1000;
 const RESULT_CACHE = 30 * 1000;
 
@@ -11,7 +12,8 @@ interface SpotifyTrack {
 }
 
 let token: { value: string; expiresAt: number } | undefined;
-let topArtist: { value: string | null; readAt: number } | undefined;
+type TopArtist = NowPlayingResponse["topArtist"];
+let topArtist: { value: TopArtist; readAt: number } | undefined;
 let result: { value: NowPlayingResponse; readAt: number } | undefined;
 
 async function getAccessToken(): Promise<string | null> {
@@ -64,7 +66,7 @@ function toNowPlaying(track: SpotifyTrack, playing: boolean): NowPlaying {
   return {
     track: track.name,
     artist: track.artists.map((artist) => artist.name).join(", "),
-    url: track.external_urls?.spotify ?? "https://open.spotify.com",
+    url: track.external_urls?.spotify ?? HOME,
     playing,
   };
 }
@@ -79,7 +81,7 @@ async function getCurrent(accessToken: string): Promise<NowPlaying | null> {
   return last ? toNowPlaying(last, false) : null;
 }
 
-async function getTopArtist(accessToken: string): Promise<string | null> {
+async function getTopArtist(accessToken: string): Promise<TopArtist> {
   if (topArtist && Date.now() - topArtist.readAt < TOP_ARTIST_CACHE) {
     return topArtist.value;
   }
@@ -87,7 +89,13 @@ async function getTopArtist(accessToken: string): Promise<string | null> {
     "/top/artists?time_range=short_term&limit=1",
     accessToken
   );
-  topArtist = { value: top?.items?.[0]?.name ?? null, readAt: Date.now() };
+  const artist = top?.items?.[0];
+  topArtist = {
+    value: artist
+      ? { name: artist.name, url: artist.external_urls?.spotify ?? HOME }
+      : null,
+    readAt: Date.now(),
+  };
   return topArtist.value;
 }
 

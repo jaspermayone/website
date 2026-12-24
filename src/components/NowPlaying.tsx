@@ -1,7 +1,7 @@
 "use client";
 import { NowPlayingResponse } from "@/lib/types";
-import { MusicNotesIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
+import { SiSpotify } from "react-icons/si";
 
 /** The song that plays on Spotify, or the last one. Empty without data. */
 export default function NowPlaying({ color }: { color: string }) {
@@ -21,7 +21,8 @@ export default function NowPlaying({ color }: { color: string }) {
 
   return (
     <p className="flex max-w-full min-w-0 items-center gap-x-1.5">
-      <MusicNotesIcon size={14} className="shrink-0" aria-hidden="true" />
+      {/* Spotify asks for its icon and a link next to its data. */}
+      <SiSpotify size={14} className="shrink-0" title="Spotify" />
       <span className="shrink-0">
         {playing ? "Listening to" : "Last played"}
       </span>
@@ -30,12 +31,12 @@ export default function NowPlaying({ color }: { color: string }) {
         target="_blank"
         rel="noopener noreferrer"
         title={track}
-        className="max-w-40 truncate underline underline-offset-2 transition-colors duration-200 hover:!text-[#56ba8e]"
+        className="max-w-48 truncate underline underline-offset-2 transition-colors duration-200 hover:!text-[#56ba8e]"
         style={{ color }}
       >
         {track}
       </a>
-      <span className="max-w-32 truncate" title={artist}>
+      <span className="max-w-40 truncate" title={artist}>
         by {artist}
       </span>
     </p>

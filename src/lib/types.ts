@@ -240,5 +240,5 @@ export interface NowPlaying {
 export interface NowPlayingResponse {
   current: NowPlaying | null;
   /** The most played artist of about the last four weeks. */
-  topArtist: string | null;
+  topArtist: { name: string; url: string } | null;
 }

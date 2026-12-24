@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ExternalLink";
 import { NowPlayingResponse } from "@/lib/types";
 import { useEffect, useState } from "react";
 
@@ -6,7 +7,7 @@ import { useEffect, useState } from "react";
 export default function LiveStatus() {
   // Undefined while it loads, null when there is nothing to show.
   const [sentence, setSentence] = useState<string | null>();
-  const [topArtist, setTopArtist] = useState<string | null>();
+  const [topArtist, setTopArtist] = useState<NowPlayingResponse["topArtist"]>();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -32,7 +33,16 @@ export default function LiveStatus() {
   return (
     <p className="min-h-15 text-sm text-zinc-600 sm:min-h-10 dark:text-white/70">
       {sentence}
-      {topArtist && ` Lately I've been listening to a lot of ${topArtist}.`}
+      {topArtist && (
+        <>
+          {" "}
+          Lately I&apos;ve been listening to a lot of{" "}
+          <ExternalLink className="lnk" href={topArtist.url}>
+            {topArtist.name}
+          </ExternalLink>{" "}
+          on Spotify.
+        </>
+      )}
     </p>
   );
 }
