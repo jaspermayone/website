@@ -1,5 +1,6 @@
 // components/FOOTER.tsx
 import CurrentYear from "@/components/CurrentYear";
+import NowPlaying from "@/components/NowPlaying";
 import { socialLinks } from "@/lib/defs";
 import LilHeart from "@public/images/lil-heart.png";
 import Image from "next/image";
@@ -42,6 +43,7 @@ export default function FOOTER({ color, addBackground }: FooterProps) {
             />{" "}
             in <i>Boston, Massachusetts</i>
           </p>
+          <NowPlaying color={textColor} />
           <ul className="flex items-center gap-x-3">
             {socialLinks.map(({ href, label, Icon }) => (
               <li key={label}>

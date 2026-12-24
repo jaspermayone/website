@@ -200,3 +200,40 @@ export interface HardwareItem {
     | "3d-printer"
     | "networking";
 }
+
+export interface HomeArea {
+  name: string;
+  /** Two-letter US state code. */
+  region: string;
+  lat: number;
+  lng: number;
+  /** Omit it to cover the whole state. */
+  radiusKm?: number;
+}
+
+/** The stored location. It never holds exact coordinates. */
+export interface LiveLocation {
+  /** "Pittsburgh, PA", "Paris, France", or the name of a home area. */
+  place: string;
+  /** Two-letter US state code. Empty outside the US. */
+  region: string;
+  home: boolean;
+  lat: number;
+  lng: number;
+  updatedAt: number;
+  /** The last value sent to the GitHub profile. */
+  githubLocation?: string;
+}
+
+export interface NowPlaying {
+  track: string;
+  artist: string;
+  url: string;
+  playing: boolean;
+}
+
+export interface NowPlayingResponse {
+  current: NowPlaying | null;
+  /** The most played artist of about the last four weeks. */
+  topArtist: string | null;
+}

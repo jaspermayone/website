@@ -14,6 +14,7 @@ import {
   Friend,
   Hackathon,
   HardwareItem,
+  HomeArea,
   HostedService,
   MaintainedProject,
   OpenSourceContribution,
@@ -30,6 +31,16 @@ import {
 // Site-wide constants - single source of truth
 export const siteUrl = "https://jaspermayone.com";
 export const primaryEmail = "me@jaspermayone.com";
+
+// The live location shows these places only as "home", never the town.
+// The first match wins. Coordinates are the middle of each area.
+export const homeAreas: HomeArea[] = [
+  { name: "Boston", region: "MA", lat: 42.36, lng: -71.06, radiusKm: 40 },
+  { name: "Vermont", region: "VT", lat: 44.0, lng: -72.7 },
+];
+
+// The GitHub profile location while at home. Travel replaces it with the city.
+export const homeGitHubLocation = "Boston, USA / Vermont, USA";
 
 const birthDate = new Date("2006-08-05T00:00:00Z");
 
