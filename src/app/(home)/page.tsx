@@ -85,7 +85,7 @@ export default function Home() {
                 focused on web security and privacy, including{" "}
                 <ExternalLink
                   className="lnk"
-                  href="phish.directory"
+                  href="https://phish.directory"
                   aria-label="phish.directory"
                 >
                   phish.directory

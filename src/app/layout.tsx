@@ -392,16 +392,6 @@ export default function RootLayout({
           title="slash pages"
           href="/feed.xml"
         />
-        <link
-          rel="preconnect"
-          href="https://kit.fontawesome.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://ka-f.fontawesome.com"
-          crossOrigin="anonymous"
-        />
 
         <Script
           strategy="afterInteractive"
@@ -495,10 +485,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ThemeUpdater />
-          <Script
-            src="https://kit.fontawesome.com/96163f3b63.js"
-            crossOrigin="anonymous"
-          />
           <ViewTransitions>{children}</ViewTransitions>
           <SpeedInsights />
         </ThemeProvider>
