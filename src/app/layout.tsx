@@ -397,6 +397,8 @@ export default function RootLayout({
           strategy="afterInteractive"
           src="https://umami.hogwarts.dev/script.js"
           data-website-id="00bdf44f-0b0b-4c26-bc25-730672583d82"
+          // Count the live site only, not localhost or preview deploys.
+          data-domains="jaspermayone.com"
         />
 
         {/* Enhanced favicon setup */}
