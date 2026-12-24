@@ -44,7 +44,17 @@ export const homeAreas: HomeArea[] = [
     // West, south, east, north. The box also covers parts of the neighbors,
     // so those need their own state name to count as travel.
     bounds: [-73.44, 42.72, -71.46, 45.02],
-    neighbors: ["NH", "NEW HAMPSHIRE", "NY", "NEW YORK", "MA", "MASSACHUSETTS"],
+    neighbors: [
+      "NH",
+      "NEW HAMPSHIRE",
+      "NY",
+      "NEW YORK",
+      "MA",
+      "MASSACHUSETTS",
+      "QC",
+      "QUEBEC",
+      "QUÉBEC",
+    ],
   },
 ];
 

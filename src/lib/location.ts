@@ -140,7 +140,8 @@ export async function saveLocation(
       githubLocation = wanted;
       github = "updated";
     } catch (error) {
-      // The next update tries again, because githubLocation did not change.
+      // Forget the last value, so the next update tries again.
+      githubLocation = undefined;
       console.error("GitHub profile location update failed:", error);
       github = "failed";
     }
