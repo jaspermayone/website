@@ -1,10 +1,17 @@
 "use client";
 import { NowPlayingResponse } from "@/lib/types";
+import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { SiSpotify } from "react-icons/si";
 
 /** The song that plays on Spotify, or the last one. Empty without data. */
-export default function NowPlaying({ color }: { color: string }) {
+export default function NowPlaying({
+  color,
+  addBackground,
+}: {
+  color: string;
+  addBackground?: boolean;
+}) {
   const [data, setData] = useState<NowPlayingResponse | null>(null);
 
   useEffect(() => {
@@ -21,8 +28,17 @@ export default function NowPlaying({ color }: { color: string }) {
 
   return (
     <p className="flex max-w-full min-w-0 items-center gap-x-1.5">
-      {/* Spotify asks for its icon and a link next to its data. */}
-      <SiSpotify size={14} className="shrink-0" title="Spotify" />
+      {/* Spotify asks for its icon, in black or white, and a link next to its
+          data. */}
+      <SiSpotify
+        size={21}
+        role="img"
+        title="Spotify"
+        className={cn(
+          "shrink-0 text-black",
+          !addBackground && "dark:text-white"
+        )}
+      />
       <span className="shrink-0">
         {playing ? "Listening to" : "Last played"}
       </span>

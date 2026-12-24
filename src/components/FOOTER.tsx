@@ -43,7 +43,7 @@ export default function FOOTER({ color, addBackground }: FooterProps) {
             />{" "}
             in <i>Boston, Massachusetts</i>
           </p>
-          <NowPlaying color={textColor} />
+          <NowPlaying color={textColor} addBackground={addBackground} />
           <ul className="flex items-center gap-x-3">
             {socialLinks.map(({ href, label, Icon }) => (
               <li key={label}>
