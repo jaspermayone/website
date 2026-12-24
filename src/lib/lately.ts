@@ -1,4 +1,4 @@
-import { blogToday } from "@/lib/blog";
+import { blogTimeZone, blogToday } from "@/lib/blog";
 import {
   appearances,
   concertsByYear,
@@ -158,17 +158,24 @@ export function featuredProjects(count: number): ProjectItem[] {
     .slice(0, count);
 }
 
-// "Oct 2021" as a sortable number. A photo without a date sorts last.
-function photoTime(photo: Photo): number {
-  const [name, year] = (photo.exif?.date ?? "").split(" ");
-  const month = months.indexOf(name);
-  return month < 0 ? 0 : Number(year) * 12 + month;
+// Today in words, in the site's time zone: "Thursday, December 24, 2026".
+export function todayInWords(now: Date = new Date()): string {
+  return now.toLocaleDateString("en-US", {
+    timeZone: blogTimeZone,
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
-// The newest landscape photos, so the home page row has one height.
-export function latestPhotos(count: number): Photo[] {
-  return photos
-    .filter((photo) => photo.image.width > photo.image.height)
-    .toSorted((a, b) => photoTime(b) - photoTime(a))
-    .slice(0, count);
+// Landscape photos in a random order, so the home page row has one height
+// and each visit shows other photos.
+export function randomPhotos(count: number): Photo[] {
+  const pool = photos.filter((photo) => photo.image.width > photo.image.height);
+  for (let index = pool.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [pool[index], pool[other]] = [pool[other], pool[index]];
+  }
+  return pool.slice(0, count);
 }

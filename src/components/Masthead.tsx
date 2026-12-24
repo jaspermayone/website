@@ -21,7 +21,7 @@ const navLink =
  */
 export default function Masthead() {
   return (
-    <header className="flex flex-col gap-3">
+    <header className="flex flex-col gap-2">
       <nav
         aria-label="main menu"
         className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 md:grid md:grid-cols-[1fr_auto_1fr]"
@@ -42,7 +42,7 @@ export default function Masthead() {
           </ul>
         ))}
         <h1
-          className="order-first w-full text-center text-[clamp(2.5rem,6vw,4.75rem)] leading-none tracking-[-0.02em] md:order-none md:w-auto"
+          className="order-first w-full text-center text-[clamp(2rem,4.4vw,3rem)] leading-none tracking-[-0.02em] md:order-none md:w-auto"
           style={{ viewTransitionName: "page-title" }}
         >
           Jasper Mayone

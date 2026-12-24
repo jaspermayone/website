@@ -9,17 +9,18 @@ import {
   featuredProjects,
   formatLooseDate,
   latelyItems,
-  latestPhotos,
   projectHref,
+  randomPhotos,
+  todayInWords,
 } from "@/lib/lately";
 import { photos } from "@/lib/photos";
 import JmLight from "@public/images/jmlite-min.webp";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 
-// The latest post and the "Also lately" list depend on the date, so the page
-// is built again each hour, like the blog (see src/app/blog/layout.tsx).
-export const revalidate = 3600;
+// Each request renders the page: the dateline shows today, the photos are a
+// new random set, and a scheduled post becomes the lead on its date.
+export const dynamic = "force-dynamic";
 
 const link =
   "text-[#177a4e] underline decoration-wavy decoration-1 underline-offset-4 transition-colors hover:text-[#0e5235] dark:text-[#6fd3a4] dark:hover:text-[#a5e6c8]";
@@ -28,7 +29,7 @@ const titleLink =
   "text-[#177a4e] transition-colors hover:text-[#0e5235] dark:text-[#6fd3a4] dark:hover:text-[#a5e6c8]";
 const muted = "text-zinc-600 dark:text-zinc-400";
 const rule = "border-zinc-300 dark:border-zinc-700";
-const sectionTitle = "text-[1.75rem] leading-tight tracking-[-0.02em]";
+const sectionTitle = "text-2xl leading-tight tracking-[-0.02em]";
 
 // The pages that the top nav does not show, for the "More corners" line.
 const corners = pages
@@ -42,31 +43,33 @@ function photoCaption(date?: string, camera?: string): string {
 export default function Home() {
   const [post] = publishedPosts();
   const lately = latelyItems();
-  const recentPhotos = latestPhotos(3);
+  const homePhotos = randomPhotos(3);
   const projects = featuredProjects(4);
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-[1240px] flex-col gap-12 px-5 pt-7 font-[family-name:var(--font-balgin)] text-[17px] leading-normal text-zinc-900 sm:px-8 lg:px-16 dark:text-zinc-100">
+    <div className="mx-auto flex min-h-screen w-full max-w-[1080px] flex-col gap-10 px-5 pt-6 font-[family-name:var(--font-balgin)] text-base leading-normal text-zinc-900 sm:px-8 dark:text-zinc-100">
       <ConfettiGate />
       <div className="flex flex-col gap-3">
         <Masthead />
-        <p className={`flex justify-between gap-6 text-[15px] ${muted}`}>
-          <span>Boston, Massachusetts</span>
+        <p
+          className={`flex flex-wrap justify-between gap-x-6 text-sm ${muted}`}
+        >
+          <span>Boston, Massachusetts · {todayInWords()}</span>
           <span>
             <i>he/they</i>
           </span>
         </p>
       </div>
 
-      <main className="flex flex-1 flex-col gap-14">
-        <section className="flex flex-wrap gap-x-14 gap-y-10">
-          <div className="flex min-w-0 flex-[999_1_32rem] flex-col gap-5">
+      <main className="flex flex-1 flex-col gap-11">
+        <section className="flex flex-wrap gap-x-12 gap-y-9">
+          <div className="flex min-w-0 flex-[999_1_30rem] flex-col gap-4">
             {post && (
-              <article className="flex flex-col gap-5">
-                <p className={`text-[15px] ${muted}`}>
+              <article className="flex flex-col gap-4">
+                <p className={`text-sm ${muted}`}>
                   Latest post · {formatPostDate(post)}
                 </p>
-                <h2 className="text-[clamp(2.5rem,6vw,5.25rem)] leading-none tracking-[-0.02em] text-balance">
+                <h2 className="text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.05] tracking-[-0.02em] text-balance">
                   <Link
                     href={`/blog/${post.slug}`}
                     className="transition-colors hover:text-[#177a4e] dark:hover:text-[#6fd3a4]"
@@ -74,10 +77,10 @@ export default function Home() {
                     {post.title}
                   </Link>
                 </h2>
-                <p className="max-w-[34em] text-[clamp(1.2rem,1.7vw,1.45rem)] leading-[1.45] text-zinc-700 dark:text-zinc-300">
+                <p className="max-w-[34em] text-lg leading-[1.45] text-zinc-700 dark:text-zinc-300">
                   {post.description}
                 </p>
-                <p className="text-lg">
+                <p>
                   <Link href={`/blog/${post.slug}`} className={link}>
                     Read the post
                   </Link>
@@ -88,19 +91,19 @@ export default function Home() {
               </article>
             )}
             <div
-              className={`mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 ${post ? `border-t pt-7 ${rule}` : ""}`}
+              className={`mt-auto flex flex-wrap items-center gap-x-5 gap-y-4 ${post ? `border-t pt-6 ${rule}` : ""}`}
             >
               <Image
                 src={JmLight}
                 alt="Jasper Mayone"
-                width={104}
-                height={104}
+                width={88}
+                height={88}
                 priority
                 placeholder="blur"
                 className="aspect-square shrink-0 rounded-[5px] object-cover object-top"
                 style={{ viewTransitionName: "profile-image" }}
               />
-              <p className="max-w-[36em] flex-[1_1_20rem] text-lg text-zinc-700 dark:text-zinc-300">
+              <p className="max-w-[36em] flex-[1_1_20rem] text-zinc-700 dark:text-zinc-300">
                 I&apos;m Jasper. I&apos;m a computer science student at{" "}
                 <ExternalLink className={link} href="https://wit.edu">
                   Wentworth
@@ -122,13 +125,13 @@ export default function Home() {
           </div>
 
           {lately.length > 0 && (
-            <aside className={`min-w-0 flex-[1_1_19rem] border-t ${rule}`}>
-              <h2 className="pt-3.5 pb-1.5 text-xl">Also lately</h2>
+            <aside className={`min-w-0 flex-[1_1_17rem] border-t ${rule}`}>
+              <h2 className="pt-3 pb-1 text-lg">Also lately</h2>
               <ul>
                 {lately.map((item) => (
                   <li
                     key={`${item.kind}-${item.title}`}
-                    className={`flex flex-col gap-0.5 border-b py-3.5 last:border-b-0 ${rule}`}
+                    className={`flex flex-col gap-0.5 border-b py-3 last:border-b-0 ${rule}`}
                   >
                     <span className={`text-sm ${muted}`}>
                       {item.kind} · {formatLooseDate(item.date)}
@@ -136,22 +139,20 @@ export default function Home() {
                     {item.external ? (
                       <ExternalLink
                         href={item.href}
-                        className={`text-lg leading-snug ${titleLink}`}
+                        className={`leading-snug ${titleLink}`}
                       >
                         {item.title}
                       </ExternalLink>
                     ) : (
                       <Link
                         href={item.href}
-                        className={`text-lg leading-snug ${titleLink}`}
+                        className={`leading-snug ${titleLink}`}
                       >
                         {item.title}
                       </Link>
                     )}
                     {item.detail && (
-                      <span className={`text-[15px] ${muted}`}>
-                        {item.detail}
-                      </span>
+                      <span className={`text-sm ${muted}`}>{item.detail}</span>
                     )}
                   </li>
                 ))}
@@ -169,7 +170,7 @@ export default function Home() {
           </div>
           <PhotoShield>
             <ul className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-              {recentPhotos.map((photo) => (
+              {homePhotos.map((photo) => (
                 <li key={photo.image.src}>
                   <figure className="flex flex-col gap-2">
                     <Image
@@ -202,11 +203,11 @@ export default function Home() {
               <li key={project.title} className="flex flex-col gap-1.5">
                 <ExternalLink
                   href={projectHref(project)!}
-                  className={`text-2xl leading-tight tracking-[-0.02em] ${titleLink}`}
+                  className={`text-xl leading-tight tracking-[-0.02em] ${titleLink}`}
                 >
                   {project.title}
                 </ExternalLink>
-                <span className="text-zinc-700 dark:text-zinc-300">
+                <span className="text-[15px] text-zinc-700 dark:text-zinc-300">
                   {project.description}
                 </span>
               </li>
@@ -218,7 +219,7 @@ export default function Home() {
           className={`flex flex-wrap items-baseline gap-x-14 gap-y-3 border-t pt-3.5 ${rule}`}
         >
           <h2 className={sectionTitle}>More corners</h2>
-          <p className="flex-[1_1_26rem] text-[19px] leading-[1.7]">
+          <p className="flex-[1_1_26rem] text-[17px] leading-[1.7]">
             {corners.map((item, index) => (
               <span key={item.slug}>
                 <Link href={pageHref(item.slug)} className={link}>
