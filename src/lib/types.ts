@@ -224,6 +224,8 @@ export interface LiveLocation {
   lat: number;
   lng: number;
   updatedAt: number;
+  /** Phone battery in percent, and when the phone sent it. */
+  battery?: { level: number; at: number };
   /** The last value sent to the GitHub profile. */
   githubLocation?: string;
 }

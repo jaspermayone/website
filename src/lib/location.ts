@@ -10,6 +10,9 @@ const REFRESH_AFTER = 24 * HOUR;
 const STALE_AFTER = 4 * 24 * HOUR;
 const READ_CACHE = 5 * 60 * 1000;
 
+// A battery level is old news much sooner than a city.
+const BATTERY_STALE_AFTER = 3 * HOUR;
+
 const US_NAMES = ["us", "usa", "united states", "united states of america"];
 
 export interface Visitor {
@@ -44,6 +47,16 @@ function coordinate(value: unknown, limit: number): number | null {
   if (typeof value === "string" && !value.trim()) return null;
   const number = Number(value);
   return Number.isFinite(number) && Math.abs(number) <= limit ? number : null;
+}
+
+/** The battery level in percent. It is optional, so a bad value is ignored. */
+export function parseBattery(body: unknown): number | null {
+  const value = (body as { battery?: unknown } | null)?.battery;
+  const level = coordinate(
+    typeof value === "string" ? value.replace("%", "") : value,
+    100
+  );
+  return level !== null && level >= 0 ? Math.round(level) : null;
 }
 
 /** Turn what the phone sent into what is safe to store. Null when invalid. */
@@ -123,7 +136,8 @@ export async function getLocation(): Promise<LiveLocation | null> {
 
 /** Store a new location and copy it to the GitHub profile when it changed. */
 export async function saveLocation(
-  update: Omit<LiveLocation, "updatedAt">
+  update: Omit<LiveLocation, "updatedAt">,
+  battery: number | null
 ): Promise<{ changed: boolean; github: "updated" | "unchanged" | "failed" }> {
   const previous = await readStored(false);
   const changed = previous?.place !== update.place;
@@ -147,10 +161,16 @@ export async function saveLocation(
     }
   }
 
-  if (changed || old || github === "updated") {
+  const moved = changed || old || github === "updated";
+  if (moved || battery !== null) {
     const next: LiveLocation = {
       ...update,
-      updatedAt: Date.now(),
+      // A battery level alone must not delay the daily refresh.
+      updatedAt: moved || !previous ? Date.now() : previous.updatedAt,
+      battery:
+        battery === null
+          ? previous?.battery
+          : { level: battery, at: Date.now() },
       githubLocation,
     };
     await put(BLOB_PATH, JSON.stringify(next), {
@@ -230,4 +250,19 @@ export function locationSentence(me: LiveLocation, you: Visitor | null) {
   if (km < 800) return `${start} That's a road trip, but I'm up for it.`;
   if (km < 5000) return `${start} When we're closer, let's meet up!`;
   return `${start} That's a whole world away!`;
+}
+
+/** A line for a phone that is almost empty, or null. */
+export function batterySentence(me: LiveLocation): string | null {
+  if (!me.battery || Date.now() - me.battery.at > BATTERY_STALE_AFTER) {
+    return null;
+  }
+  const { level } = me.battery;
+  if (level <= 10) {
+    return `My phone is extremely low on battery (${level}%), so I might not answer.`;
+  }
+  if (level <= 20) {
+    return `My phone is running low on battery (${level}%), so be quick if you call.`;
+  }
+  return null;
 }

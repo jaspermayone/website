@@ -1,8 +1,10 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import {
+  batterySentence,
   getLocation,
   getVisitor,
   locationSentence,
+  parseBattery,
   parseUpdate,
   saveLocation,
 } from "@/lib/location";
@@ -24,7 +26,12 @@ export async function GET(request: Request) {
   try {
     const location = await getLocation();
     const sentence = location
-      ? locationSentence(location, getVisitor(request.headers))
+      ? [
+          locationSentence(location, getVisitor(request.headers)),
+          batterySentence(location),
+        ]
+          .filter(Boolean)
+          .join(" ")
       : null;
     return Response.json({ sentence }, { headers });
   } catch (error) {
@@ -33,12 +40,13 @@ export async function GET(request: Request) {
   }
 }
 
-/** The phone sends { lat, lng, city, state, country } here. */
+/** The phone sends { lat, lng, city, state, country, battery } here. */
 export async function POST(request: Request) {
   if (!isAuthorized(request)) {
     return Response.json({ error: "Unauthorized" }, { status: 401, headers });
   }
-  const update = parseUpdate(await request.json().catch(() => null));
+  const body = await request.json().catch(() => null);
+  const update = parseUpdate(body);
   if (!update) {
     return Response.json(
       { error: "Send lat, lng, city, state and country as JSON." },
@@ -46,7 +54,7 @@ export async function POST(request: Request) {
     );
   }
   try {
-    const result = await saveLocation(update);
+    const result = await saveLocation(update, parseBattery(body));
     return Response.json({ place: update.place, ...result }, { headers });
   } catch (error) {
     console.error("Error saving the location:", error);

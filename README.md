@@ -86,6 +86,7 @@ Privacy rules, in `src/lib/location.ts`:
 - The store holds one record, with no history. Coordinates are rounded to one decimal (about 11 km).
 - In a home area (`homeAreas` in `defs.ts`), the store holds only the name and the middle of that area, never the town.
 - Coordinates decide what is home, so a missing or translated state name cannot show the town.
+- The low battery line shows only at 20% or less, for three hours after the phone sent it.
 - The line disappears when the phone has sent nothing for four days. The GitHub profile keeps the last city until the phone sends again.
 
 ### Variables (Production only)
@@ -104,7 +105,9 @@ Privacy rules, in `src/lib/location.ts`:
 2. Set the variables with `vercel env add <name> production --sensitive`.
 3. Make a Spotify app at <https://developer.spotify.com/dashboard> with the redirect URI `http://127.0.0.1:8888/callback`. The owner needs Spotify Premium. Put its ID and secret in `.env.local` too, then run `bun run spotify-auth`.
 4. Deploy, so that the site reads the variables.
-5. On the iPhone, make a shortcut with two actions:
+5. On the iPhone, make a shortcut with three actions:
    - **Get Current Location**.
+   - **Get Battery Level**.
    - **Get Contents of URL**: `https://jaspermayone.com/api/location`, method POST, header `Authorization` with the value `Bearer <LOCATION_SECRET>`, and a JSON body with the text fields `lat`, `lng`, `city`, `state` and `country`. Fill each one from the matching detail of Current Location (`country` is called Region or Country/Region).
-6. In the Automation tab, run the shortcut at a few times of day with **Run Immediately**.
+     Add one more text field, `battery`, with the battery level. It is optional.
+6. In the Automation tab, run the shortcut at a few times of day with **Run Immediately**. Add a **Battery Level** automation for "falls below 20%" and one for 10%, so the low battery line shows at the right time.
