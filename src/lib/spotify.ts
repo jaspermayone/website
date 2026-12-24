@@ -72,7 +72,8 @@ function toNowPlaying(track: SpotifyTrack, playing: boolean): NowPlaying {
 async function getCurrent(accessToken: string): Promise<NowPlaying | null> {
   const now = await spotify("/player/currently-playing", accessToken);
   // Podcasts have another shape, so they fall through to the last song.
-  if (now?.is_playing && now.item?.artists) return toNowPlaying(now.item, true);
+  // A paused song is not in the recent list yet, so use it as the last one.
+  if (now?.item?.artists) return toNowPlaying(now.item, now.is_playing);
   const recent = await spotify("/player/recently-played?limit=1", accessToken);
   const last = recent?.items?.[0]?.track;
   return last ? toNowPlaying(last, false) : null;

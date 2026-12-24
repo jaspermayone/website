@@ -85,7 +85,8 @@ Privacy rules, in `src/lib/location.ts`:
 
 - The store holds one record, with no history. Coordinates are rounded to one decimal (about 11 km).
 - In a home area (`homeAreas` in `defs.ts`), the store holds only the name and the middle of that area, never the town.
-- The line disappears when the phone has sent nothing for four days.
+- Coordinates decide what is home, so a missing or translated state name cannot show the town.
+- The line disappears when the phone has sent nothing for four days. The GitHub profile keeps the last city until the phone sends again.
 
 ### Variables (Production only)
 

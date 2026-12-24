@@ -1,6 +1,6 @@
 import { get, put } from "@vercel/blob";
 import { homeAreas, homeGitHubLocation } from "./defs";
-import { LiveLocation } from "./types";
+import { HomeArea, LiveLocation } from "./types";
 
 const BLOB_PATH = "location.json";
 const HOUR = 60 * 60 * 1000;
@@ -41,7 +41,7 @@ function text(value: unknown): string {
 
 function coordinate(value: unknown, limit: number): number | null {
   if (typeof value !== "number" && typeof value !== "string") return null;
-  if (value === "") return null;
+  if (typeof value === "string" && !value.trim()) return null;
   const number = Number(value);
   return Number.isFinite(number) && Math.abs(number) <= limit ? number : null;
 }
@@ -57,30 +57,28 @@ export function parseUpdate(
   const city = text(input.city);
   const state = text(input.state);
   const country = text(input.country);
-  if (lat === null || lng === null || !city || !country) return null;
+  if (lat === null || lng === null) return null;
 
-  const inUS = US_NAMES.includes(country.toLowerCase());
-  const region = inUS ? stateCode(state) : "";
-
+  // Coordinates decide what is home. The names from the phone can be empty or
+  // in another language, and that must never show the town.
   // A home area keeps only its own name and middle point. The distance that
   // visitors see comes from that point, so it cannot reveal the town.
-  const home = homeAreas.find(
-    (area) =>
-      area.region === region &&
-      (!area.radiusKm || distanceKm(area, { lat, lng }) <= area.radiusKm)
-  );
+  const home = homeAreas.find((area) => isInside(area, lat, lng, state));
   if (home) {
     return {
       place: home.name,
-      region,
+      region: home.region,
       home: true,
       lat: home.lat,
       lng: home.lng,
     };
   }
 
+  if (!city || !country) return null;
+  const inUS = US_NAMES.includes(country.toLowerCase());
+  const region = inUS && state.length === 2 ? state.toUpperCase() : "";
   return {
-    place: [city, inUS ? region : country].filter(Boolean).join(", "),
+    place: [city, inUS ? region || state : country].filter(Boolean).join(", "),
     region,
     home: false,
     // One decimal is about 11 km: enough for a distance, not for an address.
@@ -89,12 +87,16 @@ export function parseUpdate(
   };
 }
 
-// Phones send the code or the full name. Only home states need the code.
-function stateCode(state: string): string {
-  const names: Record<string, string> = { massachusetts: "MA", vermont: "VT" };
+function isInside(area: HomeArea, lat: number, lng: number, state: string) {
+  if (area.radiusKm) return distanceKm(area, { lat, lng }) <= area.radiusKm;
+  if (!area.bounds) return false;
+  const [west, south, east, north] = area.bounds;
   return (
-    names[state.toLowerCase()] ??
-    (state.length === 2 ? state.toUpperCase() : state)
+    lng >= west &&
+    lng <= east &&
+    lat >= south &&
+    lat <= north &&
+    !area.neighbors?.includes(state.toUpperCase())
   );
 }
 
@@ -126,11 +128,13 @@ export async function saveLocation(
   const previous = await readStored(false);
   const changed = previous?.place !== update.place;
   const wanted = update.home ? homeGitHubLocation : update.place;
+  const old = Date.now() - (previous?.updatedAt ?? 0) > REFRESH_AFTER;
   let githubLocation = previous?.githubLocation;
   let github: "updated" | "unchanged" | "failed" = "unchanged";
 
+  // The daily refresh also sends it again, to repair a profile that drifted.
   const token = process.env.GITHUB_PROFILE_TOKEN;
-  if (token && githubLocation !== wanted) {
+  if (token && (githubLocation !== wanted || old)) {
     try {
       await updateGitHubProfile(token, wanted);
       githubLocation = wanted;
@@ -142,7 +146,6 @@ export async function saveLocation(
     }
   }
 
-  const old = Date.now() - (previous?.updatedAt ?? 0) > REFRESH_AFTER;
   if (changed || old || github === "updated") {
     const next: LiveLocation = {
       ...update,
@@ -203,7 +206,7 @@ export function locationSentence(me: LiveLocation, you: Visitor | null) {
 
   const sameState = you.country === "US" && you.region === me.region;
   const wholeState = homeAreas.some(
-    (area) => me.home && area.name === me.place && !area.radiusKm
+    (area) => me.home && area.name === me.place && area.bounds
   );
   // The middle of a state says nothing useful to somebody else in that state.
   if (wholeState && sameState) {

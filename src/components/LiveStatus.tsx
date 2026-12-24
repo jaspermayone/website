@@ -4,37 +4,35 @@ import { useEffect, useState } from "react";
 
 /** Where I am, how far that is from the visitor, and my artist of the month. */
 export default function LiveStatus() {
-  const [lines, setLines] = useState<string[] | null>(null);
+  // Undefined while it loads, null when there is nothing to show.
+  const [sentence, setSentence] = useState<string | null>();
+  const [topArtist, setTopArtist] = useState<string | null>();
 
   useEffect(() => {
     const controller = new AbortController();
-    const load = <T,>(url: string): Promise<T | null> =>
+    const load = <T,>(url: string, done: (data: T | null) => void) =>
       fetch(url, { signal: controller.signal })
         .then((response) => (response.ok ? response.json() : null))
-        .catch(() => null);
+        .catch(() => null)
+        .then((data) => {
+          if (!controller.signal.aborted) done(data);
+        });
 
-    Promise.all([
-      load<{ sentence: string | null }>("/api/location"),
-      load<NowPlayingResponse>("/api/now-playing"),
-    ]).then(([location, music]) => {
-      if (controller.signal.aborted) return;
-      setLines(
-        [
-          location?.sentence,
-          music?.topArtist &&
-            `Lately I've been listening to a lot of ${music.topArtist}.`,
-        ].filter((line): line is string => Boolean(line))
-      );
-    });
+    load<{ sentence: string | null }>("/api/location", (data) =>
+      setSentence(data?.sentence ?? null)
+    );
+    load<NowPlayingResponse>("/api/now-playing", (data) =>
+      setTopArtist(data?.topArtist ?? null)
+    );
     return () => controller.abort();
   }, []);
 
-  // Keep the space while it loads, so the text below does not jump.
-  if (lines === null) return <p className="min-h-15 sm:min-h-10" aria-hidden />;
-  if (lines.length === 0) return null;
+  if (sentence === null && topArtist === null) return null;
+  // The height is there from the start, so the text below does not jump.
   return (
     <p className="min-h-15 text-sm text-zinc-600 sm:min-h-10 dark:text-white/70">
-      {lines.join(" ")}
+      {sentence}
+      {topArtist && ` Lately I've been listening to a lot of ${topArtist}.`}
     </p>
   );
 }

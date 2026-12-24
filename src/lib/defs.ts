@@ -36,7 +36,16 @@ export const primaryEmail = "me@jaspermayone.com";
 // The first match wins. Coordinates are the middle of each area.
 export const homeAreas: HomeArea[] = [
   { name: "Boston", region: "MA", lat: 42.36, lng: -71.06, radiusKm: 40 },
-  { name: "Vermont", region: "VT", lat: 44.0, lng: -72.7 },
+  {
+    name: "Vermont",
+    region: "VT",
+    lat: 44.0,
+    lng: -72.7,
+    // West, south, east, north. The box also covers parts of the neighbors,
+    // so those need their own state name to count as travel.
+    bounds: [-73.44, 42.72, -71.46, 45.02],
+    neighbors: ["NH", "NEW HAMPSHIRE", "NY", "NEW YORK", "MA", "MASSACHUSETTS"],
+  },
 ];
 
 // The GitHub profile location while at home. Travel replaces it with the city.

@@ -207,8 +207,11 @@ export interface HomeArea {
   region: string;
   lat: number;
   lng: number;
-  /** Omit it to cover the whole state. */
+  /** The area is a circle, or a box (west, south, east, north). */
   radiusKm?: number;
+  bounds?: [number, number, number, number];
+  /** Upper-case states inside the box that are not home. */
+  neighbors?: string[];
 }
 
 /** The stored location. It never holds exact coordinates. */
