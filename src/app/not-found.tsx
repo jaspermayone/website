@@ -1,27 +1,12 @@
-import SquigglyLine from "@/components/SquigglyLine";
+import SquiggleStack from "@/components/SquiggleStack";
 import { Link } from "next-view-transitions";
 
 const NotFound = () => {
-  const bottomSquiggles = Array.from({ length: 20 }, (_, i) => ({
-    id: `squiggle-${i}`,
-    frequency: 10,
-    amplitude: 5.4,
-    className: "min-w-max",
-    color: "#56ba8e",
-  }));
   const nfLetters = ["4", "0", "4"].map((char, i) => ({ id: `nf-${i}`, char }));
 
   return (
     <div className="flex h-screen w-screen flex-col items-center justify-center overflow-hidden py-6">
-      {bottomSquiggles.map((config) => (
-        <SquigglyLine
-          key={config.id}
-          frequency={config.frequency}
-          amplitude={config.amplitude}
-          className={config.className}
-          color={config.color}
-        />
-      ))}
+      <SquiggleStack />
 
       <div className="bg-linkHover/40 my-12 flex flex-col items-center justify-center rounded-md p-10">
         <div className="mb-1 flex gap-2">
@@ -45,15 +30,7 @@ const NotFound = () => {
         </div>
       </div>
 
-      {bottomSquiggles.map((config) => (
-        <SquigglyLine
-          key={config.id}
-          frequency={config.frequency}
-          amplitude={config.amplitude}
-          className={config.className}
-          color={config.color}
-        />
-      ))}
+      <SquiggleStack />
     </div>
   );
 };

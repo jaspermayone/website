@@ -1,6 +1,3 @@
-"use client";
-import { useMemo } from "react";
-
 interface AnimatedTitleProps {
   firstWord: string;
   secondWord?: string;
@@ -31,13 +28,11 @@ const AnimatedTitle = (props: AnimatedTitleProps) => {
   const totalDuration =
     totalLength * LETTER_DELAY + wordCount * WORD_GAP + CYCLE_PAUSE;
 
-  // Generate a single keyframe animation for the glow effect
-  const keyframesStyle = useMemo(() => {
-    // Calculate when the letter should be active (green) and when it fades
-    const activePercent = (LETTER_ACTIVE_TIME / totalDuration) * 100;
-    const fadePercent = ((LETTER_ACTIVE_TIME + 0.3) / totalDuration) * 100; // Transition duration
-
-    return `
+  // One keyframe animation for the glow effect.
+  // When the letter is active (green) and when it has faded back.
+  const activePercent = (LETTER_ACTIVE_TIME / totalDuration) * 100;
+  const fadePercent = ((LETTER_ACTIVE_TIME + 0.3) / totalDuration) * 100;
+  const keyframesStyle = `
       @keyframes letter-glow {
         0% {
           color: #56ba8e;
@@ -53,7 +48,6 @@ const AnimatedTitle = (props: AnimatedTitleProps) => {
         }
       }
     `;
-  }, [totalDuration, LETTER_ACTIVE_TIME, color]);
 
   const getLetterStyle = (index: number) => {
     // Calculate delay with word gaps
@@ -79,31 +73,19 @@ const AnimatedTitle = (props: AnimatedTitleProps) => {
     };
   };
 
-  const firstLetters = useMemo(
-    () =>
-      firstWord
-        .split("")
-        .map((letter, i) => ({ letter, k: `first-${i}`, si: i })),
-    [firstWord]
-  );
-  const secondLetters = useMemo(
-    () =>
-      secondWord?.split("").map((letter, i) => ({
-        letter,
-        k: `second-${i}`,
-        si: i + firstWord.length,
-      })),
-    [secondWord, firstWord]
-  );
-  const thirdLetters = useMemo(
-    () =>
-      thirdWord?.split("").map((letter, i) => ({
-        letter,
-        k: `third-${i}`,
-        si: i + firstWord.length + (secondWord ? secondWord.length : 0),
-      })),
-    [thirdWord, firstWord, secondWord]
-  );
+  const firstLetters = firstWord
+    .split("")
+    .map((letter, i) => ({ letter, k: `first-${i}`, si: i }));
+  const secondLetters = secondWord?.split("").map((letter, i) => ({
+    letter,
+    k: `second-${i}`,
+    si: i + firstWord.length,
+  }));
+  const thirdLetters = thirdWord?.split("").map((letter, i) => ({
+    letter,
+    k: `third-${i}`,
+    si: i + firstWord.length + (secondWord ? secondWord.length : 0),
+  }));
 
   return (
     <>

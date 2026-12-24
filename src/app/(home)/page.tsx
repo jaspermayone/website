@@ -1,5 +1,4 @@
-"use client";
-import ConfettiWrapper from "@/components/ConfettiWrapper";
+import ConfettiGate from "@/components/ConfettiGate";
 import ExternalLink from "@/components/ExternalLink";
 import FOOTER from "@/components/FOOTER";
 import MENU from "@/components/MENU";
@@ -13,7 +12,7 @@ export default function Home() {
     <div className="mx-auto flex min-h-screen min-w-screen flex-col">
       <MENU pageFirstWord="Jasper" pageSecondWord="Mayone" />
       <main className="flex-1">
-        <ConfettiWrapper />
+        <ConfettiGate />
         <div className="mx-5 mt-5 mb-5 flex flex-col gap-8 md:flex-row">
           <div className="mx-auto mt-8 w-64 shrink-0 overflow-hidden md:mx-0 md:self-start">
             <RoundedImage

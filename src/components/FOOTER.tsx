@@ -1,9 +1,8 @@
 // components/FOOTER.tsx
-"use client";
+import CurrentYear from "@/components/CurrentYear";
 import { socialLinks } from "@/lib/defs";
 import LilHeart from "@public/images/lil-heart.png";
 import Image from "next/image";
-import Link from "next/link";
 
 interface FooterProps {
   color?: string;
@@ -12,7 +11,6 @@ interface FooterProps {
 
 export default function FOOTER({ color, addBackground }: FooterProps) {
   const textColor = addBackground ? "#1d4321" : color || "#4a5565";
-  const currentYear = new Date().getFullYear().toString();
 
   return (
     <footer className="flex w-full justify-center">
@@ -30,7 +28,9 @@ export default function FOOTER({ color, addBackground }: FooterProps) {
           className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-3 text-xs"
           style={{ fontFamily: "var(--font-balgin)", color: textColor }}
         >
-          <p>© {currentYear} Jasper Mayone</p>
+          <p>
+            © <CurrentYear buildYear={new Date().getFullYear()} /> Jasper Mayone
+          </p>
           <p>
             Made with{" "}
             <Image
@@ -45,17 +45,18 @@ export default function FOOTER({ color, addBackground }: FooterProps) {
           <ul className="flex items-center gap-x-3">
             {socialLinks.map(({ href, label, Icon }) => (
               <li key={label}>
-                <Link
+                {/* A plain link: /to/* is a redirect to another site, so
+                    there is nothing to prefetch or transition to. */}
+                <a
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  prefetch={false}
                   className="inline-flex items-center justify-center transition-colors duration-200 hover:!text-[#56ba8e]"
                   style={{ color: textColor }}
                 >
                   <Icon size={14} />
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
