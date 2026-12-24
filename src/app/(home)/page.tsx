@@ -7,6 +7,10 @@ import { getAge } from "@/lib/defs";
 import JmLight from "@public/images/jmlite-min.webp";
 import { Link } from "next-view-transitions";
 
+// The page shows an age, and it is static. Build it again once a day, so the
+// age is right after a birthday with no new deploy.
+export const revalidate = 86400;
+
 export default function Home() {
   return (
     <div className="mx-auto flex min-h-screen min-w-screen flex-col">
