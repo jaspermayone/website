@@ -48,7 +48,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   // place in the grid, changes into the next photo, or goes back to the grid.
   // A browser without view transitions, or a visitor who asked for reduced
   // motion, gets the change at once.
-  const transition = (update: () => void) => {
+  const transition = (update: () => void, morph = false) => {
     if (
       !document.startViewTransition ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -58,10 +58,13 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
     }
     const root = document.documentElement;
     root.classList.add("photo-transition");
+    // Between the grid and the viewer the two snapshots are the same photo,
+    // so the new one moves alone. A crossfade lets the page show through.
+    root.classList.toggle("photo-morph", morph);
     document
       .startViewTransition(() => flushSync(update))
       .finished.finally(() => {
-        root.classList.remove("photo-transition");
+        root.classList.remove("photo-transition", "photo-morph");
         setMorph(null);
       });
   };
@@ -72,7 +75,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       setMorph(null);
       setOpen(index);
       dialog.current?.showModal();
-    });
+    }, true);
   };
   const close = () => {
     if (open === null) return;
@@ -83,7 +86,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       dialog.current?.close();
       // After some steps, the photo can be out of view in the grid.
       thumbs.current[index]?.scrollIntoView({ block: "nearest" });
-    });
+    }, true);
   };
   const step = (by: number) =>
     transition(() =>
@@ -164,7 +167,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
         }}
         onClose={() => setOpen(null)}
         style={{ viewTransitionName: "photo-viewer" }}
-        className="photo-viewer m-0 h-dvh max-h-none w-screen max-w-none bg-black/85 p-0 backdrop:bg-transparent"
+        className="photo-viewer m-0 h-dvh max-h-none w-screen max-w-none bg-black/85 p-0 outline-none backdrop:bg-transparent"
       >
         {/* The dark area behind the photo: a click on it closes the viewer. */}
         <button
@@ -178,6 +181,16 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
           <div className="pointer-events-none relative flex h-full flex-col items-center justify-center gap-3 p-4 sm:p-8">
             <Image
               key={current.image.src}
+              // Until the large file loads, show the grid's copy of the photo,
+              // which the browser has already. It is sharper than the blur
+              // placeholder, so the photo stays clear while it grows.
+              ref={(img) => {
+                const loaded =
+                  thumbs.current[open]?.querySelector("img")?.currentSrc;
+                if (img && !img.complete && loaded) {
+                  img.style.backgroundImage = `url("${loaded}")`;
+                }
+              }}
               src={current.image}
               alt={altText(current, open, photos.length)}
               placeholder="blur"

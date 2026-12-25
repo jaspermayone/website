@@ -188,13 +188,13 @@ a {
    viewer, and the dark backdrop fades below it. The page does not fade. */
 ::view-transition-group(photo) {
   z-index: 1;
-  animation-duration: 0.35s;
-  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
 }
 
 ::view-transition-old(photo),
 ::view-transition-new(photo) {
-  animation-duration: 0.35s;
+  animation-duration: 0.45s;
   height: 100%;
   object-fit: cover;
 }
@@ -204,7 +204,18 @@ a {
   animation-duration: 0.3s;
 }
 
-:root.photo-transition::view-transition-old(root),
+:root.photo-transition::view-transition-old(root) {
+  display: none;
+}
+
 :root.photo-transition::view-transition-new(root) {
+  animation: none;
+}
+
+:root.photo-morph::view-transition-old(photo) {
+  display: none;
+}
+
+:root.photo-morph::view-transition-new(photo) {
   animation: none;
 }
