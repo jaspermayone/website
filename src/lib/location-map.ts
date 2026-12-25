@@ -22,8 +22,9 @@ export function mapUrl(me: LiveLocation, theme: MapTheme, token: string) {
   const frame = bounds
     ? `[${bounds.join(",")}]`
     : `${me.lng},${me.lat},${ZOOM},0`;
+  // Do not encode the frame: Mapbox answers 404 when its commas are %2C.
   const url = new URL(
-    `https://api.mapbox.com/styles/v1/${STYLES[theme]}/static/${encodeURIComponent(frame)}/${SIZE}`
+    `https://api.mapbox.com/styles/v1/${STYLES[theme]}/static/${frame}/${SIZE}`
   );
   if (bounds) url.searchParams.set("padding", "10");
   // The logo and the attribution stay on the image. The map license needs them.
