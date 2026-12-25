@@ -79,6 +79,8 @@ flowchart LR
   Site -->|city, when it changes| GitHub[GitHub profile]
   Visitor -->|"GET /api/location"| Site
   Spotify -->|"GET /api/now-playing"| Site
+  Mapbox -->|"GET /api/location/map"| Site
+  Site -->|map| Profile[Profile README]
 ```
 
 Privacy rules, in `src/lib/location.ts`:
@@ -86,6 +88,7 @@ Privacy rules, in `src/lib/location.ts`:
 - The store holds one record, with no history. Coordinates are rounded to one decimal (about 11 km).
 - In a home area (`homeAreas` in `defs.ts`), the store holds only the name and the middle of that area, never the town.
 - Coordinates decide what is home, so a missing or translated state name cannot show the town.
+- The map (`src/lib/location-map.ts`) uses only the stored location. In Vermont it shows the whole state. Elsewhere it shows an area about 90 km wide. The profile README holds one fixed image address and no place name, because its Git history is public.
 - The low battery line shows only at 20% or less, for three hours after the phone sent it.
 - The line disappears when the phone has sent nothing for four days. The GitHub profile keeps the last city until the phone sends again.
 
@@ -95,6 +98,7 @@ Privacy rules, in `src/lib/location.ts`:
 | ----------------------- | --------------------------------------------------------------------------------- |
 | `LOCATION_SECRET`       | A long random string. The phone sends it as a bearer token.                       |
 | `GITHUB_PROFILE_TOKEN`  | Optional. A fine-grained PAT with only the account permission Profile: read/write |
+| `MAPBOX_TOKEN`          | Optional. A public Mapbox token (`styles:tiles` scope) for the README map         |
 | `SPOTIFY_CLIENT_ID`     | The Spotify app client ID                                                         |
 | `SPOTIFY_CLIENT_SECRET` | The Spotify app client secret                                                     |
 | `SPOTIFY_REFRESH_TOKEN` | `bun run spotify-auth` sets it. It stops after six months, so run it again then.  |
