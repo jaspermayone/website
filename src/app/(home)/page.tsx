@@ -26,7 +26,7 @@ export const dynamic = "force-dynamic";
 // A row of the page: the main column and the side column, which stack on a
 // narrow screen.
 const row =
-  "grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-[minmax(0,1fr)_19rem]";
+  "grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-[minmax(0,1fr)_22rem]";
 const side = `min-w-0 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8 ${rule}`;
 
 function photoCaption(date?: string, camera?: string): string {
@@ -45,7 +45,7 @@ export default function Home() {
     .slice(0, 3);
 
   return (
-    <div className="home-fit mx-auto flex min-h-dvh w-full max-w-[74rem] flex-col gap-6 px-5 pt-5 font-[family-name:var(--font-balgin)] text-base leading-normal text-zinc-900 sm:px-8 dark:text-zinc-100">
+    <div className="home-fit mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col gap-6 px-5 pt-5 font-[family-name:var(--font-balgin)] text-base leading-normal text-zinc-900 sm:px-8 dark:text-zinc-100">
       <ConfettiGate />
       <div className="flex flex-col gap-2">
         <Masthead />

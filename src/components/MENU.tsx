@@ -34,7 +34,7 @@ const MENU = (props: MENUProps) => {
     .join(" ");
 
   return (
-    <div className="mx-auto w-full max-w-[74rem] px-5 pt-5 sm:px-8">
+    <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8">
       <Masthead
         title={title}
         titleAs={titleAs}

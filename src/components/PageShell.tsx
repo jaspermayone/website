@@ -30,7 +30,7 @@ export default function PageShell({
   children,
 }: PageShellProps) {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[74rem] flex-col px-5 pt-5 text-zinc-900 sm:px-8 dark:text-zinc-100">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-5 pt-5 text-zinc-900 sm:px-8 dark:text-zinc-100">
       <Masthead title={title} intro={intro} back={back} cuteTitle={cuteTitle} />
       <main className={cn("flex-1 py-8", className)}>{children}</main>
       <FOOTER />

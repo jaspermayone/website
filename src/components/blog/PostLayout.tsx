@@ -56,7 +56,7 @@ const PostLayout = (props: PostLayoutProps) => {
       />
       <div className="flex min-h-screen flex-col">
         <MENU pageFirstWord="Blog" showTitle={false} />
-        <main className="mx-auto w-full max-w-[74rem] flex-1 px-5 sm:px-8">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-5 sm:px-8">
           <article className="mx-auto max-w-[44rem] py-10 text-zinc-900 dark:text-zinc-100">
             <header className="mb-10">
               <p className={`mb-3 text-sm ${muted}`}>
@@ -103,7 +103,7 @@ const PostLayout = (props: PostLayoutProps) => {
             </footer>
           </article>
         </main>
-        <div className="mx-auto w-full max-w-[74rem] px-5 sm:px-8">
+        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8">
           <FOOTER />
         </div>
       </div>
