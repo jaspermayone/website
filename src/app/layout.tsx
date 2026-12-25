@@ -392,21 +392,13 @@ export default function RootLayout({
           title="slash pages"
           href="/feed.xml"
         />
-        <link
-          rel="preconnect"
-          href="https://kit.fontawesome.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://ka-f.fontawesome.com"
-          crossOrigin="anonymous"
-        />
 
         <Script
           strategy="afterInteractive"
           src="https://umami.hogwarts.dev/script.js"
           data-website-id="00bdf44f-0b0b-4c26-bc25-730672583d82"
+          // Count the live site only, not localhost or preview deploys.
+          data-domains="jaspermayone.com"
         />
 
         {/* Enhanced favicon setup */}
@@ -497,10 +489,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ThemeUpdater />
-          <Script
-            src="https://kit.fontawesome.com/96163f3b63.js"
-            crossOrigin="anonymous"
-          />
           <ViewTransitions>{children}</ViewTransitions>
           <SpeedInsights />
         </ThemeProvider>
