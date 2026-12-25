@@ -94,14 +94,14 @@ Privacy rules, in `src/lib/location.ts`:
 
 ### Variables (Production only)
 
-| Variable                | Value                                                                             |
-| ----------------------- | --------------------------------------------------------------------------------- |
-| `LOCATION_SECRET`       | A long random string. The phone sends it as a bearer token.                       |
-| `GITHUB_PROFILE_TOKEN`  | Optional. A fine-grained PAT with only the account permission Profile: read/write |
-| `MAPBOX_TOKEN`          | Optional. A public Mapbox token (`styles:tiles` scope) for the README map         |
-| `SPOTIFY_CLIENT_ID`     | The Spotify app client ID                                                         |
-| `SPOTIFY_CLIENT_SECRET` | The Spotify app client secret                                                     |
-| `SPOTIFY_REFRESH_TOKEN` | `bun run spotify-auth` sets it. It stops after six months, so run it again then.  |
+| Variable                | Value                                                                                                                               |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `LOCATION_SECRET`       | A long random string. The phone sends it as a bearer token.                                                                         |
+| `GITHUB_TOKEN`          | Optional. A fine-grained PAT with only the account permission Profile: read/write. The repo stats (`/api/github-stats`) use it too. |
+| `MAPBOX_TOKEN`          | Optional. A public Mapbox token (`styles:tiles` scope) for the README map                                                           |
+| `SPOTIFY_CLIENT_ID`     | The Spotify app client ID                                                                                                           |
+| `SPOTIFY_CLIENT_SECRET` | The Spotify app client secret                                                                                                       |
+| `SPOTIFY_REFRESH_TOKEN` | `bun run spotify-auth` sets it. It stops after six months, so run it again then.                                                    |
 
 ### Setup
 
