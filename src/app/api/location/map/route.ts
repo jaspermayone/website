@@ -40,10 +40,11 @@ export async function GET(request: Request) {
     const location = await getLocation();
     if (!location) return blank();
 
-    // Next.js keeps a good image by its Mapbox address for a day.
+    // Next.js keeps a good image by its Mapbox address, with no end date. An
+    // old entry would refresh in the background, where errors skip the backoff.
     const image = await fetch(mapUrl(location, theme, token), {
       cache: "force-cache",
-      next: { revalidate: 24 * 60 * 60 },
+      next: { revalidate: false },
       signal: AbortSignal.timeout(8000),
     });
     if (!image.ok) throw new Error(`Mapbox ${image.status}`);
