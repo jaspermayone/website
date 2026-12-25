@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import type { Photo } from "@/lib/photos";
 
@@ -31,24 +32,68 @@ const control =
 /**
  * The photo grid of /photos. A click on a photo opens it large in the middle
  * of the screen on a dark backdrop. The viewer is a native <dialog>, so the
- * browser handles Escape, the focus trap and the return of focus.
+ * browser handles the focus trap and the return of focus. View transitions
+ * move the photo between the grid and the viewer.
  */
 export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const thumbs = useRef<(HTMLButtonElement | null)[]>([]);
   const [open, setOpen] = useState<number | null>(null);
+  // The grid photo that has the shared name "photo" for a view transition.
+  // The large photo has the name while the viewer is open.
+  const [morph, setMorph] = useState<number | null>(null);
   const current = open === null ? undefined : photos[open];
 
+  // Run a change of the page as a view transition: the photo grows from its
+  // place in the grid, changes into the next photo, or goes back to the grid.
+  // A browser without view transitions, or a visitor who asked for reduced
+  // motion, gets the change at once.
+  const transition = (update: () => void) => {
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      update();
+      return;
+    }
+    const root = document.documentElement;
+    root.classList.add("photo-transition");
+    document
+      .startViewTransition(() => flushSync(update))
+      .finished.finally(() => {
+        root.classList.remove("photo-transition");
+        setMorph(null);
+      });
+  };
+
   const show = (index: number) => {
-    setOpen(index);
-    dialog.current?.showModal();
+    flushSync(() => setMorph(index));
+    transition(() => {
+      setMorph(null);
+      setOpen(index);
+      dialog.current?.showModal();
+    });
+  };
+  const close = () => {
+    if (open === null) return;
+    const index = open;
+    transition(() => {
+      setMorph(index);
+      setOpen(null);
+      dialog.current?.close();
+      // After some steps, the photo can be out of view in the grid.
+      thumbs.current[index]?.scrollIntoView({ block: "nearest" });
+    });
   };
   const step = (by: number) =>
-    setOpen((index) =>
-      index === null ? index : (index + by + photos.length) % photos.length
+    transition(() =>
+      setOpen((index) =>
+        index === null ? index : (index + by + photos.length) % photos.length
+      )
     );
 
   // The arrow keys go to the previous and the next photo while the viewer is
-  // open. Escape is the browser's own.
+  // open.
   const isOpen = open !== null;
   useEffect(() => {
     if (!isOpen) return;
@@ -68,6 +113,9 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
         {photos.map((photo, index) => (
           <button
             key={photo.image.src}
+            ref={(node) => {
+              thumbs.current[index] = node;
+            }}
             type="button"
             onClick={() => show(index)}
             aria-label={`Open photo ${index + 1} of ${photos.length}`}
@@ -80,6 +128,11 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
               priority={index < 4}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1184px) 33vw, (max-width: 1536px) 374px, 280px"
               className="h-auto w-full rounded-lg"
+              style={
+                morph === index && open === null
+                  ? { viewTransitionName: "photo" }
+                  : undefined
+              }
               draggable={false}
             />
             <span className="pointer-events-none absolute right-2 bottom-2 text-[0.6rem] text-white/60 drop-shadow-sm select-none">
@@ -104,7 +157,13 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       <dialog
         ref={dialog}
         aria-label="Photo viewer"
+        // Escape closes with the same transition as the Close button.
+        onCancel={(event) => {
+          event.preventDefault();
+          close();
+        }}
         onClose={() => setOpen(null)}
+        style={{ viewTransitionName: "photo-viewer" }}
         className="photo-viewer m-0 h-dvh max-h-none w-screen max-w-none bg-black/85 p-0 backdrop:bg-transparent"
       >
         {/* The dark area behind the photo: a click on it closes the viewer. */}
@@ -112,7 +171,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
           type="button"
           tabIndex={-1}
           aria-label="Close the photo viewer"
-          onClick={() => dialog.current?.close()}
+          onClick={close}
           className="absolute inset-0 size-full cursor-zoom-out"
         />
         {current && open !== null && (
@@ -124,6 +183,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
               placeholder="blur"
               sizes="100vw"
               className="pointer-events-auto h-auto max-h-[calc(100dvh-8rem)] w-auto max-w-full cursor-default rounded-lg object-contain"
+              style={{ viewTransitionName: "photo" }}
               draggable={false}
             />
             <div className="pointer-events-auto flex w-full max-w-[60rem] cursor-default flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm text-white/70">
@@ -148,11 +208,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                 >
                   →
                 </button>
-                <button
-                  type="button"
-                  className={control}
-                  onClick={() => dialog.current?.close()}
-                >
+                <button type="button" className={control} onClick={close}>
                   Close
                 </button>
               </p>

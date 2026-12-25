@@ -183,3 +183,28 @@ a {
 :root:has(dialog.photo-viewer[open]) {
   overflow: hidden;
 }
+
+/* The photo viewer of /photos: the photo moves between the grid and the
+   viewer, and the dark backdrop fades below it. The page does not fade. */
+::view-transition-group(photo) {
+  z-index: 1;
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(photo),
+::view-transition-new(photo) {
+  animation-duration: 0.35s;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-old(photo-viewer),
+::view-transition-new(photo-viewer) {
+  animation-duration: 0.3s;
+}
+
+:root.photo-transition::view-transition-old(root),
+:root.photo-transition::view-transition-new(root) {
+  animation: none;
+}
