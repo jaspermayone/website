@@ -17,6 +17,12 @@
 
 /* Fonts are loaded via Next.js localFont in layout.tsx */
 
+/* tailwind.config.ts is not loaded (there is no @config), so the font class
+   font-cute-notes is defined here. */
+@theme inline {
+  --font-cute-notes: var(--font-cuteNotes), sans-serif;
+}
+
 body {
   /* font-family: "Cute Notes", sans-serif; */
   width: 100vw;
