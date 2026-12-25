@@ -90,7 +90,7 @@ export default function Slashes() {
         }}
       />
       <PageShell
-        title="Slashes"
+        title="All pages"
         intro={
           <>
             These are pages on my website, found at a top-level URL, which may
@@ -111,7 +111,7 @@ export default function Slashes() {
               jaspermayone.com
             </a>
           </data>
-          <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
             {slashPages.map((page) => (
               <li
                 key={page.slug}

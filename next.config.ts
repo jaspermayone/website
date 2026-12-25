@@ -251,7 +251,7 @@ const nextConfig = {
       },
       {
         source: "/pfp",
-        destination: "/contact#pfp",
+        destination: "/contact",
         permanent: false,
       },
       {

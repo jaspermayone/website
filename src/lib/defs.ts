@@ -91,7 +91,8 @@ export const pages: PageItem[] = [
     group: "identity",
   },
   {
-    text: "Slashes",
+    // The page is /slashes. The nav says what it is: the list of all pages.
+    text: "All pages",
     slug: "slashes",
     showInNav: true,
     order: 6,
@@ -1389,7 +1390,7 @@ export const slashPages: SlashPage[] = [
   {
     slug: "contact",
     name: "Contact",
-    description: "Ways to reach me, and my profile photos",
+    description: "Ways to reach me",
   },
   {
     slug: "verify",
