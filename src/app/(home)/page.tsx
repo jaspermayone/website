@@ -112,8 +112,12 @@ export default function Home() {
                 <ExternalLink className={link} href="https://phish.directory">
                   phish.directory
                 </ExternalLink>
-                . I also really like taking photos, and running away to join the
-                circus.
+                . When I&apos;m not at school or work I like reading, being
+                outdoors, cooking,{" "}
+                <Link href="/photos" className={link}>
+                  taking photos
+                </Link>
+                , and running away to join the circus.
               </p>
             </div>
           </div>

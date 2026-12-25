@@ -38,9 +38,9 @@ export default function FOOTER({ color, addBackground }: FooterProps) {
           <Image
             src={LilHeart}
             alt="love"
-            width={14}
-            height={14}
-            className="inline-block size-[0.875em] align-[-0.1em]"
+            width={20}
+            height={20}
+            className="inline-block size-[1.2em] align-[-0.25em]"
           />{" "}
           in Boston
         </p>
