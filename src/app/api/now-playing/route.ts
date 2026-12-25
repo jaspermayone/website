@@ -6,10 +6,10 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   return Response.json(await getNowPlaying(), {
     headers: {
-      // The widget asks again every 20 seconds and must get a new answer, so
-      // the browser keeps nothing. The CDN keeps one answer for 15 seconds,
-      // which all visitors share, and serves no stale copy after that.
-      "Cache-Control": "public, max-age=0, s-maxage=15",
+      // No browser and no CDN keeps a copy, so each request gets the song of
+      // this moment. The server keeps an answer for 5 seconds (spotify.ts),
+      // which stops many visitors from sending many requests to Spotify.
+      "Cache-Control": "no-store",
     },
   });
 }

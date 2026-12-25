@@ -3,7 +3,9 @@ import { NowPlaying, NowPlayingResponse } from "./types";
 const API = "https://api.spotify.com/v1/me";
 const HOME = "https://open.spotify.com";
 const TOP_ARTIST_CACHE = 6 * 60 * 60 * 1000;
-const RESULT_CACHE = 15 * 1000;
+// Short, so the widget is close to live, but many visitors at one time cause
+// one Spotify request and not many.
+const RESULT_CACHE = 5 * 1000;
 
 interface SpotifyTrack {
   name: string;
