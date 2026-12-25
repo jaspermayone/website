@@ -25,11 +25,11 @@ body {
 
 /* The v6 home page (.home-fit) fits one screen on a desktop: the root font
    size follows the smaller of the viewport width and height, so every rem on
-   the page grows and shrinks with the window. 79rem by 61rem is the size the
+   the page grows and shrinks with the window. 79rem by 58rem is the size the
    page is drawn for. A narrow screen keeps 16px and scrolls. */
 @media (min-width: 1024px) {
   :root:has(.home-fit) {
-    font-size: clamp(12px, min(100vw / 79, 100vh / 61), 28px);
+    font-size: clamp(12px, min(100vw / 79, 100vh / 58), 28px);
   }
 }
 
@@ -85,7 +85,7 @@ body {
 }
 
 .lnk {
-  color: light-dark(#4c6b57, #8fb09b);
+  color: light-dark(#4c6b57, #a8d0b8);
   text-decoration: underline wavy 1px;
   text-underline-offset: 0.25em;
   transition: color 0.3s ease;
@@ -173,8 +173,8 @@ a {
   :root {
     --color-fc-background: transparent;
     --color-fc-border: var(--color-zinc-700);
-    --color-fc-primary: #4c6b57;
+    --color-fc-primary: #a8d0b8;
     --color-fc-primary-foreground: #09090b;
-    --color-fc-ring: #4c6b57;
+    --color-fc-ring: #a8d0b8;
   }
 }

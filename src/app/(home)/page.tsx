@@ -4,7 +4,6 @@ import FOOTER from "@/components/FOOTER";
 import Masthead from "@/components/Masthead";
 import PhotoShield from "@/components/PhotoShield";
 import { formatPostDate, publishedPosts } from "@/lib/blog";
-import { pageHref, pages } from "@/lib/defs";
 import {
   featuredProjects,
   formatLooseDate,
@@ -28,11 +27,6 @@ export const dynamic = "force-dynamic";
 const row =
   "grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-[minmax(0,1fr)_19rem]";
 const side = `min-w-0 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8 ${rule}`;
-
-// The pages that the top nav does not show, for the "More corners" line.
-const corners = pages
-  .filter((item) => !item.showInNav && !["blank", "photos"].includes(item.slug))
-  .toSorted((a, b) => a.text.localeCompare(b.text));
 
 function photoCaption(date?: string, camera?: string): string {
   return [date, camera].filter(Boolean).join(" · ");
@@ -71,7 +65,7 @@ export default function Home() {
                 <h2 className="text-[clamp(2rem,7vw,3.25rem)] leading-[1.05] tracking-[-0.02em] text-balance lg:text-[3.25rem]">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="transition-colors hover:text-[#4c6b57] dark:hover:text-[#8fb09b]"
+                    className="transition-colors hover:text-[#4c6b57] dark:hover:text-[#a8d0b8]"
                   >
                     {post.title}
                   </Link>
@@ -222,22 +216,6 @@ export default function Home() {
               ))}
             </ul>
           </aside>
-        </section>
-
-        <section
-          className={`flex flex-wrap items-baseline gap-x-10 gap-y-2 border-t pt-4 ${rule}`}
-        >
-          <h2 className={sectionTitle}>More corners</h2>
-          <p className="flex-[1_1_26rem] text-[0.95rem] leading-[1.7]">
-            {corners.map((item, index) => (
-              <span key={item.slug}>
-                <Link href={pageHref(item.slug)} className={link}>
-                  {item.text}
-                </Link>
-                {index < corners.length - 1 ? ", " : "."}
-              </span>
-            ))}
-          </p>
         </section>
       </main>
       <FOOTER />

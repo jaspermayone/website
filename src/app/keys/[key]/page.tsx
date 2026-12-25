@@ -18,7 +18,7 @@ const section = `grid grid-cols-1 gap-x-10 gap-y-3 border-t pt-5 md:grid-cols-[1
 
 // Outline buttons without a fill or a shadow, for the buttons inside.
 const flatButtons =
-  "[&_button]:rounded-lg [&_button]:border [&_button]:border-zinc-300 [&_button]:bg-transparent [&_button]:font-normal [&_button]:text-[#4c6b57] [&_button]:shadow-none [&_button:hover]:bg-transparent [&_button:hover]:text-[#34493c] dark:[&_button]:border-zinc-700 dark:[&_button]:text-[#8fb09b] dark:[&_button:hover]:text-[#b5cdbd]";
+  "[&_button]:rounded-lg [&_button]:border [&_button]:border-zinc-300 [&_button]:bg-transparent [&_button]:font-normal [&_button]:text-[#4c6b57] [&_button]:shadow-none [&_button:hover]:bg-transparent [&_button:hover]:text-[#34493c] dark:[&_button]:border-zinc-700 dark:[&_button]:text-[#a8d0b8] dark:[&_button:hover]:text-[#c9e4d5]";
 
 // The flat block around key material.
 const block = `rounded-lg border px-4 py-3 ${rule}`;

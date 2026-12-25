@@ -103,7 +103,9 @@ const PostLayout = (props: PostLayoutProps) => {
             </footer>
           </article>
         </main>
-        <FOOTER />
+        <div className="mx-auto w-full max-w-[74rem] px-5 sm:px-8">
+          <FOOTER />
+        </div>
       </div>
     </>
   );

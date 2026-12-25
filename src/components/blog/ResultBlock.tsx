@@ -23,7 +23,7 @@ const ResultBlock = (props: ResultBlockProps) => {
       </pre>
     );
   }
-  const statusColor = status === "FOUND" ? "#4c6b57" : "#ed68ab";
+  const statusColor = status === "FOUND" ? "#56ba8e" : "#ed68ab";
   return (
     <div className="my-8 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-700">
       <div
