@@ -480,8 +480,8 @@ export default function RootLayout({
         <meta name="googlebot" content="index, follow" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="theme-color" content="#56ba8e" />
-        <meta name="msapplication-TileColor" content="#56ba8e" />
+        <meta name="theme-color" content="#4c6b57" />
+        <meta name="msapplication-TileColor" content="#4c6b57" />
         <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
 
         <link rel="manifest" href="/site.webmanifest" />

@@ -82,7 +82,7 @@ export default function Green() {
               className={`flex items-baseline justify-between gap-4 border-b pb-3 ${rule}`}
             >
               <h2 className={sectionTitle}>Website Carbon Rating</h2>
-              <span className="text-4xl leading-none text-[#177a4e] dark:text-[#6fd3a4]">
+              <span className="text-4xl leading-none text-[#4c6b57] dark:text-[#8fb09b]">
                 A
               </span>
             </div>

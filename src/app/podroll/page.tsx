@@ -90,7 +90,7 @@ export default function Podroll() {
                 className="group flex flex-col gap-0.5 py-3"
               >
                 <h2
-                  className={`text-xl leading-snug ${titleLink} group-hover:text-[#0e5235] dark:group-hover:text-[#a5e6c8]`}
+                  className={`text-xl leading-snug ${titleLink} group-hover:text-[#34493c] dark:group-hover:text-[#b5cdbd]`}
                 >
                   {podcast.name}
                 </h2>

@@ -60,7 +60,7 @@ export default function HardwareSection() {
                 >
                   <span>{item.device}</span>
                   {item.name && (
-                    <span className="text-sm text-[#177a4e] dark:text-[#6fd3a4]">
+                    <span className="text-sm text-[#4c6b57] dark:text-[#8fb09b]">
                       &ldquo;{item.name}&rdquo;
                     </span>
                   )}

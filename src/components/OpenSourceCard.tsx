@@ -35,8 +35,8 @@ const languageColors: Record<string, string> = {
 };
 
 function getLanguageColor(language: string | null): string {
-  if (!language) return "#56ba8e"; // Site green fallback
-  return languageColors[language] || "#56ba8e"; // Site green fallback
+  if (!language) return "#4c6b57"; // Site green fallback
+  return languageColors[language] || "#4c6b57"; // Site green fallback
 }
 
 interface OpenSourceCardProps {

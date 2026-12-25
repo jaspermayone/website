@@ -3,10 +3,10 @@
 
 // An action link in running text: green, with the wavy underline.
 export const link =
-  "text-[#177a4e] underline decoration-wavy decoration-1 underline-offset-4 transition-colors hover:text-[#0e5235] dark:text-[#6fd3a4] dark:hover:text-[#a5e6c8]";
+  "text-[#4c6b57] underline decoration-wavy decoration-1 underline-offset-4 transition-colors hover:text-[#34493c] dark:text-[#8fb09b] dark:hover:text-[#b5cdbd]";
 // A title that is a link: the colour says so, without the wave.
 export const titleLink =
-  "text-[#177a4e] transition-colors hover:text-[#0e5235] dark:text-[#6fd3a4] dark:hover:text-[#a5e6c8]";
+  "text-[#4c6b57] transition-colors hover:text-[#34493c] dark:text-[#8fb09b] dark:hover:text-[#b5cdbd]";
 // Secondary text: dates, kinds, captions.
 export const muted = "text-zinc-600 dark:text-zinc-400";
 // Body text that is one step softer than the page colour.

@@ -1,6 +1,6 @@
 // How the skill decides where to look. Lines use currentColor, so the
 // diagram follows the light and dark themes.
-const green = "#56ba8e";
+const green = "#4c6b57";
 const pink = "#ed68ab";
 
 interface BoxProps {

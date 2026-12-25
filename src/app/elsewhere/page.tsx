@@ -120,7 +120,7 @@ export default function Elsewhere() {
                   className="group flex flex-col gap-0.5"
                 >
                   <h2
-                    className={`text-xl leading-snug group-hover:text-[#0e5235] dark:group-hover:text-[#a5e6c8] ${titleLink}`}
+                    className={`text-xl leading-snug group-hover:text-[#34493c] dark:group-hover:text-[#b5cdbd] ${titleLink}`}
                   >
                     {appearance.title}
                   </h2>

@@ -29,10 +29,10 @@ export default function MastheadLink({
       href={href}
       aria-current={current ? "page" : undefined}
       className={cn(
-        "nav-press py-2 transition-colors hover:text-[#177a4e] dark:hover:text-[#6fd3a4]",
+        "nav-press py-2 transition-colors hover:text-[#4c6b57] dark:hover:text-[#8fb09b]",
         !inherit && "text-zinc-900 dark:text-zinc-100",
         current &&
-          "underline decoration-[#56ba8e] decoration-wavy decoration-1 underline-offset-8"
+          "underline decoration-[#4c6b57] decoration-wavy decoration-1 underline-offset-8"
       )}
     >
       {children}

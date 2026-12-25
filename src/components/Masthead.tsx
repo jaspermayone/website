@@ -69,7 +69,7 @@ export default function Masthead({
         {title ? (
           <Link
             href="/"
-            className={`${nameClass} transition-colors hover:text-[#177a4e] dark:hover:text-[#6fd3a4]`}
+            className={`${nameClass} transition-colors hover:text-[#4c6b57] dark:hover:text-[#8fb09b]`}
             style={{ viewTransitionName: "page-title" }}
           >
             Jasper Mayone
@@ -88,8 +88,8 @@ export default function Masthead({
           frequency={40}
           amplitude={1.2}
           height="14"
-          className="w-full"
-          color="#56ba8e"
+          className="w-full text-[#4c6b57] dark:text-[#8fb09b]"
+          color="currentColor"
         />
       )}
       {title && showTitle && (

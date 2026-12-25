@@ -71,7 +71,7 @@ export default function Home() {
                 <h2 className="text-[clamp(2rem,7vw,3.25rem)] leading-[1.05] tracking-[-0.02em] text-balance lg:text-[3.25rem]">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="transition-colors hover:text-[#177a4e] dark:hover:text-[#6fd3a4]"
+                    className="transition-colors hover:text-[#4c6b57] dark:hover:text-[#8fb09b]"
                   >
                     {post.title}
                   </Link>
