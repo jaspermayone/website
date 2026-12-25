@@ -127,7 +127,12 @@ async function readNowPlaying(): Promise<NowPlayingResponse> {
   if (accessToken) {
     [value.current, value.topArtist] = await Promise.all([
       getCurrent(accessToken).catch(report),
-      getTopArtist(accessToken).catch(report),
+      // The site does not show the top artist, so its failure must not hold
+      // the song back.
+      getTopArtist(accessToken).catch((error) => {
+        console.error("Error reading the Spotify top artist:", error);
+        return null;
+      }),
     ]);
   }
   // A failed read keeps the last good song, and stays for a minute.

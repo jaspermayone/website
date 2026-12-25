@@ -7,6 +7,11 @@ const STYLES: Record<MapTheme, string> = {
   light: "mapbox/streets-v12",
   dark: "mapbox/navigation-night-v1",
 };
+// The green of the site, light and dark.
+const PIN_COLOR: Record<MapTheme, string> = {
+  light: "4c6b57",
+  dark: "a8d0b8",
+};
 // The width of the text on a GitHub profile. The height keeps it a banner.
 const SIZE = "742x200@2x";
 // About 90 km wide in New England, so the map shows an area and not a street.
@@ -30,9 +35,12 @@ export function mapUrl(
   const frame = bounds
     ? `[${bounds.join(",")}]`
     : `${me.lng},${me.lat},${thumb ? THUMB_ZOOM : ZOOM},0`;
+  // A pin at the stored point: the middle of a home area, or the rounded
+  // coordinates of a trip. It is never the exact place.
+  const pin = `pin-s+${PIN_COLOR[theme]}(${me.lng},${me.lat})`;
   // Do not encode the frame: Mapbox answers 404 when its commas are %2C.
   const url = new URL(
-    `https://api.mapbox.com/styles/v1/${STYLES[theme]}/static/${frame}/${thumb ? THUMB_SIZE : SIZE}`
+    `https://api.mapbox.com/styles/v1/${STYLES[theme]}/static/${pin}/${frame}/${thumb ? THUMB_SIZE : SIZE}`
   );
   if (bounds) url.searchParams.set("padding", "10");
   // The logo and the attribution stay on the image. The map license needs them.

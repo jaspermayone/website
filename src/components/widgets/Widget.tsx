@@ -21,16 +21,19 @@ export default function Widget({
   noSnippet?: boolean;
 }) {
   return (
-    <li className={widgetCard} data-nosnippet={noSnippet ? "" : undefined}>
-      <div className={art}>{picture}</div>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className={`flex items-center gap-1.5 text-xs ${muted}`}>
-          {label}
-        </span>
-        <span className="truncate text-lg leading-snug">{title}</span>
-        {detail && (
-          <span className={`truncate text-sm ${muted}`}>{detail}</span>
-        )}
+    <li className={widgetCard}>
+      {/* Google reads data-nosnippet only on a div, a span or a section. */}
+      <div className="contents" data-nosnippet={noSnippet ? "" : undefined}>
+        <div className={art}>{picture}</div>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <span className={`flex items-center gap-1.5 text-xs ${muted}`}>
+            {label}
+          </span>
+          <span className="truncate text-lg leading-snug">{title}</span>
+          {detail && (
+            <span className={`truncate text-sm ${muted}`}>{detail}</span>
+          )}
+        </div>
       </div>
     </li>
   );

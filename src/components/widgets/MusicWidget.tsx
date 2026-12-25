@@ -44,11 +44,13 @@ export default function MusicWidget({
         now: Date.now(),
       }));
     };
-    // A page that the browser brings back from its history has an old song.
+    // A page that comes back from the history has an old song, so ask once at
+    // the start too.
     const onShow = (event: PageTransitionEvent) => {
       if (event.persisted) refresh();
     };
     window.addEventListener("pageshow", onShow);
+    refresh();
     const timer = setInterval(refresh, REFRESH);
     document.addEventListener("visibilitychange", refresh);
     return () => {
