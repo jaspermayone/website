@@ -85,8 +85,9 @@ body {
 }
 
 .lnk {
-  color: #56ba8e;
-  text-decoration: underline wavy;
+  color: light-dark(#177a4e, #6fd3a4);
+  text-decoration: underline wavy 1px;
+  text-underline-offset: 0.25em;
   transition: color 0.3s ease;
   font-family: var(--font-balgin), sans-serif;
 }

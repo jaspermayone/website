@@ -14,6 +14,7 @@ import {
   todayInWords,
 } from "@/lib/lately";
 import { photos } from "@/lib/photos";
+import { link, muted, rule, sectionTitle, titleLink } from "@/lib/styles";
 import JmLight from "@public/images/jmlite-min.webp";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
@@ -22,14 +23,6 @@ import { Link } from "next-view-transitions";
 // new random set, and a scheduled post becomes the lead on its date.
 export const dynamic = "force-dynamic";
 
-const link =
-  "text-[#177a4e] underline decoration-wavy decoration-1 underline-offset-4 transition-colors hover:text-[#0e5235] dark:text-[#6fd3a4] dark:hover:text-[#a5e6c8]";
-// A title that is a link: the colour says so, without the wave.
-const titleLink =
-  "text-[#177a4e] transition-colors hover:text-[#0e5235] dark:text-[#6fd3a4] dark:hover:text-[#a5e6c8]";
-const muted = "text-zinc-600 dark:text-zinc-400";
-const rule = "border-zinc-300 dark:border-zinc-700";
-const sectionTitle = "text-xl leading-tight tracking-[-0.02em]";
 // A row of the page: the main column and the side column, which stack on a
 // narrow screen.
 const row =

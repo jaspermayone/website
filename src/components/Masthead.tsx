@@ -1,6 +1,8 @@
 // components/Masthead.tsx
+import MastheadLink from "@/components/MastheadLink";
 import SquigglyLine from "@/components/SquigglyLine";
 import { pageHref, pages } from "@/lib/defs";
+import { rule, soft } from "@/lib/styles";
 import { Link } from "next-view-transitions";
 
 const navPages = pages
@@ -11,17 +13,33 @@ const navPages = pages
 const half = Math.ceil(navPages.length / 2);
 const groups = [navPages.slice(0, half), navPages.slice(half)];
 
-const navLink =
-  "nav-press py-2 text-zinc-900 transition-colors hover:text-[#177a4e] dark:text-zinc-100 dark:hover:text-[#6fd3a4]";
+const nameClass =
+  "order-first w-full text-center text-[clamp(2rem,7vw,3rem)] leading-none tracking-[-0.02em] md:order-none md:w-auto lg:text-[3rem]";
+
+interface MastheadProps {
+  // The title of the page. The home page has none: there the name is the
+  // heading. On every other page the name is a link to the home page.
+  title?: string;
+  // One or two sentences next to the title.
+  intro?: React.ReactNode;
+  // Text colour for a page with its own background (see /panera).
+  color?: string;
+  squiggle?: boolean;
+}
 
 /**
  * The v6 page header: the name in the middle, half of the nav on each side
- * and one squiggle below. On a narrow screen the name goes on top and the
- * links share one row.
+ * and one squiggle below, then the title of the page. On a narrow screen the
+ * name goes on top and the links share one row.
  */
-export default function Masthead() {
+export default function Masthead({
+  title,
+  intro,
+  color,
+  squiggle = true,
+}: MastheadProps) {
   return (
-    <header className="flex flex-col gap-2">
+    <header className="flex flex-col gap-2" style={color ? { color } : {}}>
       <nav
         aria-label="main menu"
         className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 md:grid md:grid-cols-[1fr_auto_1fr]"
@@ -34,27 +52,53 @@ export default function Masthead() {
           >
             {group.map((item) => (
               <li key={item.slug}>
-                <Link href={pageHref(item.slug)} className={navLink}>
+                <MastheadLink href={pageHref(item.slug)} inherit={!!color}>
                   {item.text}
-                </Link>
+                </MastheadLink>
               </li>
             ))}
           </ul>
         ))}
-        <h1
-          className="order-first w-full text-center text-[clamp(2rem,7vw,3rem)] leading-none tracking-[-0.02em] md:order-none md:w-auto lg:text-[3rem]"
-          style={{ viewTransitionName: "page-title" }}
-        >
-          Jasper Mayone
-        </h1>
+        {title ? (
+          <Link
+            href="/"
+            className={`${nameClass} transition-colors hover:text-[#177a4e] dark:hover:text-[#6fd3a4]`}
+            style={{ viewTransitionName: "page-title" }}
+          >
+            Jasper Mayone
+          </Link>
+        ) : (
+          <h1
+            className={nameClass}
+            style={{ viewTransitionName: "page-title" }}
+          >
+            Jasper Mayone
+          </h1>
+        )}
       </nav>
-      <SquigglyLine
-        frequency={40}
-        amplitude={1.2}
-        height="14"
-        className="w-full"
-        color="#56ba8e"
-      />
+      {squiggle && (
+        <SquigglyLine
+          frequency={40}
+          amplitude={1.2}
+          height="14"
+          className="w-full"
+          color="#56ba8e"
+        />
+      )}
+      {title && (
+        <div
+          className={`flex flex-wrap items-baseline gap-x-10 gap-y-2 pt-7 pb-5 ${color ? "" : `border-b ${rule}`}`}
+        >
+          <h1 className="text-[clamp(2rem,6vw,2.75rem)] leading-none tracking-[-0.02em]">
+            {title}
+          </h1>
+          {intro && (
+            <p className={`max-w-[44em] flex-[1_1_22rem] text-lg ${soft}`}>
+              {intro}
+            </p>
+          )}
+        </div>
+      )}
     </header>
   );
 }

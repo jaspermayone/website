@@ -486,7 +486,9 @@ export default function RootLayout({
 
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body className={`${cuteNotes.variable} ${balgin.variable} font-sans`}>
+      <body
+        className={`${cuteNotes.variable} ${balgin.variable} font-[family-name:var(--font-balgin),sans-serif]`}
+      >
         <HCard />
         <ThemeProvider
           attribute="class"
