@@ -47,6 +47,7 @@ export default function Blog() {
       />
       <PageShell
         title="Blog"
+        back={false}
         intro={
           <>
             Short posts about things I build, break, and figure out. There is a{" "}

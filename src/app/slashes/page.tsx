@@ -91,6 +91,7 @@ export default function Slashes() {
       />
       <PageShell
         title="All pages"
+        back={false}
         intro={
           <>
             These are pages on my website, found at a top-level URL, which may

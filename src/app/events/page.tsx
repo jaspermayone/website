@@ -1,7 +1,8 @@
 import PageShell from "@/components/PageShell";
 import { conferences, hackathons } from "@/lib/defs";
 import { safeJsonLd } from "@/lib/jsonld";
-import { link, muted, rule, sectionTitle, soft } from "@/lib/styles";
+import { formatDays } from "@/lib/lately";
+import { link, muted, rule, sectionTitle, soft, titleLink } from "@/lib/styles";
 import { Metadata } from "next";
 import Script from "next/script";
 
@@ -190,40 +191,45 @@ export default function Events() {
                     className="grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-[8rem_minmax(0,1fr)]"
                   >
                     <h3 className={sectionTitle}>{yearGroup.year}</h3>
-                    <ul className="grid grid-cols-1 content-start gap-x-10 lg:grid-cols-2">
+                    <ul>
                       {yearGroup.items.map((event) => (
                         <li
                           key={`${yearGroup.year}-${event.name}-${event.date ?? ""}`}
-                          className={`flex flex-col gap-0.5 border-b py-3 ${rule}`}
+                          className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 border-b py-2 first:pt-0 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)_7rem] ${rule}`}
                         >
-                          <h4 className="text-xl leading-snug">{event.name}</h4>
-                          {(event.note || event.role) && (
-                            <p className={`text-sm ${soft}`}>
-                              {event.note ?? event.role}
-                            </p>
-                          )}
-                          {section.showBy && event.by && (
-                            <p className={`text-sm ${soft}`}>{event.by}</p>
-                          )}
-                          {event.location && (
-                            <p className={`text-sm ${muted}`}>
-                              {event.location}
-                              {event.date && ` · ${event.date}`}
-                              {event.endDate && ` – ${event.endDate}`}
-                            </p>
-                          )}
-                          {event.url && (
-                            <p className="text-sm">
+                          <h4 className="text-lg leading-snug">
+                            {event.url ? (
                               <a
                                 href={event.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={link}
+                                className={titleLink}
                               >
-                                Website →
+                                {event.name}
                               </a>
-                            </p>
-                          )}
+                            ) : (
+                              event.name
+                            )}
+                          </h4>
+                          <p
+                            className={`order-last col-span-2 text-sm lg:order-none lg:col-span-1 ${soft}`}
+                          >
+                            {[
+                              event.note ?? event.role,
+                              section.showBy ? event.by : undefined,
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </p>
+                          <p
+                            className={`order-last col-span-2 text-sm lg:order-none lg:col-span-1 ${muted}`}
+                          >
+                            {event.location}
+                          </p>
+                          <p className={`text-sm lg:text-right ${muted}`}>
+                            {event.date &&
+                              formatDays(event.date, event.endDate)}
+                          </p>
                         </li>
                       ))}
                     </ul>

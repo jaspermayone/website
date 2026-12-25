@@ -3,6 +3,7 @@ import { concertsByYear } from "@/lib/defs";
 import { Metadata } from "next";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
+import { formatDays } from "@/lib/lately";
 import { link, muted, rule, sectionTitle, soft } from "@/lib/styles";
 
 export const metadata: Metadata = {
@@ -144,41 +145,46 @@ export default function Concerts() {
               <h2 id={`year-${yearGroup.year}`} className={sectionTitle}>
                 {yearGroup.year}
               </h2>
-              <ul className="grid grid-cols-1 content-start gap-x-10 lg:grid-cols-2">
+              <ul>
                 {yearGroup.concerts.map((concert) => (
                   <li
                     key={`${yearGroup.year}-${concert.headliner}-${concert.date ?? ""}`}
-                    className={`flex flex-col gap-0.5 border-b py-3 ${rule}`}
+                    className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 border-b py-2 first:pt-0 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)_4.5rem_4rem] ${rule}`}
                   >
-                    <h3 className="text-xl leading-snug">
+                    <h3 className="text-lg leading-snug">
                       {concert.headliner}
+                      {concert.openers && concert.openers.length > 0 && (
+                        <span className={`text-sm ${muted}`}>
+                          {" "}
+                          with {concert.openers.join(", ")}
+                        </span>
+                      )}
                     </h3>
-                    {concert.openers && concert.openers.length > 0 && (
-                      <p className={`text-sm ${soft}`}>
-                        with {concert.openers.join(", ")}
-                      </p>
-                    )}
-                    {concert.tour && (
-                      <p className={`text-sm ${soft}`}>{concert.tour}</p>
-                    )}
-                    {concert.venue && (
-                      <p className={`text-sm ${muted}`}>
-                        {concert.venue}
-                        {concert.date && ` · ${concert.date}`}
-                      </p>
-                    )}
-                    {concert.setlist && (
-                      <p className="text-sm">
+                    <p
+                      className={`order-last col-span-2 text-sm lg:order-none lg:col-span-1 ${soft}`}
+                    >
+                      {concert.tour}
+                    </p>
+                    <p
+                      className={`order-last col-span-2 text-sm lg:order-none lg:col-span-1 ${muted}`}
+                    >
+                      {concert.venue}
+                    </p>
+                    <p className={`text-sm lg:text-right ${muted}`}>
+                      {concert.date && formatDays(concert.date)}
+                    </p>
+                    <p className="order-last text-sm lg:order-none lg:text-right">
+                      {concert.setlist && (
                         <a
                           href={concert.setlist}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={link}
                         >
-                          View Setlist →
+                          Setlist
                         </a>
-                      </p>
-                    )}
+                      )}
+                    </p>
                   </li>
                 ))}
               </ul>

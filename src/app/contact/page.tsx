@@ -100,7 +100,7 @@ export default function Contact() {
           __html: safeJsonLd(contactPageSchema),
         }}
       />
-      <PageShell title="Contact">
+      <PageShell title="Contact" back={false}>
         <div className="grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-[minmax(0,1fr)_19rem]">
           <section className="flex min-w-0 flex-col gap-4">
             <p className={`text-sm ${muted}`}>Email</p>

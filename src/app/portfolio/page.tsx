@@ -167,6 +167,7 @@ export default function Portfolio() {
       />
       <PageShell
         title="Portfolio"
+        back={false}
         intro="A collection of projects I've worked on, ranging from web applications to creative tools and experiments."
       >
         <section

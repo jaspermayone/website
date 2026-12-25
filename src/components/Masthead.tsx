@@ -1,4 +1,5 @@
 // components/Masthead.tsx
+import BackLink from "@/components/BackLink";
 import MastheadLink from "@/components/MastheadLink";
 import SquigglyLine from "@/components/SquigglyLine";
 import { pageHref, pages } from "@/lib/defs";
@@ -27,6 +28,8 @@ interface MastheadProps {
   titleAs?: "h1" | "p";
   // One or two sentences next to the title.
   intro?: React.ReactNode;
+  // Show "Back" above the title, for a page that is not in the nav.
+  back?: boolean;
   // Text colour for a page with its own background (see /panera).
   color?: string;
   squiggle?: boolean;
@@ -42,6 +45,7 @@ export default function Masthead({
   titleAs: Title = "h1",
   showTitle = true,
   intro,
+  back,
   color,
   squiggle = true,
 }: MastheadProps) {
@@ -91,6 +95,11 @@ export default function Masthead({
           className="w-full text-[#4c6b57] dark:text-[#a8d0b8]"
           color="currentColor"
         />
+      )}
+      {title && showTitle && back && (
+        <p className="-mb-5 pt-4">
+          <BackLink />
+        </p>
       )}
       {title && showTitle && (
         <div

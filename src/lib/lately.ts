@@ -61,6 +61,22 @@ function capitalize(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
+// A day or a span of days without the year, for a list that has the year as
+// its heading: "Aug 18", "Sep 17 – 19", "Feb 28 – Mar 2", "Aug".
+export function formatDays(start: string, end?: string): string {
+  const [, month, day] = start.split("-");
+  if (!month) return "";
+  const first = day
+    ? `${months[Number(month) - 1]} ${Number(day)}`
+    : months[Number(month) - 1];
+  if (!end || end === start || !day) return first;
+  const [, endMonth, endDay] = end.split("-");
+  if (!endDay) return first;
+  return endMonth === month
+    ? `${first} – ${Number(endDay)}`
+    : `${first} – ${months[Number(endMonth) - 1]} ${Number(endDay)}`;
+}
+
 export function projectHref(project: ProjectItem): string | undefined {
   return (
     project.link ??
