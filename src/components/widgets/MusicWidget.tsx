@@ -1,0 +1,96 @@
+// components/widgets/MusicWidget.tsx
+"use client";
+
+import ExternalLink from "@/components/ExternalLink";
+import Widget from "@/components/widgets/Widget";
+import { titleLink } from "@/lib/styles";
+import { timeAgo } from "@/lib/time-ago";
+import type { NowPlaying, NowPlayingResponse } from "@/lib/types";
+import { useEffect, useState } from "react";
+import { LuMusic } from "react-icons/lu";
+import { SiSpotify } from "react-icons/si";
+
+// The server keeps a Spotify answer for 30 seconds, so a shorter time gives
+// the same data.
+const REFRESH = 30 * 1000;
+
+/**
+ * The song that plays on Spotify, or the last one, with its cover. The server
+ * sends the first song. The browser then asks again each 30 seconds while the
+ * tab is in view, and when the visitor comes back to the tab.
+ */
+export default function MusicWidget({
+  initial,
+  initialNow,
+}: {
+  initial: NowPlaying;
+  initialNow: number;
+}) {
+  const [state, setState] = useState({ song: initial, now: initialNow });
+
+  useEffect(() => {
+    let stopped = false;
+    const refresh = async () => {
+      if (document.hidden) return;
+      const data: NowPlayingResponse | null = await fetch("/api/now-playing")
+        .then((response) => (response.ok ? response.json() : null))
+        .catch(() => null);
+      if (stopped) return;
+      // Without an answer the last song stays, and its age still counts up.
+      setState((last) => ({
+        song: data?.current ?? last.song,
+        now: Date.now(),
+      }));
+    };
+    const timer = setInterval(refresh, REFRESH);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+
+  const { song, now } = state;
+  return (
+    <Widget
+      picture={
+        song.image ? (
+          // The cover comes from the Spotify CDN, which next/image may not
+          // load.
+          <img
+            src={song.image}
+            alt=""
+            width={300}
+            height={300}
+            className="size-full object-cover"
+          />
+        ) : (
+          <LuMusic size={22} aria-hidden />
+        )
+      }
+      label={
+        <>
+          {/* Spotify asks for its icon and a link next to its data. */}
+          <SiSpotify size={12} role="img" title="Spotify" />
+          {song.playing
+            ? "Listening to"
+            : `Last played${song.playedAt ? ` ${timeAgo(song.playedAt, now)}` : ""}`}
+          {song.playing && (
+            <span className="now-playing-bars" aria-hidden>
+              <span />
+              <span />
+              <span />
+            </span>
+          )}
+        </>
+      }
+      title={
+        <ExternalLink href={song.url} className={titleLink} title={song.track}>
+          {song.track}
+        </ExternalLink>
+      }
+      detail={song.artist}
+    />
+  );
+}
