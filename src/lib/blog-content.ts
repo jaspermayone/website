@@ -1,4 +1,5 @@
 import FindTheLinkContent from "@/app/blog/find-the-link/content";
+import PhialContent from "@/app/blog/phial/content";
 import GitPatchesContent from "@/app/blog/git-patches/content";
 import { PostContentProps } from "@/lib/types";
 import { ComponentType } from "react";
@@ -8,4 +9,5 @@ import { ComponentType } from "react";
 export const postContent: Record<string, ComponentType<PostContentProps>> = {
   "find-the-link": FindTheLinkContent,
   "git-patches": GitPatchesContent,
+   "phial": PhialContent,
 };
