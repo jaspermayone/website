@@ -8,6 +8,8 @@ interface PageShellProps {
   title: string;
   // One or two sentences next to the title.
   intro?: React.ReactNode;
+  // Set the title in Cute Notes (the 404 page).
+  cuteTitle?: boolean;
   // false for a page that is in the nav: it needs no "Back".
   back?: boolean;
   // Classes for <main>, for example "h-feed".
@@ -22,13 +24,14 @@ interface PageShellProps {
 export default function PageShell({
   title,
   intro,
+  cuteTitle,
   back = true,
   className,
   children,
 }: PageShellProps) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[74rem] flex-col px-5 pt-5 text-zinc-900 sm:px-8 dark:text-zinc-100">
-      <Masthead title={title} intro={intro} back={back} />
+      <Masthead title={title} intro={intro} back={back} cuteTitle={cuteTitle} />
       <main className={cn("flex-1 py-8", className)}>{children}</main>
       <FOOTER />
     </div>

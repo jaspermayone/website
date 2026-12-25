@@ -30,6 +30,8 @@ interface MastheadProps {
   titleAs?: "h1" | "p";
   // One or two sentences next to the title.
   intro?: React.ReactNode;
+  // Set the title in Cute Notes, the boxed letters of the name (the 404 page).
+  cuteTitle?: boolean;
   // Show "Back" above the title, for a page that is not in the nav.
   back?: boolean;
   // Text colour for a page with its own background (see /panera).
@@ -47,6 +49,7 @@ export default function Masthead({
   titleAs: Title = "h1",
   showTitle = true,
   intro,
+  cuteTitle,
   back,
   color,
   squiggle = true,
@@ -107,7 +110,13 @@ export default function Masthead({
         <div
           className={`flex flex-wrap items-baseline gap-x-10 gap-y-2 pt-7 pb-5 ${color ? "" : `border-b ${rule}`}`}
         >
-          <Title className="text-[clamp(2rem,6vw,2.75rem)] leading-none tracking-[-0.02em]">
+          <Title
+            className={
+              cuteTitle
+                ? "font-cute-notes text-[clamp(2.75rem,8vw,4rem)] leading-none"
+                : "text-[clamp(2rem,6vw,2.75rem)] leading-none tracking-[-0.02em]"
+            }
+          >
             {title}
           </Title>
           {intro && (
