@@ -1,7 +1,6 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
+import { link, muted, rule, soft } from "@/lib/styles";
 import { projects } from "@/lib/defs";
-import { GithubLogoIcon, PaperclipIcon } from "@phosphor-icons/react/dist/ssr";
 import { Metadata } from "next";
 import Image from "next/image";
 import ExternalLink from "@/components/ExternalLink";
@@ -113,97 +112,65 @@ export default function Portfolio() {
           __html: safeJsonLd(portfolioSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Portfolio" />
-        <main className="m-5 flex-1">
-          <div className="mb-8">
-            <p className="mb-3 text-zinc-700 dark:text-white/70">
-              A collection of projects I&apos;ve worked on, ranging from web
-              applications to creative tools and experiments.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {sortedProjects.map((project, index) => (
-              <div
-                key={project.title}
-                className="overflow-hidden rounded-lg border border-zinc-200 transition-shadow duration-200 hover:shadow-lg dark:border-zinc-700"
-              >
-                <div className="relative h-48 w-full bg-zinc-100 dark:bg-zinc-800">
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover"
-                      priority={index < 3}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      placeholder="blur"
-                      blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAE0lEQVR42mNk+P+fgYGBgQEAAP8A/ueJdwEAAAAASUVORK5CYII="
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-sm text-zinc-400 dark:text-zinc-600">
-                      No image provided
-                    </div>
-                  )}
-                </div>
-                <div className="p-6">
-                  <div className="mb-3 flex items-start justify-between">
-                    <h2 className="text-xl font-semibold text-zinc-900 dark:text-white">
-                      {project.title}
-                    </h2>
-                    <div className="flex gap-2">
-                      {project.link && (
-                        <ExternalLink
-                          href={project.link}
-                          className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-                          aria-label="Visit project"
-                        >
-                          <PaperclipIcon className="size-5" />
-                        </ExternalLink>
-                      )}
-                      {project.github && (
-                        <ExternalLink
-                          href={`https://github.com/${project.github}`}
-                          className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-                          aria-label="View on GitHub"
-                        >
-                          <GithubLogoIcon className="size-5" />
-                        </ExternalLink>
-                      )}
-                    </div>
-                  </div>
-
-                  <p className="mb-4 text-sm text-zinc-600 dark:text-white/70">
-                    {project.description}
+      <PageShell
+        title="Portfolio"
+        intro="A collection of projects I've worked on, ranging from web applications to creative tools and experiments."
+      >
+        <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+          {sortedProjects.map((project, index) => (
+            <li
+              key={project.title}
+              className={`flex items-start gap-4 border-b py-4 ${rule}`}
+            >
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <h2 className="text-xl leading-snug">{project.title}</h2>
+                <p className={soft}>{project.description}</p>
+                {project.tags && project.tags.length > 0 && (
+                  <p className={`text-sm ${muted}`}>
+                    {project.tags.join(" · ")}
                   </p>
-
-                  {project.tags && project.tags.length > 0 && (
-                    <div className="mb-3 flex flex-wrap gap-2">
-                      {project.tags.map((tag, tagIndex) => (
-                        <span
-                          key={tagIndex}
-                          className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
-                          style={{ fontFamily: "var(--font-balgin)" }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
+                )}
+                <p className="flex flex-wrap items-baseline gap-x-4 text-sm">
                   {project.date && (
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                      {project.date}
-                    </p>
+                    <span className={muted}>{project.date}</span>
                   )}
-                </div>
+                  {project.link && (
+                    <ExternalLink
+                      href={project.link}
+                      className={link}
+                      aria-label="Visit project"
+                    >
+                      Visit
+                    </ExternalLink>
+                  )}
+                  {project.github && (
+                    <ExternalLink
+                      href={`https://github.com/${project.github}`}
+                      className={link}
+                      aria-label="View on GitHub"
+                    >
+                      GitHub
+                    </ExternalLink>
+                  )}
+                </p>
               </div>
-            ))}
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+              {project.image && (
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  width={288}
+                  height={192}
+                  className="aspect-[3/2] w-24 shrink-0 rounded-lg object-cover sm:w-36"
+                  priority={index < 3}
+                  sizes="(min-width: 640px) 9rem, 6rem"
+                  placeholder="blur"
+                  blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAE0lEQVR42mNk+P+fgYGBgQEAAP8A/ueJdwEAAAAASUVORK5CYII="
+                />
+              )}
+            </li>
+          ))}
+        </ul>
+      </PageShell>
     </>
   );
 }

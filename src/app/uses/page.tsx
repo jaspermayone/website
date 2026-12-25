@@ -1,6 +1,6 @@
-import FOOTER from "@/components/FOOTER";
+import PageShell from "@/components/PageShell";
+import { muted, rule, sectionTitle } from "@/lib/styles";
 import HardwareSection from "@/components/HardwareSection";
-import MENU from "@/components/MENU";
 import { tools } from "@/lib/defs";
 import { Metadata } from "next";
 import Script from "next/script";
@@ -92,38 +92,32 @@ export default function Uses() {
           __html: safeJsonLd(usesPageSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Uses" />
-        <main className="flex-1">
-          <div className="mx-5 mt-4 mb-4">
-            <h1 className="mb-2 text-xl font-semibold text-zinc-800 dark:text-white">
-              What I Use
-            </h1>
-
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {tools.map((item) => (
-                <div
-                  key={item.name}
-                  className="flex items-center rounded-md bg-white/50 p-2 dark:bg-zinc-800/20"
-                >
-                  <div className="mr-2 text-lg">{item.emoji}</div>
-                  <div>
-                    <div className="text-sm font-medium text-zinc-800 dark:text-zinc-100">
-                      {item.name}
-                    </div>
-                    <div className="text-xs text-zinc-600 dark:text-white/70">
-                      {item.result}
-                    </div>
-                  </div>
+      <PageShell title="Uses">
+        <section
+          aria-labelledby="what-i-use"
+          className="grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-[12rem_minmax(0,1fr)]"
+        >
+          <h2 id="what-i-use" className={sectionTitle}>
+            What I Use
+          </h2>
+          <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {tools.map((item) => (
+              <li
+                key={item.name}
+                className={`flex items-baseline gap-2 border-b py-2.5 ${rule}`}
+              >
+                <span aria-hidden="true">{item.emoji}</span>
+                <div className="min-w-0">
+                  <div className="leading-snug">{item.name}</div>
+                  <div className={`text-sm ${muted}`}>{item.result}</div>
                 </div>
-              ))}
-            </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-            <HardwareSection />
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+        <HardwareSection />
+      </PageShell>
     </>
   );
 }

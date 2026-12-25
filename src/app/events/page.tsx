@@ -1,9 +1,8 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
 import { conferences, hackathons } from "@/lib/defs";
 import { safeJsonLd } from "@/lib/jsonld";
+import { link, muted, rule, sectionTitle, soft } from "@/lib/styles";
 import { Metadata } from "next";
-import Link from "next/link";
 import Script from "next/script";
 
 const description =
@@ -155,114 +154,86 @@ export default function Events() {
           __html: safeJsonLd(eventsPageSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Events" />
-        <main className="flex-1">
-          <div className="mx-5 mt-4 mb-4">
-            <p
-              className="mb-6 text-sm text-zinc-600 dark:text-white/70"
-              style={{ fontFamily: "var(--font-balgin)" }}
-            >
-              Jump to{" "}
-              {sections.map((section, index) => (
-                <span key={section.id}>
-                  {index > 0 && " or "}
-                  <a className="lnk" href={`#${section.id}`}>
-                    {section.title.toLowerCase()}
-                  </a>
-                </span>
-              ))}
-              .
-            </p>
+      <PageShell
+        title="Events"
+        intro={
+          <>
+            Jump to{" "}
+            {sections.map((section, index) => (
+              <span key={section.id}>
+                {index > 0 && " or "}
+                <a className={link} href={`#${section.id}`}>
+                  {section.title.toLowerCase()}
+                </a>
+              </span>
+            ))}
+            .
+          </>
+        }
+      >
+        <div className="flex flex-col gap-12">
+          {sections.map((section) => (
+            <section key={section.id} id={section.id} className="scroll-mt-8">
+              <div
+                className={`flex flex-wrap items-baseline gap-x-10 gap-y-1 border-b pb-3 ${rule}`}
+              >
+                <h2 className="text-3xl leading-tight tracking-[-0.02em]">
+                  {section.title}
+                </h2>
+                <p className={`flex-[1_1_22rem] ${soft}`}>{section.intro}</p>
+              </div>
 
-            <div className="space-y-12">
-              {sections.map((section) => (
-                <section
-                  key={section.id}
-                  id={section.id}
-                  className="scroll-mt-8"
-                >
-                  <h1
-                    className="mb-4 text-xl font-semibold text-zinc-800 dark:text-white"
-                    style={{ fontFamily: "var(--font-balgin)" }}
+              <div className="flex flex-col gap-8 pt-5">
+                {groupByYear(section.items).map((yearGroup) => (
+                  <div
+                    key={yearGroup.year}
+                    className="grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-[8rem_minmax(0,1fr)]"
                   >
-                    {section.title}
-                  </h1>
-
-                  <p className="mb-6 text-zinc-600 dark:text-white/70">
-                    {section.intro}
-                  </p>
-
-                  <div className="space-y-8">
-                    {groupByYear(section.items).map((yearGroup) => (
-                      <div key={yearGroup.year}>
-                        <h2
-                          className="mb-3 text-lg font-semibold text-zinc-900 dark:text-white"
-                          style={{ fontFamily: "var(--font-balgin)" }}
+                    <h3 className={sectionTitle}>{yearGroup.year}</h3>
+                    <ul className="grid grid-cols-1 content-start gap-x-10 lg:grid-cols-2">
+                      {yearGroup.items.map((event) => (
+                        <li
+                          key={`${yearGroup.year}-${event.name}-${event.date ?? ""}`}
+                          className={`flex flex-col gap-0.5 border-b py-3 ${rule}`}
                         >
-                          {yearGroup.year}
-                        </h2>
-                        <ul className="space-y-3">
-                          {yearGroup.items.map((event) => (
-                            <li
-                              key={`${yearGroup.year}-${event.name}-${event.date ?? ""}`}
-                              className="border-l-2 border-zinc-300 pl-4 dark:border-zinc-600"
-                            >
-                              <div className="font-medium text-zinc-900 dark:text-white">
-                                {event.name}
-                              </div>
-                              {(event.note || event.role) && (
-                                <div
-                                  className="text-sm text-zinc-600 dark:text-zinc-400"
-                                  style={{ fontFamily: "var(--font-balgin)" }}
-                                >
-                                  {event.note ?? event.role}
-                                </div>
-                              )}
-                              {section.showBy && event.by && (
-                                <div
-                                  className="text-sm text-zinc-600 dark:text-zinc-400"
-                                  style={{ fontFamily: "var(--font-balgin)" }}
-                                >
-                                  {event.by}
-                                </div>
-                              )}
-                              {event.location && (
-                                <div className="text-xs text-zinc-500 dark:text-zinc-500">
-                                  {event.location}
-                                  {event.date && ` • ${event.date}`}
-                                  {event.endDate && ` – ${event.endDate}`}
-                                </div>
-                              )}
-                              {event.url && (
-                                <div
-                                  className="mt-1 text-xs"
-                                  style={{ fontFamily: "var(--font-balgin)" }}
-                                >
-                                  <Link
-                                    href={event.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    prefetch={false}
-                                    className="text-blue-600 hover:underline dark:text-blue-400"
-                                  >
-                                    Website →
-                                  </Link>
-                                </div>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+                          <h4 className="text-xl leading-snug">{event.name}</h4>
+                          {(event.note || event.role) && (
+                            <p className={`text-sm ${soft}`}>
+                              {event.note ?? event.role}
+                            </p>
+                          )}
+                          {section.showBy && event.by && (
+                            <p className={`text-sm ${soft}`}>{event.by}</p>
+                          )}
+                          {event.location && (
+                            <p className={`text-sm ${muted}`}>
+                              {event.location}
+                              {event.date && ` · ${event.date}`}
+                              {event.endDate && ` – ${event.endDate}`}
+                            </p>
+                          )}
+                          {event.url && (
+                            <p className="text-sm">
+                              <a
+                                href={event.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={link}
+                              >
+                                Website →
+                              </a>
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </section>
-              ))}
-            </div>
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </PageShell>
     </>
   );
 }

@@ -1,7 +1,6 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
+import { muted, rule, titleLink } from "@/lib/styles";
 import { podcasts } from "@/lib/defs";
-import { HeadphonesIcon } from "lucide-react";
 import { Metadata } from "next";
 import ExternalLink from "@/components/ExternalLink";
 import Script from "next/script";
@@ -82,42 +81,25 @@ export default function Podroll() {
           __html: safeJsonLd(podrollPageSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Podcasts" />
-        <main className="flex-1">
-          <div className="mx-5 mt-4 mb-4">
-            <h1
-              className="mb-2 text-xl font-semibold text-zinc-800 dark:text-white"
-              style={{ fontFamily: "var(--font-balgin)" }}
-            >
-              Recommended Podcasts
-            </h1>
-
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {podcasts.map((podcast) => (
-                <ExternalLink
-                  key={podcast.url}
-                  href={podcast.url}
-                  className="flex rounded-lg bg-white/50 p-3 transition-colors hover:bg-blue-50 dark:bg-zinc-800/20 dark:hover:bg-blue-900/20"
+      <PageShell title="Podcasts">
+        <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+          {podcasts.map((podcast) => (
+            <li key={podcast.url} className={`border-b ${rule}`}>
+              <ExternalLink
+                href={podcast.url}
+                className="group flex flex-col gap-0.5 py-3"
+              >
+                <h2
+                  className={`text-xl leading-snug ${titleLink} group-hover:text-[#0e5235] dark:group-hover:text-[#a5e6c8]`}
                 >
-                  <div className="mr-3 shrink-0 text-blue-500">
-                    <HeadphonesIcon size={20} />
-                  </div>
-                  <div>
-                    <h2 className="text-sm font-medium text-zinc-800 dark:text-zinc-100">
-                      {podcast.name}
-                    </h2>
-                    <p className="mt-1 text-xs text-zinc-600 dark:text-white/70">
-                      {podcast.description}
-                    </p>
-                  </div>
-                </ExternalLink>
-              ))}
-            </div>
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+                  {podcast.name}
+                </h2>
+                <p className={`text-sm ${muted}`}>{podcast.description}</p>
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+      </PageShell>
     </>
   );
 }

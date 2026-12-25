@@ -42,7 +42,10 @@ export default function Home() {
   const [post] = publishedPosts();
   const lately = latelyItems();
   const homePhotos = randomPhotos(3);
-  const projects = featuredProjects(3);
+  // The project in "Also lately" does not show a second time below.
+  const projects = featuredProjects(4)
+    .filter((project) => !lately.some((item) => item.title === project.title))
+    .slice(0, 3);
 
   return (
     <div className="home-fit mx-auto flex min-h-dvh w-full max-w-[74rem] flex-col gap-6 px-5 pt-5 font-[family-name:var(--font-balgin)] text-base leading-normal text-zinc-900 sm:px-8 dark:text-zinc-100">

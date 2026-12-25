@@ -5,6 +5,7 @@ import { commentsEnabled } from "@/lib/comments";
 import { formatPostDate, getPost, isPostLive, postDate } from "@/lib/blog";
 import { siteUrl } from "@/lib/defs";
 import { safeJsonLd } from "@/lib/jsonld";
+import { link, muted, rule, soft } from "@/lib/styles";
 import { Link } from "next-view-transitions";
 import Script from "next/script";
 import { ReactNode } from "react";
@@ -17,10 +18,12 @@ interface PostLayoutProps {
 // Styles for the body of a post. The typography plugin is off, so the
 // rules for plain elements are here.
 const bodyStyles = [
-  "text-lg leading-relaxed text-zinc-700 dark:text-zinc-300",
+  "text-lg leading-relaxed",
+  soft,
   "[&_p]:mb-6",
-  "[&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-semibold",
+  "[&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:text-2xl",
   "[&_h2]:text-zinc-900 dark:[&_h2]:text-white",
+  "[&_b]:font-normal [&_strong]:font-normal",
   "[&_ul]:mb-6 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-2",
   "[&_code]:rounded [&_code]:bg-zinc-100 [&_code]:px-1.5 [&_code]:py-0.5",
   "[&_code]:text-base dark:[&_code]:bg-zinc-800",
@@ -52,23 +55,17 @@ const PostLayout = (props: PostLayoutProps) => {
         dangerouslySetInnerHTML={{ __html: safeJsonLd(postSchema) }}
       />
       <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Blog" />
-        <main className="flex-1">
-          <article className="mx-auto max-w-3xl px-6 py-12">
+        <MENU pageFirstWord="Blog" titleAs="p" />
+        <main className="mx-auto w-full max-w-[74rem] flex-1 px-5 sm:px-8">
+          <article className="max-w-[44rem] py-12 text-zinc-900 dark:text-zinc-100">
             <header className="mb-10">
-              <p
-                className="mb-3 text-sm text-zinc-500 dark:text-zinc-400"
-                style={{ fontFamily: "var(--font-balgin)" }}
-              >
-                <Link href="/blog" className="lnk">
+              <p className={`mb-3 text-sm ${muted}`}>
+                <Link href="/blog" className={link}>
                   /blog
                 </Link>{" "}
                 · <time dateTime={post.date}>{formatPostDate(post)}</time>
               </p>
-              <h1
-                className="text-4xl font-semibold text-balance text-zinc-900 dark:text-white"
-                style={{ fontFamily: "var(--font-balgin)" }}
-              >
+              <h1 className="text-[clamp(2rem,5vw,3rem)] leading-[1.05] tracking-[-0.02em] text-balance">
                 {post.title}
               </h1>
             </header>
@@ -79,33 +76,27 @@ const PostLayout = (props: PostLayoutProps) => {
               <PostComments slug={post.slug} />
             )}
 
-            <footer className="mt-16 border-t border-dashed border-zinc-300 pt-6 dark:border-zinc-700">
+            <footer className={`mt-16 border-t pt-6 ${rule}`}>
               {post.tags && post.tags.length > 0 && (
                 <ul
-                  className="mb-6 flex flex-wrap gap-2"
+                  className={`mb-6 flex flex-wrap gap-x-4 gap-y-1 text-sm ${muted}`}
                   aria-label="Tags"
-                  style={{ fontFamily: "var(--font-balgin)" }}
                 >
                   {post.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
-                    >
-                      {tag}
-                    </li>
+                    <li key={tag}>{tag}</li>
                   ))}
                 </ul>
               )}
-              <p className="text-base text-zinc-600 dark:text-zinc-300">
-                <Link href="/blog" className="lnk">
+              <p className={soft}>
+                <Link href="/blog" className={link}>
                   All posts
                 </Link>{" "}
                 ·{" "}
-                <a href="/blog/feed.xml" className="lnk">
+                <a href="/blog/feed.xml" className={link}>
                   Feed
                 </a>{" "}
                 ·{" "}
-                <a href="/blog/rss.xml" className="lnk">
+                <a href="/blog/rss.xml" className={link}>
                   RSS
                 </a>
               </p>

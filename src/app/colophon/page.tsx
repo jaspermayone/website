@@ -1,5 +1,5 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
+import { link, muted, rule, sectionTitle, soft } from "@/lib/styles";
 import { Metadata } from "next";
 import ExternalLink from "@/components/ExternalLink";
 import Script from "next/script";
@@ -144,6 +144,10 @@ const colophonPageSchema = {
   ],
 };
 
+// A section: the heading on the left, the content on the right.
+const sectionGrid =
+  "grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-[12rem_minmax(0,1fr)]";
+
 export default function Colophon() {
   return (
     <>
@@ -154,156 +158,98 @@ export default function Colophon() {
           __html: safeJsonLd(colophonPageSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Colophon" />
-        <main className="flex-1">
-          <div className="mx-auto max-w-4xl px-6 py-12">
-            <div className="mb-16">
-              <h1
-                className="mb-4 text-4xl font-semibold text-zinc-900 dark:text-white"
-                style={{ fontFamily: "var(--font-balgin)" }}
-              >
-                Colophon
-              </h1>
-              <p className="text-lg text-zinc-600 dark:text-zinc-300">
-                The tools, technologies, and people behind this website.
+      <PageShell
+        title="Colophon"
+        intro="The tools, technologies, and people behind this website."
+      >
+        <div className="flex flex-col gap-6">
+          <section aria-labelledby="site-history" className={sectionGrid}>
+            <h2 id="site-history" className={sectionTitle}>
+              Site History
+            </h2>
+            <p className={soft}>
+              The original site was developed by{" "}
+              <ExternalLink href="https://aram.sh" className={link}>
+                Aram Shiva
+              </ExternalLink>
+              .
+            </p>
+          </section>
+
+          <section
+            aria-labelledby="technology-stack"
+            className={`${sectionGrid} border-t pt-5 ${rule}`}
+          >
+            <h2 id="technology-stack" className={sectionTitle}>
+              Technology Stack
+            </h2>
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {techStack.map((tech) => (
+                <li key={tech.name}>
+                  <h3 className="text-xl leading-snug">{tech.name}</h3>
+                  <p className={`text-sm ${muted}`}>{tech.category}</p>
+                  <p className={soft}>{tech.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section
+            aria-labelledby="hosting"
+            className={`${sectionGrid} border-t pt-5 ${rule}`}
+          >
+            <h2 id="hosting" className={sectionTitle}>
+              Hosting & Deployment
+            </h2>
+            <div className="flex max-w-[44em] flex-col gap-1">
+              <h3 className="text-xl leading-snug">Vercel Platform</h3>
+              <p className={soft}>
+                The site is hosted on{" "}
+                <ExternalLink href="https://vercel.com" className={link}>
+                  Vercel
+                </ExternalLink>
+                , which provides seamless deployment from GitHub, automatic
+                HTTPS, and global CDN distribution.
+              </p>
+              <p className={`text-sm ${muted}`}>
+                GitHub Integration · Automatic HTTPS · Global CDN
               </p>
             </div>
+          </section>
 
-            {/* Site History Section */}
-            <section className="mb-16">
-              <h2
-                className="mb-6 text-2xl font-semibold text-zinc-900 dark:text-white"
-                style={{ fontFamily: "var(--font-balgin)" }}
-              >
-                Site History
-              </h2>
-              <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-700">
-                <p className="text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
-                  The original site was developed by{" "}
-                  <ExternalLink href="https://aram.sh" className="lnk">
-                    Aram Shiva
-                  </ExternalLink>
-                  .
-                </p>
-              </div>
-            </section>
+          <section
+            aria-labelledby="development-tools"
+            className={`${sectionGrid} border-t pt-5 ${rule}`}
+          >
+            <h2 id="development-tools" className={sectionTitle}>
+              Development Tools
+            </h2>
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {devTools.map((tool) => (
+                <li key={tool.name}>
+                  <h3 className="text-xl leading-snug">{tool.name}</h3>
+                  <p className={soft}>{tool.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-            {/* Technology Stack Section */}
-            <section className="mb-16">
-              <h2
-                className="mb-6 text-2xl font-semibold text-zinc-900 dark:text-white"
-                style={{ fontFamily: "var(--font-balgin)" }}
-              >
-                Technology Stack
-              </h2>
-              <div className="grid gap-6 lg:grid-cols-2">
-                {techStack.map((tech) => (
-                  <div
-                    key={tech.name}
-                    className="rounded-2xl border border-zinc-200 p-6 transition-colors hover:border-zinc-300 dark:border-zinc-700 dark:hover:border-zinc-600"
-                  >
-                    <div className="mb-3 flex items-start justify-between">
-                      <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
-                        {tech.name}
-                      </h3>
-                      <span
-                        className="rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
-                        style={{ fontFamily: "var(--font-balgin)" }}
-                      >
-                        {tech.category}
-                      </span>
-                    </div>
-                    <p className="leading-relaxed text-zinc-600 dark:text-zinc-300">
-                      {tech.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Hosting & Deployment Section */}
-            <section className="mb-16">
-              <h2
-                className="mb-6 text-2xl font-semibold text-zinc-900 dark:text-white"
-                style={{ fontFamily: "var(--font-balgin)" }}
-              >
-                Hosting & Deployment
-              </h2>
-              <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-700">
-                <h3 className="mb-3 text-xl font-semibold text-zinc-900 dark:text-white">
-                  Vercel Platform
-                </h3>
-                <p className="mb-4 leading-relaxed text-zinc-600 dark:text-zinc-300">
-                  The site is hosted on{" "}
-                  <ExternalLink href="https://vercel.com" className="lnk">
-                    Vercel
-                  </ExternalLink>
-                  , which provides seamless deployment from GitHub, automatic
-                  HTTPS, and global CDN distribution.
-                </p>
-                <div
-                  className="flex flex-wrap gap-2"
-                  style={{ fontFamily: "var(--font-balgin)" }}
-                >
-                  <span className="rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                    GitHub Integration
-                  </span>
-                  <span className="rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                    Automatic HTTPS
-                  </span>
-                  <span className="rounded-full bg-zinc-100 px-3 py-1 text-sm font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                    Global CDN
-                  </span>
-                </div>
-              </div>
-            </section>
-
-            {/* Development Tools Section */}
-            <section className="mb-16">
-              <h2
-                className="mb-6 text-2xl font-semibold text-zinc-900 dark:text-white"
-                style={{ fontFamily: "var(--font-balgin)" }}
-              >
-                Development Tools
-              </h2>
-              <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-700">
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {devTools.map((tool) => (
-                    <div key={tool.name}>
-                      <h3 className="mb-2 font-semibold text-zinc-900 dark:text-white">
-                        {tool.name}
-                      </h3>
-                      <p className="leading-relaxed text-zinc-600 dark:text-zinc-300">
-                        {tool.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Hardware Section */}
-            <section className="mb-16">
-              <h2
-                className="mb-6 text-2xl font-semibold text-zinc-900 dark:text-white"
-                style={{ fontFamily: "var(--font-balgin)" }}
-              >
-                Hardware
-              </h2>
-              <div className="rounded-2xl border border-zinc-200 p-8 dark:border-zinc-700">
-                <h3 className="mb-2 text-xl font-semibold text-zinc-900 dark:text-white">
-                  Apple M4 Pro MacBook Pro
-                </h3>
-                <p className="text-lg text-zinc-600 dark:text-zinc-300">
-                  Primary development machine for coding, design, and testing
-                </p>
-              </div>
-            </section>
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+          <section
+            aria-labelledby="colophon-hardware"
+            className={`${sectionGrid} border-t pt-5 ${rule}`}
+          >
+            <h2 id="colophon-hardware" className={sectionTitle}>
+              Hardware
+            </h2>
+            <div>
+              <h3 className="text-xl leading-snug">Apple M4 Pro MacBook Pro</h3>
+              <p className={soft}>
+                Primary development machine for coding, design, and testing
+              </p>
+            </div>
+          </section>
+        </div>
+      </PageShell>
     </>
   );
 }

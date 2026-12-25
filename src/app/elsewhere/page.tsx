@@ -1,11 +1,10 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
 import { appearances } from "@/lib/defs";
-import { ArrowUpRight } from "lucide-react";
 import { Metadata } from "next";
 import ExternalLink from "@/components/ExternalLink";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
+import { muted, rule, soft, titleLink } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Elsewhere",
@@ -104,99 +103,51 @@ export default function Elsewhere() {
           __html: safeJsonLd(elsewherePageSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Elsewhere" />
-        <main className="flex-1">
-          <div className="mx-5 mt-4 mb-4">
-            <h1
-              className="mb-2 text-xl font-semibold text-zinc-800 dark:text-white"
-              style={{ fontFamily: "var(--font-balgin)" }}
-            >
-              My appearances elsewhere.
-            </h1>
-            <p className="mb-6 text-zinc-600 italic dark:text-white/70">
-              a list of output or writings on sites other than one&apos;s own
-            </p>
-
-            {sortedAppearances.length === 0 ? (
-              <div className="py-12 text-center">
-                <p className="text-zinc-500 dark:text-zinc-400">
-                  No appearances yet. Check back soon!
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {sortedAppearances.map((appearance) => (
-                  <ExternalLink
-                    key={appearance.url}
-                    href={appearance.url}
-                    className="group block rounded-lg border border-zinc-200 p-4 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:border-zinc-600 dark:hover:bg-zinc-800/30"
+      <PageShell
+        title="Elsewhere"
+        intro={
+          <>a list of output or writings on sites other than one&apos;s own</>
+        }
+      >
+        {sortedAppearances.length === 0 ? (
+          <p className={muted}>No appearances yet. Check back soon!</p>
+        ) : (
+          <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+            {sortedAppearances.map((appearance) => (
+              <li key={appearance.url} className={`border-b py-3 ${rule}`}>
+                <ExternalLink
+                  href={appearance.url}
+                  className="group flex flex-col gap-0.5"
+                >
+                  <h2
+                    className={`text-xl leading-snug group-hover:text-[#0e5235] dark:group-hover:text-[#a5e6c8] ${titleLink}`}
                   >
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="min-w-0 flex-1">
-                        <div className="mb-1 flex items-start gap-2">
-                          <h2
-                            className="font-semibold text-zinc-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400"
-                            style={{ fontFamily: "var(--font-balgin)" }}
-                          >
-                            {appearance.title}
-                          </h2>
-                          <ArrowUpRight className="mt-0.5 size-4 flex-shrink-0 text-zinc-400 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
-                        </div>
-
-                        <div className="mb-2 flex flex-wrap items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-                          <span className="font-medium">
-                            {appearance.platform}
-                          </span>
-                          {appearance.type && (
-                            <>
-                              <span>•</span>
-                              <span
-                                className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs dark:bg-zinc-700"
-                                style={{ fontFamily: "var(--font-balgin)" }}
-                              >
-                                {appearance.type}
-                              </span>
-                            </>
-                          )}
-                          {appearance.role && (
-                            <>
-                              <span>•</span>
-                              <span>{appearance.role}</span>
-                            </>
-                          )}
-                          <span>•</span>
-                          <time
-                            dateTime={appearance.date}
-                            className="text-zinc-500 dark:text-zinc-500"
-                            suppressHydrationWarning
-                          >
-                            {new Date(appearance.date).toLocaleDateString(
-                              "en-US",
-                              {
-                                year: "numeric",
-                                month: "long",
-                                day: "numeric",
-                              }
-                            )}
-                          </time>
-                        </div>
-
-                        {appearance.description && (
-                          <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                            {appearance.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </ExternalLink>
-                ))}
-              </div>
-            )}
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+                    {appearance.title}
+                  </h2>
+                  <p className={`text-sm ${muted}`}>
+                    {appearance.platform}
+                    {appearance.type && ` · ${appearance.type}`}
+                    {appearance.role && ` · ${appearance.role}`}
+                    {" · "}
+                    <time dateTime={appearance.date} suppressHydrationWarning>
+                      {new Date(appearance.date).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </time>
+                  </p>
+                  {appearance.description && (
+                    <p className={`text-sm ${soft}`}>
+                      {appearance.description}
+                    </p>
+                  )}
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+        )}
+      </PageShell>
     </>
   );
 }

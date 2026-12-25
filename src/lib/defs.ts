@@ -540,6 +540,71 @@ export const domains: Domain[] = [
  */
 export const projects: ProjectItem[] = [
   {
+    title: "Phial",
+    description:
+      "A memory server for coding agents. One record per memory, served over MCP.",
+    github: "jaspermayone/phial",
+    tags: ["Go", "MCP"],
+    date: "2026",
+    order: 1,
+  },
+  {
+    title: "phish.directory",
+    description:
+      "A community-driven anti-phishing tool that helps catch, prevent and catalog phishing links. I'm the lead maintainer.",
+    link: "https://phish.directory",
+    github: "phishdirectory/core",
+    tags: ["Ruby", "Ruby on Rails"],
+    date: "2026",
+    order: 2,
+  },
+  {
+    title: "Weave",
+    description: "The central identity provider for Patchwork Labs.",
+    link: "https://weave.patchworklabs.org",
+    github: "patchworklabsorg/weave",
+    tags: ["Ruby", "Ruby on Rails"],
+    date: "2026",
+    order: 3,
+  },
+  {
+    title: "Find the Link",
+    description:
+      'An agent skill that finds the link behind a "comment LINK and I\'ll DM you" post, without the comment.',
+    github: "jaspermayone/find-the-link",
+    tags: ["Agent skill"],
+    date: "2026",
+    order: 4,
+  },
+  {
+    title: "Construction Tape",
+    description:
+      "Browser extension that marks each environment and account with hazard-tape page borders, a banner and a tab favicon.",
+    github: "jaspermayone/construction-tape",
+    tags: ["Browser extension"],
+    date: "2026",
+    order: 5,
+  },
+  {
+    title: "Asset Scanner",
+    description:
+      "Use your phone as a barcode scanner for your laptop. Two-field asset inventory, no dependencies, no app.",
+    github: "jaspermayone/asset-scanner",
+    tags: ["HTML"],
+    date: "2026",
+    order: 6,
+  },
+  {
+    title: "LeopardPlan",
+    description:
+      "Course schedule planner for Wentworth, built on the public WIT Coding Club catalog API.",
+    link: "https://pathfinders-eight.vercel.app",
+    github: "jaspermayone/pathfinders-leopardplan",
+    tags: ["TypeScript"],
+    date: "2026",
+    order: 7,
+  },
+  {
     title: "Personal Website",
     description: "My personal website showcasing my projects and skills.",
     link: "https://jaspermayone.com",
@@ -547,7 +612,33 @@ export const projects: ProjectItem[] = [
     tags: ["Next.js", "TypeScript", "Tailwind"],
     date: "2025",
     image: "/images/projects/website.webp",
-    order: 1,
+    order: 8,
+  },
+  {
+    title: "Strings",
+    description:
+      "Simple strings server for the Wentworth Coding Club and personal use.",
+    github: "jaspermayone/strings",
+    tags: ["TypeScript"],
+    date: "2026",
+    order: 9,
+  },
+  {
+    title: "ZipMerge",
+    description:
+      "Simple app to help make it through COMP1050 with a professor who won't use version control.",
+    github: "jaspermayone/ZipMerge",
+    tags: ["Swift"],
+    date: "2026",
+    order: 10,
+  },
+  {
+    title: "Boxcar",
+    description: "My opinionated Ruby on Rails template.",
+    github: "jaspermayone/boxcar",
+    tags: ["Ruby", "Ruby on Rails"],
+    date: "2025",
+    order: 11,
   },
   {
     title: "Slack Profile CLI",
@@ -557,7 +648,7 @@ export const projects: ProjectItem[] = [
     github: "jaspermayone/slack-profile-cli",
     tags: ["Node.js", "Ruby", "CLI", "Slack API"],
     date: "2025",
-    order: 2,
+    order: 12,
   },
   {
     title: "LaTex Generated CV/Resume",
@@ -567,7 +658,43 @@ export const projects: ProjectItem[] = [
     tags: ["LaTex", "Github Actions"],
     date: "2025",
     image: "https://jasper.cv/jaspermayone-cv.jpeg",
-    order: 3,
+    order: 13,
+  },
+  {
+    title: "Calendar Backend",
+    description:
+      "Backend service that fetches Wentworth University courses and helps students add them to Google Calendar.",
+    github: "WITCodingClub/calendar-backend",
+    tags: ["Ruby", "Ruby on Rails"],
+    date: "2025",
+    order: 14,
+  },
+  {
+    title: "Obsidian AI Tagger",
+    description:
+      "An Obsidian plugin that uses AI to automatically tag your notes based on their content.",
+    github: "jaspermayone/obsidian-ai-tagger",
+    tags: ["TypeScript", "Obsidian", "AI"],
+    date: "2025",
+    order: 15,
+  },
+  {
+    title: "Receipt Printer Business Card",
+    description:
+      "A creative business card that prints on thermal receipt paper.",
+    github: "jaspermayone/receipt-printer-biz-card",
+    tags: ["HTML"],
+    date: "2025",
+    order: 16,
+  },
+  {
+    title: "MLH Discord Integration",
+    description:
+      "Discord bot that integrates with MyMLH identity platform for tighter linking of roles and user experience enhancement.",
+    tags: ["Discord", "Ruby", "Ruby on Rails"],
+    date: "2025",
+    image: "/images/projects/mlh-discord.webp",
+    order: 17,
   },
   {
     title: "WIP - Metro",
@@ -578,76 +705,14 @@ export const projects: ProjectItem[] = [
     tags: ["Next.js", "TypeScript", "Tailwind"],
     date: "2024",
     image: "/images/projects/metro.webp",
-    order: 4,
-  },
-  {
-    title: "Receipt Printer Business Card",
-    description:
-      "A creative business card that prints on thermal receipt paper.",
-    github: "jaspermayone/receipt-printer-biz-card",
-    tags: ["HTML"],
-    date: "2025",
-    order: 5,
-  },
-  {
-    title: "Obsidian AI Tagger",
-    description:
-      "An Obsidian plugin that uses AI to automatically tag your notes based on their content.",
-    github: "jaspermayone/obsidian-ai-tagger",
-    tags: ["TypeScript", "Obsidian", "AI"],
-    date: "2025",
-    order: 6,
-  },
-  {
-    title: "Calendar Backend",
-    description:
-      "Backend service that fetches Wentworth University courses and helps students add them to Google Calendar.",
-    github: "WITCodingClub/calendar-backend",
-    tags: ["Ruby", "Ruby on Rails"],
-    date: "2025",
-    order: 7,
-  },
-  {
-    title: "MLH Discord Integration",
-    description:
-      "Discord bot that integrates with MyMLH identity platform for tighter linking of roles and user experience enhancement.",
-    tags: ["Discord", "Ruby", "Ruby on Rails"],
-    date: "2025",
-    image: "/images/projects/mlh-discord.webp",
-    order: 8,
+    order: 18,
   },
   {
     title: "Hack Club - Arcadius",
     description:
       "A freindly dino (slack bot) that managed the onboarding flow for Hack Club's 2024 summer event Arcade. (https://arcade.hackclub.com)",
     github: "hackclub/arcadius",
-    order: 9,
-  },
-  {
-    title: "Strings",
-    description:
-      "Simple strings server for the Wentworth Coding Club and personal use.",
-    github: "jaspermayone/strings",
-    tags: ["TypeScript"],
-    date: "2026",
-    order: 10,
-  },
-  {
-    title: "ZipMerge",
-    description:
-      "Simple app to help make it through COMP1050 with a professor who won't use version control.",
-    github: "jaspermayone/ZipMerge",
-    tags: ["Swift"],
-    date: "2026",
-    order: 11,
-  },
-  {
-    title: "Boxcar",
-    description: "My opinionated Ruby on Rails template.",
-    github: "jaspermayone/boxcar",
-    tags: ["Ruby", "Ruby on Rails"],
-    date: "2025",
-    order: 12,
+    order: 19,
   },
 ];
 

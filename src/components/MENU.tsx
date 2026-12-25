@@ -7,6 +7,8 @@ interface MENUProps {
   pageThirdWord?: string;
   color?: string;
   disableSquig?: boolean;
+  // "p" when the page has its own h1 (a blog post: the post title).
+  titleAs?: "h1" | "p";
   /** @deprecated The v6 header has no pill background. */
   addBackground?: boolean;
 }
@@ -16,15 +18,26 @@ interface MENUProps {
  * column, with the page title below it.
  */
 const MENU = (props: MENUProps) => {
-  const { pageFirstWord, pageSecondWord, pageThirdWord, color, disableSquig } =
-    props;
+  const {
+    pageFirstWord,
+    pageSecondWord,
+    pageThirdWord,
+    color,
+    disableSquig,
+    titleAs,
+  } = props;
   const title = [pageFirstWord, pageSecondWord, pageThirdWord]
     .filter(Boolean)
     .join(" ");
 
   return (
     <div className="mx-auto w-full max-w-[74rem] px-5 pt-5 sm:px-8">
-      <Masthead title={title} color={color} squiggle={!disableSquig} />
+      <Masthead
+        title={title}
+        titleAs={titleAs}
+        color={color}
+        squiggle={!disableSquig}
+      />
     </div>
   );
 };

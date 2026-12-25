@@ -29,15 +29,13 @@ import {
 
 import { FaLinkedin } from "react-icons/fa6";
 
-import { EmailCard } from "@/components/EmailCard";
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
-import WavyDivider from "@/components/WavyDivider";
+import PageShell from "@/components/PageShell";
 import { domains, emails, links } from "@/lib/defs";
 import { domainType } from "@/lib/types";
 import { Metadata } from "next";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
+import { link, muted, rule, sectionTitle, soft, titleLink } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Verify",
@@ -57,29 +55,13 @@ export const metadata: Metadata = {
   },
 };
 
-const LetterBlock = ({ letter }) => (
-  <span
-    className="mx-0.5 inline-block py-1"
-    style={{ fontFamily: "var(--font-cuteNotes)" }}
-  >
-    {letter}
-  </span>
-);
+// A section of the page: its heading on the left, its content on the right.
+const section = `grid grid-cols-1 gap-x-10 gap-y-3 border-t pt-5 md:grid-cols-[12rem_minmax(0,1fr)] ${rule}`;
 
-const SectionHeader = ({ children }) => {
-  const letters = (children as string)
-    .split("")
-    .map((char, i) => ({ id: `sh-${i}`, char }));
-  return (
-    <h2
-      className="mb-2 text-4xl dark:text-white"
-      style={{ fontFamily: "var(--font-cuteNotes)" }}
-    >
-      {letters.map(({ id, char }) => (
-        <LetterBlock key={id} letter={char} />
-      ))}
-    </h2>
-  );
+// Written out so that scrapers do not pick up the address.
+const formatEmail = (email: string) => {
+  const [localPart, domainPart] = email.split("@");
+  return `${localPart}[at]${domainPart.split(".").join("[dot]")}`;
 };
 
 const verifyPageSchema = {
@@ -175,10 +157,8 @@ const getIcon = (platform: string) => {
 };
 
 const VerifyPage = () => {
-  const _title = "/VERIFY";
-
   // Filter links to only show social accounts on verify page
-  const socialAccounts = links.filter((link) => link.social);
+  const socialAccounts = links.filter((item) => item.social);
 
   return (
     <>
@@ -189,194 +169,175 @@ const VerifyPage = () => {
           __html: safeJsonLd(verifyPageSchema),
         }}
       />
-      <MENU pageFirstWord="/verify" />
-      <main className="mx-auto max-w-4xl px-4 pt-6">
-        <header className="mb-8">
-          <p className="mb-2 text-[0.60rem] text-neutral-500 dark:text-neutral-400">
+      <PageShell
+        title="Verify"
+        intro={
+          <>
             Inspired by{" "}
-            <ExternalLink className="lnk" href="https://dunkirk.sh/verify/">
+            <ExternalLink className={link} href="https://dunkirk.sh/verify/">
               @Kieran Klukas
             </ExternalLink>
             , this page serves as verification of my various accounts.
-          </p>
+          </>
+        }
+      >
+        <div className={`mb-8 max-w-[44em] space-y-3 ${soft}`}>
           <p>
-            <b className="mt-2 text-neutral-700 dark:text-neutral-300">Note:</b>{" "}
-            This page is intended to be a public record of my online presence
-            and should not be considered exhaustive. If you find an account that
-            is not listed here, please let me know via email or any of the
+            <span className="text-zinc-900 dark:text-zinc-100">Note:</span> This
+            page is intended to be a public record of my online presence and
+            should not be considered exhaustive. If you find an account that is
+            not listed here, please let me know via email or any of the
             platforms listed below.
           </p>
 
-          <p className="mt-2 text-neutral-700 dark:text-neutral-300">
+          <p>
             My entire identity can also be verified at{" "}
             <ExternalLink
               href="https://keyoxide.org/00E643C21FAC965FFB28D3B714D0D45A1DADAAFA"
-              className="lnk break-all"
+              className={`${link} break-all`}
             >
               keyoxide.org/00E643C21FAC965FFB28D3B714D0D45A1DADAAFA
             </ExternalLink>{" "}
             and{" "}
             <ExternalLink
               href="https://keytrace.dev/@jaspermayone.com"
-              className="lnk break-all"
+              className={`${link} break-all`}
             >
               keytrace.dev/@jaspermayone.com
             </ExternalLink>
             .
           </p>
 
-          <p
-            id="keys"
-            className="mt-4 scroll-mt-8 text-sm text-neutral-700 dark:text-neutral-300"
-          >
+          <p id="keys" className="scroll-mt-8">
             To view my public cryptographic keys, visit my{" "}
-            <Link className="lnk" href="/keys/gpg">
+            <Link className={link} href="/keys/gpg">
               GPG key page
             </Link>{" "}
             or{" "}
-            <Link className="lnk" href="/keys/ssh">
+            <Link className={link} href="/keys/ssh">
               SSH key page
             </Link>
             .
           </p>
 
-          <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-400">
+          <p className={`text-sm ${muted}`}>
             This page is tracked in version control. You can{" "}
             <ExternalLink
               href="https://github.com/jaspermayone/website/blob/main/src/app/verify/page.tsx"
-              className="lnk"
+              className={link}
             >
               view the source code on GitHub
             </ExternalLink>
             . If you find any errors or have any questions, please let me know
             via email or any of the platforms listed below.
           </p>
-        </header>
+        </div>
 
-        <WavyDivider />
-
-        {/* Domains Section */}
-        <section className="mb-6">
-          <SectionHeader>domains</SectionHeader>
-          <div className="rounded-xl border border-zinc-200 bg-linear-to-br from-blue-50 to-pink-50 p-6 dark:border-zinc-700 dark:from-zinc-800 dark:to-zinc-900">
-            <p className="mb-4 text-zinc-700 dark:text-zinc-300">
-              These are the domains I own and operate. I also operate a few
-              other domains for work and clients that are not listed here for
-              privacy reasons.
-            </p>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-              {domains.map((domain) => {
-                const getBadgeStyles = (type) => {
-                  switch (type) {
-                    case domainType.personal:
-                      return "bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200";
-                    case domainType.work:
-                      return "bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200";
-                    case domainType.project:
-                      return "bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900 dark:text-fuchsia-200";
-                    case domainType.other:
-                      return "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200";
-                    default:
-                      return "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200";
-                  }
-                };
-
-                return (
-                  <div
-                    key={domain.name}
-                    className="rounded-lg border border-zinc-200 bg-white p-4 transition-[border-color,background-color,box-shadow] duration-300 hover:border-blue-300 hover:bg-blue-50 hover:shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-blue-500 dark:hover:bg-zinc-700"
-                  >
-                    <h3 className="text-lg font-medium text-zinc-800 dark:text-zinc-200">
+        <div className="flex flex-col gap-8">
+          {/* Domains Section */}
+          <section className={section}>
+            <h2 className={sectionTitle}>domains</h2>
+            <div>
+              <p className={`mb-3 max-w-[44em] ${soft}`}>
+                These are the domains I own and operate. I also operate a few
+                other domains for work and clients that are not listed here for
+                privacy reasons.
+              </p>
+              <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+                {domains.map((domain) => (
+                  <li key={domain.name} className={`border-b py-3 ${rule}`}>
+                    <h3 className="text-lg leading-snug break-words">
                       {domain.name}
                     </h3>
-                    <div className="mt-2 flex items-center gap-2">
-                      <span
-                        className={`rounded-full px-2 py-1 text-xs ${getBadgeStyles(
-                          domain.type
-                        )}`}
+                    <p className={`text-sm capitalize ${muted}`}>
+                      {domainType[domain.type]}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* Email Section */}
+          <section className={section}>
+            <h2 className={sectionTitle}>email</h2>
+            <div>
+              <p className={`mb-3 max-w-[44em] ${soft}`}>
+                I maintain email addresses across various domains. Some
+                addresses for organizations I am a part of are not published
+                here for privacy reasons.
+              </p>
+              <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+                {emails.map((email) => (
+                  <li key={email.address} className={`border-b py-3 ${rule}`}>
+                    <p className="text-lg leading-snug break-all">
+                      {formatEmail(email.address)}
+                    </p>
+                    <p className={`flex flex-wrap gap-x-3 text-sm ${muted}`}>
+                      <a
+                        href={`mailto:${email.address}`}
+                        rel="me"
+                        className={link}
                       >
-                        {domainType[domain.type].charAt(0).toUpperCase() +
-                          domainType[domain.type].slice(1)}
+                        Send Email
+                      </a>
+                      {email.primary && <span>Primary</span>}
+                      {email.school && <span>School</span>}
+                      {email.business && <span>Business</span>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p className={`mt-4 max-w-[44em] text-sm ${muted}`}>
+                If you have questions about my identity at these{" "}
+                <span className="text-zinc-900 dark:text-zinc-100">
+                  or any other addresses
+                </span>
+                , you can email me at any of the ones you see above to verify
+                it&apos;s me. I also sign my emails with my GPG key (listed
+                below) whenever possible.
+              </p>
+            </div>
+          </section>
+
+          {/* Accounts Section */}
+          <section className={section}>
+            <h2 className={sectionTitle}>accounts</h2>
+            <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+              {socialAccounts.map((account) => {
+                const platformName =
+                  account.displayName ||
+                  account.slug.charAt(0).toUpperCase() + account.slug.slice(1);
+                return (
+                  <li key={account.slug} className={`border-b ${rule}`}>
+                    <Link
+                      href={`/to/${account.slug}`}
+                      rel="me"
+                      prefetch={false}
+                      className="group flex h-full flex-col py-3"
+                    >
+                      <span className={`flex items-center gap-2 ${titleLink}`}>
+                        {getIcon(platformName)}
+                        <span className="text-lg leading-snug">
+                          {platformName}
+                        </span>
                       </span>
-                    </div>
-                  </div>
+                      <span className={`text-sm break-all ${muted}`}>
+                        {account.username || "\u00A0"}
+                      </span>
+                      {account.socialNote && (
+                        <span className={`text-xs ${muted}`}>
+                          {account.socialNote}
+                        </span>
+                      )}
+                    </Link>
+                  </li>
                 );
               })}
-            </div>
-          </div>
-        </section>
-
-        <WavyDivider />
-
-        {/* Email Section */}
-        <section className="mb-12">
-          <SectionHeader>email</SectionHeader>
-          <div className="rounded-xl border border-zinc-200 bg-linear-to-br from-blue-50 to-pink-50 p-6 dark:border-zinc-700 dark:from-zinc-800 dark:to-zinc-900">
-            <p className="mb-4 text-zinc-700 dark:text-zinc-300">
-              I maintain email addresses across various domains. Some addresses
-              for organizations I am a part of are not published here for
-              privacy reasons.
-            </p>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {emails.map((email) => (
-                <EmailCard
-                  key={email.address}
-                  email={email.address}
-                  isPrimary={email.primary}
-                  // isWork={email.work}
-                  isBusiness={email.business}
-                  isSchool={email.school}
-                />
-              ))}
-            </div>
-            <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
-              If you have questions about my identity at these{" "}
-              <b>or any other addresses</b>, you can email me at any of the ones
-              you see above to verify it&apos;s me. I also sign my emails with
-              my GPG key (listed below) whenever possible.
-            </p>
-          </div>
-        </section>
-
-        <WavyDivider />
-
-        {/* Accounts Section */}
-        <section className="mb-12">
-          <SectionHeader>accounts</SectionHeader>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {socialAccounts.map((account) => {
-              const platformName =
-                account.displayName ||
-                account.slug.charAt(0).toUpperCase() + account.slug.slice(1);
-              return (
-                <Link
-                  key={account.slug}
-                  href={`/to/${account.slug}`}
-                  rel="me"
-                  prefetch={false}
-                  className="group flex flex-col rounded-lg border border-zinc-200 bg-white p-4 transition-[border-color,background-color,box-shadow] duration-300 hover:border-blue-300 hover:bg-blue-50 hover:shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-blue-500 dark:hover:bg-zinc-700"
-                >
-                  <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
-                    {getIcon(platformName)}
-                    <span className="font-medium">{platformName}</span>
-                  </div>
-                  <div className="mt-1 text-sm break-all text-zinc-500 dark:text-zinc-400">
-                    {account.username || "\u00A0"}
-                  </div>
-                  {account.socialNote && (
-                    <div className="mt-auto pt-2 text-xs text-zinc-400 dark:text-zinc-500">
-                      {account.socialNote}
-                    </div>
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-
-        <WavyDivider />
-        <FOOTER />
-      </main>
+            </ul>
+          </section>
+        </div>
+      </PageShell>
     </>
   );
 };

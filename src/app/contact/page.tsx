@@ -1,11 +1,11 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
 import ProfilePhotos, { profilePhotos } from "@/components/ProfilePhotos";
 import { Metadata } from "next";
 import ExternalLink from "@/components/ExternalLink";
 import { Link } from "next-view-transitions";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
+import { link, rule, sectionTitle, soft } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -116,50 +116,40 @@ export default function Contact() {
           __html: safeJsonLd(contactPageSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Contact" />
-        <main className="flex-1">
-          <div className="mx-5 mt-4 mb-4">
-            <h1
-              className="mb-4 text-xl font-semibold text-zinc-800 dark:text-white"
-              style={{ fontFamily: "var(--font-balgin)" }}
-            >
-              Get in Touch
-            </h1>
+      <PageShell title="Contact">
+        <section className="grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-[12rem_minmax(0,1fr)]">
+          <h2 className={sectionTitle}>Get in Touch</h2>
+          <div className={`max-w-[44em] space-y-4 text-lg ${soft}`}>
+            <p>You can email me at me [at] jaspermayone [dot] com</p>
+            <p>
+              I can also be reached on Signal at{" "}
+              <ExternalLink
+                className={link}
+                href="https://signal.me/#eu/jaspermayone.10"
+              >
+                @jaspermayone.10
+              </ExternalLink>
+            </p>
+            <p>
+              Want my phone number? Let&apos;s be friends first! I promise I
+              respond super quick on the other platforms 😁
+            </p>
 
-            <div className="space-y-4">
-              <p className="text-zinc-600 dark:text-white/70">
-                You can email me at me [at] jaspermayone [dot] com
-              </p>
-              <p className="text-zinc-600 dark:text-white/70">
-                I can also be reached on Signal at{" "}
-                <ExternalLink
-                  className="lnk"
-                  href="https://signal.me/#eu/jaspermayone.10"
-                >
-                  @jaspermayone.10
-                </ExternalLink>
-              </p>
-              <p className="text-zinc-600 dark:text-white/70">
-                Want my phone number? Let&apos;s be friends first! I promise I
-                respond super quick on the other platforms 😁
-              </p>
-
-              <p className="text-zinc-600 dark:text-white/70">
-                You can verify my identity and all the ways I might contact you
-                on my{" "}
-                <Link className="lnk" href="/verify">
-                  identity verification page
-                </Link>
-                .
-              </p>
-            </div>
-
-            <ProfilePhotos />
+            <p>
+              You can verify my identity and all the ways I might contact you on
+              my{" "}
+              <Link className={link} href="/verify">
+                identity verification page
+              </Link>
+              .
+            </p>
           </div>
-        </main>
-        <FOOTER />
-      </div>
+        </section>
+
+        <div className={`mt-8 border-t ${rule}`}>
+          <ProfilePhotos />
+        </div>
+      </PageShell>
     </>
   );
 }

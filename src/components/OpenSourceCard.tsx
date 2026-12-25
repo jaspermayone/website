@@ -1,9 +1,9 @@
 "use client";
 
-import { Star, GitFork, ArrowUpRight } from "lucide-react";
+import { Star, GitFork } from "lucide-react";
 import ExternalLink from "@/components/ExternalLink";
 import { RepoStats } from "@/lib/types";
-import { SiGithub } from "react-icons/si";
+import { link, muted, rule, titleLink } from "@/lib/styles";
 
 // GitHub linguist language colors
 const languageColors: Record<string, string> = {
@@ -63,60 +63,27 @@ export function OpenSourceCard({
   const repoUrl = `https://github.com/${repo}`;
 
   return (
-    <div
-      className={`rounded-lg border p-4 transition-all hover:shadow-md ${
-        featured
-          ? "border-blue-200 bg-blue-50/50 dark:border-blue-800 dark:bg-blue-900/10"
-          : "border-zinc-200 bg-white dark:border-zinc-700 dark:bg-slate-800"
-      }`}
-    >
-      <div className="mb-2 flex items-start justify-between">
-        <div className="flex items-center gap-2">
-          <h3 className="font-semibold text-zinc-900 dark:text-white">
-            {name}
-          </h3>
-          {status === "alpha" && (
-            <span className="rounded-full bg-purple-100 px-2 py-0.5 text-xs text-purple-800 dark:bg-purple-900/30 dark:text-purple-300">
-              Alpha
-            </span>
-          )}
-          {status === "beta" && (
-            <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
-              Beta
-            </span>
-          )}
-          {status === "deprecated" && (
-            <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-800 dark:bg-red-900/30 dark:text-red-300">
-              Deprecated
-            </span>
-          )}
-        </div>
-        <div className="flex gap-2">
-          {liveUrl && (
-            <ExternalLink
-              href={liveUrl}
-              className="text-zinc-500 hover:text-blue-600 dark:text-zinc-400 dark:hover:text-blue-400"
-              aria-label="Visit live site"
-            >
-              <ArrowUpRight className="size-4" />
-            </ExternalLink>
-          )}
-          <ExternalLink
-            href={repoUrl}
-            className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-            aria-label="View repository"
-          >
-            <SiGithub className="size-4" />
-          </ExternalLink>
-        </div>
-      </div>
-
-      <p className="mb-3 text-sm text-zinc-600 dark:text-white/70">
-        {description}
-      </p>
+    <li className={`flex flex-col gap-0.5 border-b py-3 ${rule}`}>
+      <h3 className="text-xl leading-snug">
+        <ExternalLink href={repoUrl} className={titleLink}>
+          {name}
+        </ExternalLink>
+        {featured && <span className={`text-sm ${muted}`}> · featured</span>}
+        {status && status !== "active" && (
+          <span className={`text-sm ${muted}`}> · {status}</span>
+        )}
+      </h3>
+      <p className={`text-sm ${muted}`}>{description}</p>
 
       {/* Stats row */}
-      <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+      <div
+        className={`flex min-h-5 flex-wrap items-center gap-3 text-xs ${muted}`}
+      >
+        {liveUrl && (
+          <ExternalLink href={liveUrl} className={link}>
+            Visit
+          </ExternalLink>
+        )}
         {loading ? (
           <span className="animate-pulse">Loading stats…</span>
         ) : stats && !stats.error ? (
@@ -143,6 +110,6 @@ export function OpenSourceCard({
           </>
         ) : null}
       </div>
-    </div>
+    </li>
   );
 }
