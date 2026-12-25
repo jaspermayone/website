@@ -14,8 +14,10 @@ const navPages = pages
 const half = Math.ceil(navPages.length / 2);
 const groups = [navPages.slice(0, half), navPages.slice(half)];
 
+// The name is in Cute Notes, the boxed letters of the earlier versions of the
+// site. The size follows the width, so the name stays on one line.
 const nameClass =
-  "order-first w-full text-center text-[clamp(2rem,7vw,3rem)] leading-none tracking-[-0.02em] md:order-none md:w-auto lg:text-[3rem]";
+  "font-[family-name:var(--font-cuteNotes),sans-serif]! order-first w-full text-center text-[clamp(1.5rem,6.5vw,3.5rem)] leading-none whitespace-nowrap md:order-none md:w-auto md:text-[clamp(1.6rem,3.6vw,3.5rem)]";
 
 interface MastheadProps {
   // The title of the page. The home page has none: there the name is the
