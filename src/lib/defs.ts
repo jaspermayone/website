@@ -861,15 +861,6 @@ export const conferences: Conference[] = [
     url: "https://www.seechangesessions.com",
   },
   {
-    name: "See Change Sessions Pop-Up",
-    organizer: "See Change Sessions",
-    location: "Hula, Burlington, VT",
-    date: "2024-02-20",
-    endDate: "2024-02-22",
-    role: "worked",
-    url: "https://www.seechangesessions.com",
-  },
-  {
     name: "See Change Sessions",
     organizer: "See Change Sessions",
     location: "Burlington, VT",
