@@ -43,7 +43,7 @@ The confetti redirects send visitors to `/?socraticaW25=true`, `?wit=true`, `?pw
 
 ## Live location and music
 
-`/api/location` (`src/lib/location.ts`) and `/api/now-playing` (`src/lib/spotify.ts`) are the only live data on the site. The location is one JSON record in a private Vercel Blob. Never store or return exact coordinates or the town inside a `homeAreas` entry. Setup and variables are in `README.md`.
+`/api/location` (`src/lib/location.ts`) and `/api/now-playing` (`src/lib/spotify.ts`) are the only live data on the site. `/api/location/map` draws the stored location as a Mapbox image for the GitHub profile README (`jaspermayone/jaspermayone`). The location is one JSON record in a private Vercel Blob. Never store or return exact coordinates or the town inside a `homeAreas` entry. Setup and variables are in `README.md`.
 
 ## View transitions
 
