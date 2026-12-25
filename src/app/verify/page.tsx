@@ -4,6 +4,7 @@ import { Link } from "next-view-transitions";
 import {
   SiBluesky,
   SiBuymeacoffee,
+  SiClaude,
   SiCloudflare,
   SiDevdotto,
   SiFigma,
@@ -166,6 +167,8 @@ const getIcon = (platform: string) => {
       return <SiFlickr className="size-4" />;
     case "raycast":
       return <SiRaycast className="size-4" />;
+    case "claude":
+      return <SiClaude className="size-4" />;
     default:
       return <AtSign className="size-4" />;
   }
@@ -211,7 +214,15 @@ const VerifyPage = () => {
               className="lnk break-all"
             >
               keyoxide.org/00E643C21FAC965FFB28D3B714D0D45A1DADAAFA
+            </ExternalLink>{" "}
+            and{" "}
+            <ExternalLink
+              href="https://keytrace.dev/@jaspermayone.com"
+              className="lnk break-all"
+            >
+              keytrace.dev/@jaspermayone.com
             </ExternalLink>
+            .
           </p>
 
           <p

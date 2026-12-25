@@ -1,9 +1,11 @@
 import { buildBlogFeed } from "@/lib/blog-feed";
 
 export const dynamic = "force-static";
+// Rebuild at most each hour, so a scheduled post shows up on its date.
+export const revalidate = 3600;
 
 export async function GET() {
-  return new Response(buildBlogFeed().rss2(), {
+  return new Response((await buildBlogFeed()).rss2(), {
     headers: {
       "Content-Type": "application/rss+xml; charset=utf-8",
     },

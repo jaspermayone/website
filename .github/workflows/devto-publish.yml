@@ -1,0 +1,37 @@
+name: Publish DEV drafts
+
+# DEV imports each blog post from the feed as a draft with no cover image.
+# This job adds the post's OG image as the cover and publishes the draft.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would be published"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devto-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Publish imported drafts
+        env:
+          DEV_API_KEY: ${{ secrets.DEV_API_KEY }}
+        run: bun run scripts/devto-publish.ts ${{ inputs.dry_run && '--dry-run' || '' }}

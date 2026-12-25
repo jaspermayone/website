@@ -2,12 +2,28 @@ interface ResultBlockProps {
   label: string;
   status: "FOUND" | "NOT_PUBLIC" | "UNREADABLE" | "MERGED";
   rows: [string, string][];
+  feed?: boolean;
+}
+
+// The block as plain text, the same as the skill prints it.
+function resultText(label: string, status: string, rows: [string, string][]) {
+  const width = Math.max(...rows.map(([key]) => key.length));
+  const lines = rows.map(([key, value]) => `${key.padEnd(width)}  ${value}`);
+  return [`${label}: ${status}`, "", ...lines].join("\n");
 }
 
 // A result card: the block that the find-the-link skill prints, and other
 // short results such as a merged patch series.
+// With `feed`, it renders a plain text block for the blog feeds.
 const ResultBlock = (props: ResultBlockProps) => {
-  const { label, status, rows } = props;
+  const { label, status, rows, feed } = props;
+  if (feed) {
+    return (
+      <pre>
+        <code>{resultText(label, status, rows)}</code>
+      </pre>
+    );
+  }
   const statusColor =
     status === "FOUND" || status === "MERGED" ? "#56ba8e" : "#ed68ab";
   return (

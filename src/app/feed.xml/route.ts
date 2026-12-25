@@ -1,5 +1,6 @@
 import { primaryEmail, siteUrl, slashPages } from "@/lib/defs";
 import { publishedPosts } from "@/lib/blog";
+import { renderPostHtml } from "@/lib/blog-feed";
 import { Feed } from "feed";
 
 export async function GET() {
@@ -10,7 +11,7 @@ export async function GET() {
     id: siteUrl,
     link: siteUrl,
     language: "en",
-    image: `${siteUrl}/images/jmdark-min.webp`,
+    image: `${siteUrl}/images/jmlite-min.webp`,
     favicon: `${siteUrl}/favicon.ico`,
     copyright: `All rights reserved ${new Date().getFullYear()}, Jasper Mayone`,
     updated: new Date(),
@@ -26,12 +27,13 @@ export async function GET() {
   });
 
   // Add blog posts as feed items, with their real dates
-  publishedPosts().forEach((post) => {
+  for (const post of publishedPosts()) {
     feed.addItem({
       title: post.title,
       id: `${siteUrl}/blog/${post.slug}`,
       link: `${siteUrl}/blog/${post.slug}`,
       description: post.description,
+      content: await renderPostHtml(post.slug),
       author: [
         {
           name: "Jasper Mayone",
@@ -41,7 +43,7 @@ export async function GET() {
       ],
       date: new Date(`${post.date}T12:00:00Z`),
     });
-  });
+  }
 
   // Add slash pages as feed items
   slashPages.forEach((page) => {

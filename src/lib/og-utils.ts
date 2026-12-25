@@ -27,11 +27,6 @@ export const getPageOGData = (path: string): OGImageData => {
       subtitle: "Tools & Setup",
       description: "Software, hardware, and gear I use daily",
     },
-    "/now": {
-      title: "Now",
-      subtitle: "What I'm up to",
-      description: "Current projects and focus areas",
-    },
     "/photos": {
       title: "Photos",
       subtitle: "Photography by Jasper Mayone",

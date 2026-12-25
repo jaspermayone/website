@@ -44,13 +44,7 @@ module.exports = {
 
     // Higher priority for main pages
     const highPriority = ["/", "/portfolio", "/contact"];
-    const mediumPriority = [
-      "/now",
-      "/uses",
-      "/elsewhere",
-      "/colophon",
-      "/photos",
-    ];
+    const mediumPriority = ["/uses", "/elsewhere", "/colophon", "/photos"];
 
     let priority = 0.5;
     let changefreq = "monthly";

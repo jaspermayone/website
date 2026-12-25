@@ -1,50 +1,27 @@
-"use client";
-import ConfettiWrapper from "@/components/ConfettiWrapper";
+import ConfettiGate from "@/components/ConfettiGate";
 import ExternalLink from "@/components/ExternalLink";
 import FOOTER from "@/components/FOOTER";
+import LiveStatus from "@/components/LiveStatus";
 import MENU from "@/components/MENU";
 import RoundedImage from "@/components/RoundedImage";
 import { getAge } from "@/lib/defs";
-import JmDark from "@public/images/jmdark-min.webp";
 import JmLight from "@public/images/jmlite-min.webp";
 import { Link } from "next-view-transitions";
-import { useSyncExternalStore } from "react";
 
-// Subscribe function for useSyncExternalStore
-function subscribeToLightMode(callback: () => void) {
-  const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
-  mediaQuery.addEventListener("change", callback);
-  return () => mediaQuery.removeEventListener("change", callback);
-}
-
-// Get current snapshot for client
-function getLightModeSnapshot() {
-  return window.matchMedia("(prefers-color-scheme: light)").matches;
-}
-
-// Get snapshot for server-side rendering
-function getLightModeServerSnapshot() {
-  return false;
-}
+// The page shows an age, and it is static. Build it again once a day, so the
+// age is right after a birthday with no new deploy.
+export const revalidate = 86400;
 
 export default function Home() {
-  const isLightMode = useSyncExternalStore(
-    subscribeToLightMode,
-    getLightModeSnapshot,
-    getLightModeServerSnapshot
-  );
-
-  const imgpath = isLightMode ? JmDark : JmLight;
-
   return (
     <div className="mx-auto flex min-h-screen min-w-screen flex-col">
       <MENU pageFirstWord="Jasper" pageSecondWord="Mayone" />
       <main className="flex-1">
-        <ConfettiWrapper />
+        <ConfettiGate />
         <div className="mx-5 mt-5 mb-5 flex flex-col gap-8 md:flex-row">
           <div className="mx-auto mt-8 w-64 shrink-0 overflow-hidden md:mx-0 md:self-start">
             <RoundedImage
-              src={imgpath}
+              src={JmLight}
               alt="Jasper Mayone"
               size={250}
               isPriority={true} // Add priority for above-the-fold images
@@ -62,6 +39,7 @@ export default function Home() {
                   currently residing in Boston.
                 </span>
               </p>
+              <LiveStatus />
               <p className="text-sm text-zinc-600 dark:text-white/70">
                 A computer science major at{" "}
                 <ExternalLink className="lnk" href="https://wit.edu">
@@ -109,7 +87,7 @@ export default function Home() {
                 focused on web security and privacy, including{" "}
                 <ExternalLink
                   className="lnk"
-                  href="phish.directory"
+                  href="https://phish.directory"
                   aria-label="phish.directory"
                 >
                   phish.directory
@@ -136,12 +114,7 @@ export default function Home() {
               </p>
 
               <p className="text-sm text-zinc-600 dark:text-white/70">
-                This site has more corners than the menu lets on. See what
-                Jasper is up to{" "}
-                <Link className="lnk" href="/now">
-                  right now
-                </Link>
-                , the{" "}
+                This site has more corners than the menu lets on. See the{" "}
                 <Link className="lnk" href="/uses">
                   tools they swear by
                 </Link>

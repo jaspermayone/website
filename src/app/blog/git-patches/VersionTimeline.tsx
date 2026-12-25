@@ -60,39 +60,54 @@ const versions: Version[] = [
   },
 ];
 
-const VersionTimeline = () => (
-  <ol
-    className="relative mx-auto max-w-[560px] border-l border-zinc-300 pl-6 text-left dark:border-zinc-600"
-    aria-label="The six versions of the series, from October 21 to December 2"
-  >
-    {versions.map((version) => (
-      <li key={version.name} className="relative mb-5 last:mb-0">
-        <span
-          className="absolute top-1.5 -left-[31px] size-3 rounded-full border-2 border-white dark:border-zinc-900"
-          style={{ background: version.color ?? "currentColor" }}
-          aria-hidden="true"
-        />
-        <div
-          className="flex flex-wrap items-baseline gap-x-3 text-sm"
-          style={{ fontFamily: "var(--font-balgin), sans-serif" }}
-        >
-          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
-            {version.name}
-          </span>
-          <span className="text-zinc-500 dark:text-zinc-400">
-            {version.date}, {version.patches}{" "}
-            {version.patches === 1 ? "patch" : "patches"}
-          </span>
-        </div>
-        <p className="!my-0.5 font-mono text-sm text-zinc-800 dark:text-zinc-200">
-          {version.idea}
-        </p>
-        <p className="!my-0 text-sm text-zinc-500 italic dark:text-zinc-400">
-          {version.review}
-        </p>
-      </li>
-    ))}
-  </ol>
-);
+interface VersionTimelineProps {
+  feed?: boolean; // render a plain list for the blog feeds
+}
+
+const VersionTimeline = ({ feed }: VersionTimelineProps) =>
+  feed ? (
+    <ol>
+      {versions.map((version) => (
+        <li key={version.name}>
+          <strong>{version.name}</strong>, {version.date}, {version.patches}{" "}
+          {version.patches === 1 ? "patch" : "patches"}: {version.idea}.{" "}
+          <em>{version.review}</em>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <ol
+      className="relative mx-auto max-w-[560px] border-l border-zinc-300 pl-6 text-left dark:border-zinc-600"
+      aria-label="The six versions of the series, from October 21 to December 2"
+    >
+      {versions.map((version) => (
+        <li key={version.name} className="relative mb-5 last:mb-0">
+          <span
+            className="absolute top-1.5 -left-[31px] size-3 rounded-full border-2 border-white dark:border-zinc-900"
+            style={{ background: version.color ?? "currentColor" }}
+            aria-hidden="true"
+          />
+          <div
+            className="flex flex-wrap items-baseline gap-x-3 text-sm"
+            style={{ fontFamily: "var(--font-balgin), sans-serif" }}
+          >
+            <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+              {version.name}
+            </span>
+            <span className="text-zinc-500 dark:text-zinc-400">
+              {version.date}, {version.patches}{" "}
+              {version.patches === 1 ? "patch" : "patches"}
+            </span>
+          </div>
+          <p className="!my-0.5 font-mono text-sm text-zinc-800 dark:text-zinc-200">
+            {version.idea}
+          </p>
+          <p className="!my-0 text-sm text-zinc-500 italic dark:text-zinc-400">
+            {version.review}
+          </p>
+        </li>
+      ))}
+    </ol>
+  );
 
 export default VersionTimeline;

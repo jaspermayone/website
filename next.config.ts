@@ -50,6 +50,8 @@ interface NextRedirectItem {
 /** @type {NextConfig} */
 const nextConfig = {
   productionBrowserSourceMaps: false,
+  // resvg has a native binary, which the bundler cannot pack.
+  serverExternalPackages: ["@resvg/resvg-js"],
   experimental: {
     serverSourceMaps: false,
     optimizePackageImports: ["@opentelemetry/api", "ua-parser-js"],
@@ -87,11 +89,12 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live https://va.vercel-scripts.com",
+              // umami.hogwarts.dev: the analytics script, and where it sends events.
+              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live https://va.vercel-scripts.com https://umami.hogwarts.dev",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https: blob:",
               "font-src 'self' data:",
-              "connect-src 'self' https://vercel.live https://va.vercel-scripts.com https://vitals.vercel-insights.com",
+              "connect-src 'self' https://vercel.live https://va.vercel-scripts.com https://vitals.vercel-insights.com https://umami.hogwarts.dev",
               "frame-ancestors 'self'",
               "base-uri 'self'",
               "form-action 'self'",

@@ -1,6 +1,4 @@
-"use client";
-
-import { FC, useEffect, useMemo, useState } from "react";
+import { FC } from "react";
 
 interface SquigglyLineProps {
   height?: string | number;
@@ -11,80 +9,44 @@ interface SquigglyLineProps {
   strokeWidth?: number;
 }
 
+const round = (n: number) => Number(n.toFixed(4));
+
+/**
+ * The path of `frequency` full waves. Each wave is 1 unit wide, so the
+ * viewBox is `frequency` units wide and the browser stretches it to the
+ * element. The path does not depend on the screen width, so the server
+ * renders it and the client needs no JavaScript for it.
+ *
+ * Each half wave is a quadratic curve, and `t` repeats it mirrored. That is
+ * within 5% of the amplitude of a true sine (less than a pixel here), and it
+ * keeps the path short: the 404 page draws 40 of these lines, and Next.js
+ * sends that page in the payload of every page.
+ */
+function wavePath(frequency: number, amplitude: number): string {
+  const halfWaves = Math.max(1, Math.round(frequency * 2));
+  return `M0 0q.25 ${round(amplitude * 2)} .5 0${"t.5 0".repeat(halfWaves - 1)}`;
+}
+
 const SquigglyLine: FC<SquigglyLineProps> = ({
-  height = "20", // Increased default height
+  height = "20",
   color = "#60A5FA",
   className = "",
-  frequency = 25, // Reduced frequency for larger waves
-  amplitude = 1.2, // Increased amplitude for taller waves
-  strokeWidth = 2, // Thicker stroke for larger waves
+  frequency = 25,
+  amplitude = 1.2,
+  strokeWidth = 2,
 }) => {
-  const [screenWidth, setScreenWidth] = useState<number>(0);
-
-  useEffect(() => {
-    const updateWidth = () => {
-      setScreenWidth(window.innerWidth);
-    };
-
-    // Debounce resize handler
-    let timeoutId: NodeJS.Timeout;
-    const debouncedUpdateWidth = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(updateWidth, 250);
-    };
-
-    updateWidth(); // Initial call
-    window.addEventListener("resize", debouncedUpdateWidth);
-    return () => {
-      window.removeEventListener("resize", debouncedUpdateWidth);
-      clearTimeout(timeoutId);
-    };
-  }, []);
-
-  const generatePath = useMemo(() => {
-    if (screenWidth === 0) return "";
-
-    // Create a smooth sine wave
-    const points = [];
-    const _steps = screenWidth;
-    const waveLength = screenWidth / frequency;
-
-    for (let x = 0; x <= screenWidth; x++) {
-      const y = amplitude * Math.sin((2 * Math.PI * x) / waveLength);
-      // @ts-expect-error - TypeScript infers string[] but we know it's a valid point string
-      points.push(`${x},${y}`);
-    }
-
-    // Create the path with smooth curves
-    const path = points.reduce((acc, point, i) => {
-      if (i === 0) return `M ${point}`;
-      // @ts-expect-error - Array destructuring from split() returns string[], which is correct here
-      const [prevX, prevY] = points[i - 1].split(",");
-      // @ts-expect-error - Array destructuring from split() returns string[], which is correct here
-      const [x, y] = point.split(",");
-
-      // Calculate control points for smooth curve
-      const cp1x = Number(prevX) + (Number(x) - Number(prevX)) / 3;
-      const cp2x = Number(prevX) + (2 * (Number(x) - Number(prevX))) / 3;
-
-      return `${acc} C ${cp1x},${prevY} ${cp2x},${y} ${x},${y}`;
-    }, "");
-
-    return path;
-  }, [screenWidth, frequency, amplitude]);
-
   return (
     <svg
       width="100%"
       height={height}
       className={`overflow-visible ${className}`}
       preserveAspectRatio="none"
-      viewBox={`0 -${amplitude * 1.5} ${screenWidth} ${amplitude * 3}`}
+      viewBox={`0 -${amplitude * 1.5} ${frequency} ${amplitude * 3}`}
       style={{ maxWidth: "100%" }}
       aria-hidden="true"
     >
       <path
-        d={generatePath}
+        d={wavePath(frequency, amplitude)}
         style={{
           stroke: color,
           strokeWidth: `${strokeWidth}px`,

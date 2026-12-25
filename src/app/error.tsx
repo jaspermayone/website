@@ -7,7 +7,7 @@ const Error = () => {
     id: `squiggle-${i}`,
     frequency: 10,
     amplitude: 5.4,
-    className: "min-w-max",
+    className: "min-w-[123.5%]",
     color: "#56ba8e",
   }));
   const errorLetters = ["E", "R", "R", "O", "R"].map((char, i) => ({

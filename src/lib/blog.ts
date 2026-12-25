@@ -2,10 +2,28 @@ import { posts, siteUrl } from "@/lib/defs";
 import { BlogPost } from "@/lib/types";
 import { Metadata } from "next";
 
-// Posts that are not drafts, newest first.
+// Scheduled posts go live on their date in this time zone.
+export const blogTimeZone = "America/New_York";
+
+// Today as YYYY-MM-DD in the blog's time zone. The site is static, so this
+// is the day of the build: a daily rebuild puts scheduled posts live (see
+// .github/workflows/blog-scheduled.yml).
+export function blogToday(now: Date = new Date()): string {
+  return now.toLocaleDateString("en-CA", { timeZone: blogTimeZone });
+}
+
+// A post is live when it is not a draft and its date is today or earlier.
+// A post with a later date is scheduled: like a draft, it has a page but is
+// not in the index or the feeds.
+export function isPostLive(post: BlogPost, today: string = blogToday()) {
+  return !post.draft && post.date <= today;
+}
+
+// Live posts, newest first.
 export function publishedPosts(): BlogPost[] {
+  const today = blogToday();
   return posts
-    .filter((post) => !post.draft)
+    .filter((post) => isPostLive(post, today))
     .toSorted((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -31,6 +49,25 @@ export function formatPostDate(post: BlogPost): string {
   });
 }
 
+// The short date for a row in the blog index, which groups posts by year.
+export function formatShortPostDate(post: BlogPost): string {
+  return postDate(post).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+// Published posts grouped by year, newest year first.
+export function postsByYear(): [string, BlogPost[]][] {
+  const groups = new Map<string, BlogPost[]>();
+  for (const post of publishedPosts()) {
+    const year = post.date.slice(0, 4);
+    groups.set(year, [...(groups.get(year) ?? []), post]);
+  }
+  return [...groups.entries()];
+}
+
 export function postMetadata(slug: string): Metadata {
   const post = getPost(slug);
   const url = `${siteUrl}/blog/${post.slug}`;
@@ -54,8 +91,7 @@ export function postMetadata(slug: string): Metadata {
       authors: ["Jasper Mayone"],
       tags: post.tags,
     },
-    // A draft has a page, but search engines must not index it. The layout
-    // also writes "index, follow", and crawlers obey the stricter tag.
-    ...(post.draft && { robots: { index: false, follow: false } }),
+    // Keep drafts and scheduled posts out of search until they are live.
+    ...(isPostLive(post) ? {} : { robots: { index: false, follow: false } }),
   };
 }

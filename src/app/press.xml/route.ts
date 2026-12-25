@@ -9,7 +9,7 @@ export async function GET() {
     id: `${siteUrl}/press`,
     link: siteUrl,
     language: "en",
-    image: `${siteUrl}/images/jmdark-min.webp`,
+    image: `${siteUrl}/images/jmlite-min.webp`,
     favicon: `${siteUrl}/favicon.ico`,
     copyright: `All rights reserved ${new Date().getFullYear()}, Jasper Mayone`,
     updated: new Date(),

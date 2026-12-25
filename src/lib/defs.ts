@@ -14,6 +14,7 @@ import {
   Friend,
   Hackathon,
   HardwareItem,
+  HomeArea,
   HostedService,
   MaintainedProject,
   OpenSourceContribution,
@@ -30,6 +31,35 @@ import {
 // Site-wide constants - single source of truth
 export const siteUrl = "https://jaspermayone.com";
 export const primaryEmail = "me@jaspermayone.com";
+
+// The live location shows these places only as "home", never the town.
+// The first match wins. Coordinates are the middle of each area.
+export const homeAreas: HomeArea[] = [
+  { name: "Boston", region: "MA", lat: 42.36, lng: -71.06, radiusKm: 40 },
+  {
+    name: "Vermont",
+    region: "VT",
+    lat: 44.0,
+    lng: -72.7,
+    // West, south, east, north. The box also covers parts of the neighbors,
+    // so those need their own state name to count as travel.
+    bounds: [-73.44, 42.72, -71.46, 45.02],
+    neighbors: [
+      "NH",
+      "NEW HAMPSHIRE",
+      "NY",
+      "NEW YORK",
+      "MA",
+      "MASSACHUSETTS",
+      "QC",
+      "QUEBEC",
+      "QUÉBEC",
+    ],
+  },
+];
+
+// The GitHub profile location while at home. Travel replaces it with the city.
+export const homeGitHubLocation = "Boston, USA / Vermont, USA";
 
 const birthDate = new Date("2006-08-05T00:00:00Z");
 
@@ -65,7 +95,6 @@ export function pageHref(slug: string): string {
   "gpg",
   "ssh",
   "pfp",
-  "now",
   "panera",
   "uses",
   "podroll",
@@ -84,7 +113,6 @@ export const pages: PageItem[] = [
     order: 3,
     group: "work",
   },
-  { text: "Now", slug: "now", showInNav: true, order: 4, group: "pages" },
   {
     text: "Contact",
     slug: "contact",
@@ -352,6 +380,14 @@ export const links: RedirectItem[] = [
     slashToLink: true,
     social: true,
     username: "@jaspermayone",
+  },
+  {
+    slug: "claude",
+    destination: "https://claude.ai/u/jsp",
+    linkrelme: true,
+    slashToLink: true,
+    social: true,
+    username: "jsp",
   },
   {
     slug: "patchwork",
@@ -833,6 +869,15 @@ export const hackathons: Hackathon[] = [
 
 export const appearances: Appearance[] = [
   {
+    title: "Wentworth Launches eSports Program, Names Josh Guptill First Coach",
+    date: "2026-11-24",
+    platform: "Wentworth Institute of Technology",
+    url: "https://wit.edu/news/wentworth-launches-esports-program-names-josh-guptill-first-coach",
+    type: "article",
+    description:
+      "Credited with helping set up the new eSports facility for Wentworth's first competitive eSports program.",
+  },
+  {
     title: "Building Communities around Tech",
     date: "2025-07-07",
     platform: "MLH Global Hack Week: Season Launch",
@@ -1225,17 +1270,16 @@ export const hostedServices: HostedService[] = [
 
 // Slash pages - top-level URL pages that may be of interest
 // Inspired by https://slashpages.net/
-// Blog posts. Each post also needs a page at src/app/blog/<slug>/page.tsx.
+// Blog posts. Each post also needs its body at src/app/blog/<slug>/content.tsx,
+// a page at src/app/blog/<slug>/page.tsx and an entry in src/lib/blog-content.ts.
 export const posts: BlogPost[] = [
   {
     slug: "git-patches",
     title: "My first patches in Git",
     description:
       "Six versions, three patches, and none of them do what I set out to do. What sending patches to the Git mailing list is like.",
-    // Set to the day the topic is in git.git master, then remove draft.
-    date: "2026-12-13",
+    date: "2026-12-25",
     tags: ["git", "open source"],
-    draft: true,
   },
   {
     slug: "find-the-link",
@@ -1262,11 +1306,6 @@ export const slashPages: SlashPage[] = [
     slug: "photos",
     name: "Photos",
     description: "A gallery of photos I've taken",
-  },
-  {
-    slug: "now",
-    name: "Now",
-    description: "What I'm currently up to - auto-updating status",
   },
   {
     slug: "blog",
