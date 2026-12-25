@@ -6,8 +6,10 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   return Response.json(await getNowPlaying(), {
     headers: {
-      "Cache-Control":
-        "public, max-age=30, s-maxage=30, stale-while-revalidate=60",
+      // The widget asks again every 20 seconds and must get a new answer, so
+      // the browser keeps nothing. The CDN keeps one answer for 15 seconds,
+      // which all visitors share, and serves no stale copy after that.
+      "Cache-Control": "public, max-age=0, s-maxage=15",
     },
   });
 }

@@ -10,13 +10,13 @@ import { useEffect, useState } from "react";
 import { LuMusic } from "react-icons/lu";
 import { SiSpotify } from "react-icons/si";
 
-// The server keeps a Spotify answer for 30 seconds, so a shorter time gives
-// the same data.
-const REFRESH = 30 * 1000;
+// The server and the CDN each keep a Spotify answer for 15 seconds, so a
+// change shows after 50 seconds at most.
+const REFRESH = 20 * 1000;
 
 /**
  * The song that plays on Spotify, or the last one, with its cover. The server
- * sends the first song. The browser then asks again each 30 seconds while the
+ * sends the first song. The browser then asks again each 20 seconds while the
  * tab is in view, and when the visitor comes back to the tab.
  */
 export default function MusicWidget({
@@ -32,7 +32,9 @@ export default function MusicWidget({
     let stopped = false;
     const refresh = async () => {
       if (document.hidden) return;
-      const data: NowPlayingResponse | null = await fetch("/api/now-playing")
+      const data: NowPlayingResponse | null = await fetch("/api/now-playing", {
+        cache: "no-store",
+      })
         .then((response) => (response.ok ? response.json() : null))
         .catch(() => null);
       if (stopped) return;
