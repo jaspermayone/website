@@ -1,7 +1,6 @@
-import Image from "next/image";
-
 import ExternalLink from "@/components/ExternalLink";
 import PageShell from "@/components/PageShell";
+import PhotoGallery from "@/components/PhotoGallery";
 import PhotoShield from "@/components/PhotoShield";
 import { photos } from "@/lib/photos";
 import { Metadata } from "next";
@@ -118,61 +117,7 @@ export default function Photos() {
         }
       >
         <PhotoShield>
-          <div className="columns-1 gap-2 sm:columns-2 lg:columns-3 2xl:columns-4">
-            {shuffledPhotos.map((photo, index) => (
-              <div
-                key={photo.image.src}
-                className="group relative mb-2 break-inside-avoid overflow-hidden rounded-lg"
-              >
-                <Image
-                  src={photo.image}
-                  alt={
-                    photo.exif?.camera
-                      ? `A photo taken by Jasper Mayone on a ${photo.exif.camera}`
-                      : `A photo taken by Jasper Mayone (${index + 1} of ${photos.length})`
-                  }
-                  placeholder="blur"
-                  priority={index < 4}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1184px) 33vw, (max-width: 1536px) 374px, 280px"
-                  className="h-auto w-full rounded-lg"
-                  draggable={false}
-                />
-                <span className="pointer-events-none absolute right-2 bottom-2 text-[0.6rem] text-white/60 drop-shadow-sm select-none">
-                  &copy; Jasper Mayone
-                </span>
-                {photo.exif && (
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-lg bg-gradient-to-t from-black/70 to-transparent p-3 pt-8 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    {photo.exif.camera && (
-                      <p className="text-xs text-white">
-                        {photo.exif.camera}
-                        {photo.exif.date && (
-                          <span className="text-white/70">
-                            {" "}
-                            · {photo.exif.date}
-                          </span>
-                        )}
-                      </p>
-                    )}
-                    {(photo.exif.focalLength ||
-                      photo.exif.aperture ||
-                      photo.exif.shutter ||
-                      photo.exif.iso) && (
-                      <p className="text-xs text-white/70">
-                        {[
-                          photo.exif.focalLength,
-                          photo.exif.aperture,
-                          photo.exif.shutter,
-                          photo.exif.iso,
-                        ]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+          <PhotoGallery photos={shuffledPhotos} />
         </PhotoShield>
       </PageShell>
     </>

@@ -178,3 +178,8 @@ a {
     --color-fc-ring: #a8d0b8;
   }
 }
+
+/* The page behind the photo viewer of /photos does not scroll. */
+:root:has(dialog.photo-viewer[open]) {
+  overflow: hidden;
+}

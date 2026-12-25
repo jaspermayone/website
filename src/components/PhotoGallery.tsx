@@ -1,0 +1,165 @@
+// components/PhotoGallery.tsx
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+import type { Photo } from "@/lib/photos";
+
+function altText(photo: Photo, index: number, total: number) {
+  return photo.exif?.camera
+    ? `A photo taken by Jasper Mayone on a ${photo.exif.camera}`
+    : `A photo taken by Jasper Mayone (${index + 1} of ${total})`;
+}
+
+// "Camera · date" and "24mm · f/2.8 · 1/200s · ISO 100", when the photo has
+// them.
+function exifLines(photo: Photo): string[] {
+  const { exif } = photo;
+  if (!exif) return [];
+  return [
+    [exif.camera, exif.date].filter(Boolean).join(" · "),
+    [exif.focalLength, exif.aperture, exif.shutter, exif.iso]
+      .filter(Boolean)
+      .join(" · "),
+  ].filter(Boolean);
+}
+
+const control =
+  "rounded-full px-3 py-2 text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-white";
+
+/**
+ * The photo grid of /photos. A click on a photo opens it large in the middle
+ * of the screen on a dark backdrop. The viewer is a native <dialog>, so the
+ * browser handles Escape, the focus trap and the return of focus.
+ */
+export default function PhotoGallery({ photos }: { photos: Photo[] }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const current = open === null ? undefined : photos[open];
+
+  const show = (index: number) => {
+    setOpen(index);
+    dialog.current?.showModal();
+  };
+  const step = (by: number) =>
+    setOpen((index) =>
+      index === null ? index : (index + by + photos.length) % photos.length
+    );
+
+  // The arrow keys go to the previous and the next photo while the viewer is
+  // open. Escape is the browser's own.
+  const isOpen = open !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "ArrowRight") step(1);
+      if (event.key === "ArrowLeft") step(-1);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+    // step only reads the count of photos, which does not change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  return (
+    <>
+      <div className="columns-1 gap-2 sm:columns-2 lg:columns-3 2xl:columns-4">
+        {photos.map((photo, index) => (
+          <button
+            key={photo.image.src}
+            type="button"
+            onClick={() => show(index)}
+            aria-label={`Open photo ${index + 1} of ${photos.length}`}
+            className="group relative mb-2 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4c6b57] dark:focus-visible:outline-[#a8d0b8]"
+          >
+            <Image
+              src={photo.image}
+              alt={altText(photo, index, photos.length)}
+              placeholder="blur"
+              priority={index < 4}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1184px) 33vw, (max-width: 1536px) 374px, 280px"
+              className="h-auto w-full rounded-lg"
+              draggable={false}
+            />
+            <span className="pointer-events-none absolute right-2 bottom-2 text-[0.6rem] text-white/60 drop-shadow-sm select-none">
+              &copy; Jasper Mayone
+            </span>
+            {photo.exif && (
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 block rounded-b-lg bg-gradient-to-t from-black/70 to-transparent p-3 pt-8 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                {exifLines(photo).map((line, i) => (
+                  <span
+                    key={line}
+                    className={`block text-xs ${i === 0 ? "text-white" : "text-white/70"}`}
+                  >
+                    {line}
+                  </span>
+                ))}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      <dialog
+        ref={dialog}
+        aria-label="Photo viewer"
+        onClose={() => setOpen(null)}
+        className="photo-viewer m-0 h-dvh max-h-none w-screen max-w-none bg-black/85 p-0 backdrop:bg-transparent"
+      >
+        {/* The dark area behind the photo: a click on it closes the viewer. */}
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Close the photo viewer"
+          onClick={() => dialog.current?.close()}
+          className="absolute inset-0 size-full cursor-zoom-out"
+        />
+        {current && open !== null && (
+          <div className="pointer-events-none relative flex h-full flex-col items-center justify-center gap-3 p-4 sm:p-8">
+            <Image
+              key={current.image.src}
+              src={current.image}
+              alt={altText(current, open, photos.length)}
+              placeholder="blur"
+              sizes="100vw"
+              className="pointer-events-auto h-auto max-h-[calc(100dvh-8rem)] w-auto max-w-full cursor-default rounded-lg object-contain"
+              draggable={false}
+            />
+            <div className="pointer-events-auto flex w-full max-w-[60rem] cursor-default flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm text-white/70">
+              <p>{exifLines(current).join(" · ") || "\u00A9 Jasper Mayone"}</p>
+              <p className="flex items-center gap-1">
+                <button
+                  type="button"
+                  className={control}
+                  onClick={() => step(-1)}
+                  aria-label="Previous photo"
+                >
+                  ←
+                </button>
+                <span className="tabular-nums">
+                  {open + 1} / {photos.length}
+                </span>
+                <button
+                  type="button"
+                  className={control}
+                  onClick={() => step(1)}
+                  aria-label="Next photo"
+                >
+                  →
+                </button>
+                <button
+                  type="button"
+                  className={control}
+                  onClick={() => dialog.current?.close()}
+                >
+                  Close
+                </button>
+              </p>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </>
+  );
+}
