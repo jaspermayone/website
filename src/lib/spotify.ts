@@ -9,6 +9,7 @@ interface SpotifyTrack {
   name: string;
   artists: { name: string }[];
   external_urls?: { spotify?: string };
+  album?: { images?: { url: string; width?: number }[] };
 }
 
 let token: { value: string; expiresAt: number } | undefined;
@@ -68,6 +69,8 @@ function toNowPlaying(track: SpotifyTrack, playing: boolean): NowPlaying {
     artist: track.artists.map((artist) => artist.name).join(", "),
     url: track.external_urls?.spotify ?? HOME,
     playing,
+    // Spotify lists the cover from large to small. 300 px is the middle one.
+    image: (track.album?.images?.[1] ?? track.album?.images?.[0])?.url,
   };
 }
 

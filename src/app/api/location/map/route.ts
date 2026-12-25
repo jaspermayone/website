@@ -27,14 +27,14 @@ function blank() {
   );
 }
 
-/** A map of where I am, for the GitHub profile README. ?theme=dark is optional. */
+/** A map of where I am, for the GitHub profile README. ?theme=dark and ?size=thumb are optional. */
 export async function GET(request: Request) {
   const token = process.env.MAPBOX_TOKEN;
   if (!token || Date.now() < retryAt) return blank();
-  const theme =
-    new URL(request.url).searchParams.get("theme") === "dark"
-      ? "dark"
-      : "light";
+  const params = new URL(request.url).searchParams;
+  const theme = params.get("theme") === "dark" ? "dark" : "light";
+  // ?size=thumb is the small square map of the home page.
+  const thumb = params.get("size") === "thumb";
 
   try {
     const location = await getLocation();
@@ -42,7 +42,7 @@ export async function GET(request: Request) {
 
     // Next.js keeps a good image by its Mapbox address, with no end date. An
     // old entry would refresh in the background, where errors skip the backoff.
-    const image = await fetch(mapUrl(location, theme, token), {
+    const image = await fetch(mapUrl(location, theme, token, thumb), {
       cache: "force-cache",
       next: { revalidate: false },
       signal: AbortSignal.timeout(8000),

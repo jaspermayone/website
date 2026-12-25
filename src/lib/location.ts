@@ -221,16 +221,54 @@ export function getVisitor(headers: Headers): Visitor | null {
   };
 }
 
+/** "210 miles" for a visitor in the US or the UK, "340 km" for the others. */
+function distanceText(km: number, you: Visitor): string {
+  const miles = you.country === "US" || you.country === "GB";
+  const amount = Math.round((miles ? km * 0.621371 : km) / 10) * 10;
+  return `${amount.toLocaleString("en-US")} ${miles ? "miles" : "km"}`;
+}
+
+/** If the visitor is in the home state that the location shows as a whole. */
+function inSameWholeState(me: LiveLocation, you: Visitor): boolean {
+  return (
+    you.country === "US" &&
+    you.region === me.region &&
+    homeAreas.some((area) => me.home && area.name === me.place && area.bounds)
+  );
+}
+
+/**
+ * The facts of locationSentence as two short lines, for the widget on the
+ * home page: where I am, and how far that is from the visitor.
+ */
+export function locationFacts(
+  me: LiveLocation,
+  you: Visitor | null
+): { where: string; near: string | null } {
+  const where = me.home ? `Home in ${me.place}` : `In ${me.place}`;
+  if (!you) return { where, near: null };
+  if (inSameWholeState(me, you)) {
+    return { where, near: `You're in ${me.place} too` };
+  }
+  const km = distanceKm(me, you);
+  if (km < 25) return { where, near: "Right around the corner from you" };
+  return { where, near: `About ${distanceText(km, you)} from you` };
+}
+
+/** The phone battery in percent when it is low and the value is new. */
+export function lowBattery(me: LiveLocation): number | null {
+  if (!me.battery || Date.now() - me.battery.at > BATTERY_STALE_AFTER) {
+    return null;
+  }
+  return me.battery.level <= 20 ? me.battery.level : null;
+}
+
 export function locationSentence(me: LiveLocation, you: Visitor | null) {
   const here = me.home ? `home in ${me.place}` : `in ${me.place}`;
   if (!you) return `Right now I'm ${here}.`;
 
-  const sameState = you.country === "US" && you.region === me.region;
-  const wholeState = homeAreas.some(
-    (area) => me.home && area.name === me.place && area.bounds
-  );
   // The middle of a state says nothing useful to somebody else in that state.
-  if (wholeState && sameState) {
+  if (inSameWholeState(me, you)) {
     return `Right now I'm ${here}, and it looks like you're in ${me.place} too. Say hi!`;
   }
 
@@ -239,9 +277,7 @@ export function locationSentence(me: LiveLocation, you: Visitor | null) {
     return `Right now I'm ${here}, and it looks like you're right around the corner. Let's grab a coffee!`;
   }
 
-  const miles = you.country === "US" || you.country === "GB";
-  const amount = Math.round((miles ? km * 0.621371 : km) / 10) * 10;
-  const distance = `${amount.toLocaleString("en-US")} ${miles ? "miles" : "km"}`;
+  const distance = distanceText(km, you);
   const area = you.country === "US" ? you.region : you.country;
   const place = [you.city, area].filter(Boolean).join(", ");
   const start = `Right now I'm ${here}, about ${distance} from you${place ? ` (${place})` : ""}.`;

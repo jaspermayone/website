@@ -1,6 +1,7 @@
 import ConfettiGate from "@/components/ConfettiGate";
 import ExternalLink from "@/components/ExternalLink";
 import FOOTER from "@/components/FOOTER";
+import HomeWidgets from "@/components/HomeWidgets";
 import Masthead from "@/components/Masthead";
 import PhotoShield from "@/components/PhotoShield";
 import { formatPostDate, publishedPosts } from "@/lib/blog";
@@ -34,7 +35,9 @@ function photoCaption(date?: string, camera?: string): string {
 
 export default function Home() {
   const [post] = publishedPosts();
-  const lately = latelyItems();
+  // Three items with no detail line, because the live widgets sit above them
+  // in the same column and the page must fit one screen.
+  const lately = latelyItems().slice(0, 3);
   const homePhotos = randomPhotos(3);
   // The project in "Also lately" does not show a second time below.
   const projects = featuredProjects(4)
@@ -123,40 +126,38 @@ export default function Home() {
           </div>
 
           {lately.length > 0 && (
-            <aside className={side}>
-              <h2 className="text-lg">Also lately</h2>
-              <ul>
-                {lately.map((item) => (
-                  <li
-                    key={`${item.kind}-${item.title}`}
-                    className={`flex flex-col gap-0.5 border-b py-2.5 last:border-b-0 last:pb-0 ${rule}`}
-                  >
-                    <span className={`text-sm ${muted}`}>
-                      {item.kind} · {formatLooseDate(item.date)}
-                    </span>
-                    {item.external ? (
-                      <ExternalLink
-                        href={item.href}
-                        className={`leading-snug ${titleLink}`}
-                      >
-                        {item.title}
-                      </ExternalLink>
-                    ) : (
-                      <Link
-                        href={item.href}
-                        className={`leading-snug ${titleLink}`}
-                      >
-                        {item.title}
-                      </Link>
-                    )}
-                    {item.detail && (
-                      <span className={`truncate text-sm ${muted}`}>
-                        {item.detail}
+            <aside className={`flex flex-col gap-3 ${side}`}>
+              <HomeWidgets />
+              <div>
+                <h2 className="text-lg">Also lately</h2>
+                <ul>
+                  {lately.map((item) => (
+                    <li
+                      key={`${item.kind}-${item.title}`}
+                      className={`flex flex-col gap-0.5 border-b py-2 last:border-b-0 last:pb-0 ${rule}`}
+                    >
+                      <span className={`text-sm ${muted}`}>
+                        {item.kind} · {formatLooseDate(item.date)}
                       </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
+                      {item.external ? (
+                        <ExternalLink
+                          href={item.href}
+                          className={`leading-snug ${titleLink}`}
+                        >
+                          {item.title}
+                        </ExternalLink>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className={`leading-snug ${titleLink}`}
+                        >
+                          {item.title}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </aside>
           )}
         </section>

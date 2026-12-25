@@ -239,6 +239,8 @@ export interface NowPlaying {
   artist: string;
   url: string;
   playing: boolean;
+  /** The album cover. */
+  image?: string;
 }
 
 export interface NowPlayingResponse {
