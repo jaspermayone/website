@@ -17,10 +17,30 @@
 
 /* Fonts are loaded via Next.js localFont in layout.tsx */
 
+/* tailwind.config.ts is not loaded (there is no @config), so the font class
+   font-cute-notes is defined here. */
+@theme inline {
+  --font-cute-notes: var(--font-cuteNotes), sans-serif;
+}
+
 body {
   /* font-family: "Cute Notes", sans-serif; */
   width: 100vw;
   height: 100vh;
+}
+
+/* The v6 home page (.home-fit) fits one screen on a desktop: the root font
+   size follows the height of the viewport, so every rem on the page grows and
+   shrinks with the window. The page is drawn 60rem tall and at least 66rem
+   wide, and it uses the width of the window up to 1440px. A narrow screen keeps
+   16px and scrolls. The limits are in rem, so the text is never smaller than
+   0.875 of the font size the visitor set, and a short window scrolls. Between
+   the limits the size follows the window, so browser zoom changes the text
+   only when it reaches the lower limit. */
+@media (min-width: 1024px) {
+  :root:has(.home-fit) {
+    font-size: clamp(0.875rem, min(100vw / 66, 100vh / 60), 1.75rem);
+  }
 }
 
 @layer utilities {
@@ -75,8 +95,9 @@ body {
 }
 
 .lnk {
-  color: #56ba8e;
-  text-decoration: underline wavy;
+  color: light-dark(#4c6b57, #a8d0b8);
+  text-decoration: underline wavy 1px;
+  text-underline-offset: 0.25em;
   transition: color 0.3s ease;
   font-family: var(--font-balgin), sans-serif;
 }
@@ -89,32 +110,31 @@ a {
   font-family: var(--font-balgin), sans-serif;
 }
 
-/* View Transitions API Styles */
+/* View transitions between pages: the masthead stays in place. Below it,
+   the old content fades out fast, then the new content fades in and rises a
+   little. The footer is part of the content. */
 @layer base {
-  /* Default page transition - smooth crossfade */
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.3s;
-  }
-
-  /* Slide and fade transition for page changes */
   ::view-transition-old(root) {
-    animation-name: fade-out;
+    animation: fade-out 0.12s ease-out both;
   }
 
   ::view-transition-new(root) {
-    animation-name: fade-in;
+    animation: page-in 0.2s cubic-bezier(0.2, 0, 0, 1) 0.12s both;
   }
 
-  /* Shared element transitions for specific elements */
-  ::view-transition-old(page-title),
-  ::view-transition-new(page-title) {
-    animation-duration: 0.4s;
+  /* The masthead is the same on every page, so only the new one shows. The
+     home page draws it at a slightly different size, which the group
+     animates. */
+  ::view-transition-group(masthead) {
+    animation-duration: 0.25s;
   }
 
-  ::view-transition-old(main-navigation),
-  ::view-transition-new(main-navigation) {
-    animation-duration: 0.35s;
+  ::view-transition-old(masthead) {
+    display: none;
+  }
+
+  ::view-transition-new(masthead) {
+    animation: none;
   }
 
   /* Profile image shared element transition */
@@ -123,11 +143,24 @@ a {
     animation-duration: 0.5s;
     mix-blend-mode: normal;
   }
+}
 
-  /* Footer stays in place */
-  ::view-transition-old(footer),
-  ::view-transition-new(footer) {
-    animation-duration: 0.2s;
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
@@ -153,17 +186,99 @@ a {
 :root {
   --color-fc-background: transparent;
   --color-fc-border: var(--color-zinc-300);
-  --color-fc-primary: #56ba8e;
+  --color-fc-primary: #4c6b57;
   --color-fc-primary-foreground: #ffffff;
-  --color-fc-ring: #56ba8e;
+  --color-fc-ring: #4c6b57;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --color-fc-background: transparent;
     --color-fc-border: var(--color-zinc-700);
-    --color-fc-primary: #56ba8e;
+    --color-fc-primary: #a8d0b8;
     --color-fc-primary-foreground: #09090b;
-    --color-fc-ring: #56ba8e;
+    --color-fc-ring: #a8d0b8;
+  }
+}
+
+/* The page behind the photo viewer of /photos does not scroll. */
+:root:has(dialog.photo-viewer[open]) {
+  overflow: hidden;
+}
+
+/* The photo viewer of /photos: the photo moves between the grid and the
+   viewer, and the dark backdrop fades below it. The page does not fade. */
+::view-transition-group(photo) {
+  z-index: 1;
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+::view-transition-old(photo),
+::view-transition-new(photo) {
+  animation-duration: 0.45s;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-old(photo-viewer),
+::view-transition-new(photo-viewer) {
+  animation-duration: 0.3s;
+}
+
+:root.photo-transition::view-transition-old(root) {
+  display: none;
+}
+
+:root.photo-transition::view-transition-new(root) {
+  animation: none;
+}
+
+:root.photo-morph::view-transition-old(photo) {
+  display: none;
+}
+
+:root.photo-morph::view-transition-new(photo) {
+  animation: none;
+}
+
+/* Three small bars that move while a song plays (the music widget of the
+   home page). */
+.now-playing-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 0.6rem;
+}
+
+.now-playing-bars span {
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: now-playing-bar 0.9s ease-in-out infinite alternate;
+}
+
+.now-playing-bars span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.now-playing-bars span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes now-playing-bar {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-playing-bars span {
+    animation: none;
+    transform: scaleY(0.6);
   }
 }

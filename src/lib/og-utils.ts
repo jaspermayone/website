@@ -22,20 +22,10 @@ export const getPageOGData = (path: string): OGImageData => {
       description:
         "Reach out for collaborations, projects, or just to say hello",
     },
-    "/uses": {
-      title: "Uses",
-      subtitle: "Tools & Setup",
-      description: "Software, hardware, and gear I use daily",
-    },
     "/photos": {
       title: "Photos",
       subtitle: "Photography by Jasper Mayone",
       description: "A gallery of photos I've taken over the years",
-    },
-    "/colophon": {
-      title: "Colophon",
-      subtitle: "About This Site",
-      description: "How this website was built and designed",
     },
     "/panera": {
       title: "Panera",

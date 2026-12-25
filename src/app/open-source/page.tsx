@@ -1,5 +1,4 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
 import { Metadata } from "next";
 import Script from "next/script";
 import { maintainedProjects, contributions, hostedServices } from "@/lib/defs";
@@ -89,17 +88,16 @@ export default function OpenSourcePage() {
           __html: safeJsonLd(openSourceSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Open Source" />
-        <main className="flex-1">
-          <OpenSourceContent
-            projects={maintainedProjects}
-            contributions={contributions}
-            services={hostedServices}
-          />
-        </main>
-        <FOOTER />
-      </div>
+      <PageShell
+        title="Open Source"
+        intro="I believe in open source software. Here are the projects I maintain, my contributions to others, and the services I host."
+      >
+        <OpenSourceContent
+          projects={maintainedProjects}
+          contributions={contributions}
+          services={hostedServices}
+        />
+      </PageShell>
     </>
   );
 }

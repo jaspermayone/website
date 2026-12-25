@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        greeen: "#56ba8e",
+        greeen: "#4c6b57",
         linkHover: "#188052",
         pinkk: "#ed68ab",
         pinkkDark: "#ad2f6f",

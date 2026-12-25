@@ -195,8 +195,8 @@ const nextConfig = {
       },
       {
         source: "/defaults",
-        destination: "/uses",
-        permanent: true,
+        destination: "/",
+        permanent: false,
       },
       {
         source: "/tip",
@@ -247,12 +247,23 @@ const nextConfig = {
       },
       {
         source: "/hardware",
-        destination: "/uses#hardware",
+        destination: "/",
         permanent: false,
       },
       {
         source: "/pfp",
-        destination: "/contact#pfp",
+        destination: "/contact",
+        permanent: false,
+      },
+      {
+        // The colophon and uses pages were removed in v6.
+        source: "/uses",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/colophon",
+        destination: "/",
         permanent: false,
       },
       {

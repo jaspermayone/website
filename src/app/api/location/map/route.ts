@@ -4,7 +4,9 @@ import { mapUrl } from "@/lib/location-map";
 // After an error, wait before the next Mapbox request. A visitor can miss the
 // CDN with random query parameters, and Next.js does not keep an error.
 const RETRY_AFTER = 60 * 1000;
-let retryAt = 0;
+// One time for each size, so a failure of the small map of the home page does
+// not blank the README banner.
+const retryAt = { banner: 0, thumb: 0 };
 
 /** The profile README has one fixed address, so every copy must be checked. */
 function imageResponse(body: BodyInit, type: string, seconds: number) {
@@ -27,14 +29,15 @@ function blank() {
   );
 }
 
-/** A map of where I am, for the GitHub profile README. ?theme=dark is optional. */
+/** A map of where I am, for the GitHub profile README. ?theme=dark and ?size=thumb are optional. */
 export async function GET(request: Request) {
   const token = process.env.MAPBOX_TOKEN;
-  if (!token || Date.now() < retryAt) return blank();
-  const theme =
-    new URL(request.url).searchParams.get("theme") === "dark"
-      ? "dark"
-      : "light";
+  const params = new URL(request.url).searchParams;
+  const theme = params.get("theme") === "dark" ? "dark" : "light";
+  // ?size=thumb is the small square map of the home page.
+  const thumb = params.get("size") === "thumb";
+  const size = thumb ? "thumb" : "banner";
+  if (!token || Date.now() < retryAt[size]) return blank();
 
   try {
     const location = await getLocation();
@@ -42,7 +45,7 @@ export async function GET(request: Request) {
 
     // Next.js keeps a good image by its Mapbox address, with no end date. An
     // old entry would refresh in the background, where errors skip the backoff.
-    const image = await fetch(mapUrl(location, theme, token), {
+    const image = await fetch(mapUrl(location, theme, token, thumb), {
       cache: "force-cache",
       next: { revalidate: false },
       signal: AbortSignal.timeout(8000),
@@ -54,7 +57,7 @@ export async function GET(request: Request) {
       600
     );
   } catch (error) {
-    retryAt = Date.now() + RETRY_AFTER;
+    retryAt[size] = Date.now() + RETRY_AFTER;
     // Never log the address: it has the token, which is public but ours.
     const reason = error instanceof Error ? error : new Error("unknown");
     console.error(

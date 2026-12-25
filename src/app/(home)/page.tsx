@@ -1,132 +1,227 @@
 import ConfettiGate from "@/components/ConfettiGate";
 import ExternalLink from "@/components/ExternalLink";
 import FOOTER from "@/components/FOOTER";
-import LiveStatus from "@/components/LiveStatus";
-import MENU from "@/components/MENU";
-import RoundedImage from "@/components/RoundedImage";
-import { getAge } from "@/lib/defs";
+import HomeWidgets from "@/components/HomeWidgets";
+import Masthead from "@/components/Masthead";
+import PhotoShield from "@/components/PhotoShield";
+import { formatPostDate, publishedPosts } from "@/lib/blog";
+import {
+  featuredProjects,
+  formatLooseDate,
+  latelyItems,
+  projectHref,
+  randomPhotos,
+  todayInWords,
+} from "@/lib/lately";
+import { photos } from "@/lib/photos";
+import { link, muted, rule, sectionTitle, titleLink } from "@/lib/styles";
 import JmLight from "@public/images/jmlite-min.webp";
+import Image from "next/image";
 import { Link } from "next-view-transitions";
 
-// The page shows an age, and it is static. Build it again once a day, so the
-// age is right after a birthday with no new deploy.
-export const revalidate = 86400;
+// Each request renders the page: the dateline shows today, the photos are a
+// new random set, and a scheduled post becomes the lead on its date.
+export const dynamic = "force-dynamic";
+
+// A row of the page: the main column and the side column, which stack on a
+// narrow screen.
+const row =
+  "grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-[minmax(0,1fr)_22rem]";
+const side = `min-w-0 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8 ${rule}`;
+
+function photoCaption(date?: string, camera?: string): string {
+  return [date, camera].filter(Boolean).join(" · ");
+}
 
 export default function Home() {
+  const [post] = publishedPosts();
+  // Three items with no detail line, because the live widgets sit above them
+  // in the same column and the page must fit one screen.
+  const lately = latelyItems().slice(0, 3);
+  const homePhotos = randomPhotos(3);
+  // The project in "Also lately" does not show a second time below.
+  const projects = featuredProjects(4)
+    .filter((project) => !lately.some((item) => item.title === project.title))
+    .slice(0, 3);
+
   return (
-    <div className="mx-auto flex min-h-screen min-w-screen flex-col">
-      <MENU pageFirstWord="Jasper" pageSecondWord="Mayone" />
-      <main className="flex-1">
-        <ConfettiGate />
-        <div className="mx-5 mt-5 mb-5 flex flex-col gap-8 md:flex-row">
-          <div className="mx-auto mt-8 w-64 shrink-0 overflow-hidden md:mx-0 md:self-start">
-            <RoundedImage
-              src={JmLight}
-              alt="Jasper Mayone"
-              size={250}
-              isPriority={true} // Add priority for above-the-fold images
-              transitionName="profile-image"
-            />
-          </div>
-          <div className="flex flex-col justify-center">
-            <div className="space-y-4">
-              <p className="text-xl font-medium">
-                <span style={{ fontFamily: "var(--font-balgin)" }}>
-                  Jasper Mayone [<i>he/they</i>]
-                </span>{" "}
-                <span className="font-normal text-zinc-700 dark:text-white/70">
-                  is a {getAge()}-year-old college student from rural Vermont,
-                  currently residing in Boston.
-                </span>
-              </p>
-              <LiveStatus />
-              <p className="text-sm text-zinc-600 dark:text-white/70">
-                A computer science major at{" "}
-                <ExternalLink className="lnk" href="https://wit.edu">
-                  Wentworth Institute of Technology
+    <div className="home-fit mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col gap-6 px-5 pt-5 font-[family-name:var(--font-balgin)] text-base leading-normal text-zinc-900 sm:px-8 dark:text-zinc-100">
+      <ConfettiGate />
+      <div className="flex flex-col gap-2">
+        <Masthead />
+        <p
+          className={`flex flex-wrap justify-between gap-x-6 text-sm ${muted}`}
+        >
+          <span>Boston, Massachusetts</span>
+          <span>{todayInWords()}</span>
+        </p>
+      </div>
+
+      <main className="flex flex-1 flex-col">
+        <section className={`${row} pb-7`}>
+          <div className="flex min-w-0 flex-col gap-6">
+            {post && (
+              <article className="flex flex-col gap-3">
+                <p className={`text-sm ${muted}`}>
+                  Latest post · {formatPostDate(post)}
+                </p>
+                <h2 className="text-[clamp(2rem,7vw,3.25rem)] leading-[1.05] tracking-[-0.02em] text-balance lg:text-[3.25rem]">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="transition-colors hover:text-[#4c6b57] dark:hover:text-[#a8d0b8]"
+                  >
+                    {post.title}
+                  </Link>
+                </h2>
+                <p className="max-w-[34em] text-lg leading-[1.45] text-zinc-700 dark:text-zinc-300">
+                  {post.description}
+                </p>
+                <p>
+                  <Link href={`/blog/${post.slug}`} className={link}>
+                    Read the post
+                  </Link>
+                  {post.tags && (
+                    <span className={muted}> · {post.tags.join(", ")}</span>
+                  )}
+                </p>
+              </article>
+            )}
+            <div
+              className={`flex flex-wrap items-center gap-x-5 gap-y-4 ${post ? `border-t pt-6 ${rule}` : ""}`}
+            >
+              <Image
+                src={JmLight}
+                alt="Jasper Mayone"
+                width={88}
+                height={88}
+                priority
+                placeholder="blur"
+                className="aspect-square size-[5.5rem] shrink-0 rounded-[0.3rem] object-cover object-top"
+                style={{ viewTransitionName: "profile-image" }}
+              />
+              <p className="flex-[1_1_20rem] text-zinc-700 dark:text-zinc-300">
+                I&apos;m Jasper (he/they). I&apos;m a computer science student
+                at{" "}
+                <ExternalLink className={link} href="https://wit.edu">
+                  Wentworth
                 </ExternalLink>{" "}
-                in Boston, Massachusetts. When not in school or at work,
-                Jasper&apos;s hobbies include reading, being in the great
-                outdoors,{" "}
-                <Link className="lnk" href="/photos">
-                  photography
-                </Link>
-                , computer programming, cooking, and running away to join the
-                circus.
-              </p>
-              <p className="text-sm text-zinc-600 dark:text-white/70">
-                An avid organizer and big picture thinker, you can often find
-                them scheming up some sort of business venture. From developing
-                a small app to drafting large scale plans for a world domination
-                scheme, Jasper is always looking for ways to combine their
-                diverse interests and skills into enterprising projects. This
-                knack for organization and leadership has opened doors for
-                Jasper to take on exciting roles in various projects and
-                adventures, both close to home and abroad.
-              </p>
-              <p className="text-sm text-zinc-600 dark:text-white/70">
-                Recently they&apos;ve been focusing their time (outside of their
-                degree) on{" "}
-                <ExternalLink
-                  className="lnk"
-                  href="https://patchworklabs.org"
-                  aria-label="patchworklabs.org"
-                >
+                in Boston, and I grew up in rural Vermont. Outside of school I
+                run{" "}
+                <ExternalLink className={link} href="https://patchworklabs.org">
                   Patchwork Labs
                 </ExternalLink>
-                , a nonprofit they started with the mission to bring back
-                creativity and support the next generation of makers.
-              </p>
-
-              <p className="text-sm text-zinc-600 dark:text-white/70">
-                Jasper is also passionate about making the internet a safer
-                place! They contribute to several{" "}
-                <Link className="lnk" href="/open-source">
-                  open source projects
-                </Link>{" "}
-                focused on web security and privacy, including{" "}
-                <ExternalLink
-                  className="lnk"
-                  href="https://phish.directory"
-                  aria-label="phish.directory"
-                >
+                , a nonprofit I started to support the next generation of
+                makers, and I&apos;m the lead maintainer of{" "}
+                <ExternalLink className={link} href="https://phish.directory">
                   phish.directory
                 </ExternalLink>
-                , a free and open source phishing directory, for which Jasper
-                serves as the lead maintainer.
-              </p>
-
-              <p className="text-sm text-zinc-600 dark:text-white/70">
-                Previously, Jasper&apos;s adventures included working at{" "}
-                <ExternalLink className="lnk" href="https://mlh.io">
-                  MLH
-                </ExternalLink>{" "}
-                as the Summer 2025 engineering intern, a month-long trip to
-                Rwanda, where they filmed a documentary and managed production
-                for their fellow students&apos; films. They also played a key
-                role in the Waitsfield Elementary PTA&apos;s Annual Ski & Skate
-                sale, co-coordinated large scale climate conferences called “See
-                Change Sessions” with thousands of attendees, and enjoyed{" "}
-                <Link className="lnk" href="/concerts">
-                  concerts
-                </Link>{" "}
-                by AJR, Sammy Rae & the Friends, and Lake Street Dive.
-              </p>
-
-              <p className="text-sm text-zinc-600 dark:text-white/70">
-                This site has more corners than the menu lets on. See the{" "}
-                <Link className="lnk" href="/uses">
-                  tools they swear by
+                . When I&apos;m not at school or work I like reading, being
+                outdoors, cooking,{" "}
+                <Link href="/photos" className={link}>
+                  taking photos
                 </Link>
-                , or their exact{" "}
-                <Link className="lnk" href="/panera">
-                  Panera order
-                </Link>
-                {" — "}the full map lives in the footer.
+                , and running away to join the circus.
               </p>
             </div>
           </div>
-        </div>
+
+          {lately.length > 0 && (
+            <aside className={`flex flex-col gap-3 ${side}`}>
+              <HomeWidgets />
+              <div>
+                <h2 className="text-lg">Also lately</h2>
+                <ul>
+                  {lately.map((item) => (
+                    <li
+                      key={`${item.kind}-${item.title}`}
+                      className={`flex flex-col gap-0.5 border-b py-2 last:border-b-0 last:pb-0 ${rule}`}
+                    >
+                      <span className={`text-sm ${muted}`}>
+                        {item.kind} · {formatLooseDate(item.date)}
+                      </span>
+                      {item.external ? (
+                        <ExternalLink
+                          href={item.href}
+                          className={`leading-snug ${titleLink}`}
+                        >
+                          {item.title}
+                        </ExternalLink>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className={`leading-snug ${titleLink}`}
+                        >
+                          {item.title}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          )}
+        </section>
+
+        <section
+          className={`${row} flex-1 border-t py-5 lg:grid-rows-[minmax(0,1fr)] ${rule}`}
+        >
+          <div className="flex min-h-0 min-w-0 flex-col gap-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 className={sectionTitle}>Photos</h2>
+              <Link href="/photos" className={`text-sm ${link}`}>
+                All {photos.length} photos
+              </Link>
+            </div>
+            <PhotoShield className="flex min-h-0 flex-1 flex-col">
+              <ul className="grid min-h-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-3">
+                {homePhotos.map((photo) => (
+                  <li key={photo.image.src} className="min-h-0">
+                    <figure className="flex h-full flex-col gap-1.5">
+                      <div className="relative aspect-[3/2] overflow-hidden rounded-lg lg:aspect-auto lg:min-h-28 lg:flex-1">
+                        <Image
+                          src={photo.image}
+                          alt="A photo by Jasper Mayone"
+                          fill
+                          placeholder="blur"
+                          sizes="(min-width: 640px) 25vw, 100vw"
+                          draggable={false}
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className={`truncate text-xs ${muted}`}>
+                        {photoCaption(photo.exif?.date, photo.exif?.camera)}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </PhotoShield>
+          </div>
+
+          <aside className={side}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 className={sectionTitle}>Projects</h2>
+              <Link href="/portfolio" className={`text-sm ${link}`}>
+                The full portfolio
+              </Link>
+            </div>
+            <ul className="flex flex-col gap-2.5 pt-3">
+              {projects.map((project) => (
+                <li key={project.title} className="flex min-w-0 flex-col">
+                  <ExternalLink
+                    href={projectHref(project)!}
+                    className={`leading-snug ${titleLink}`}
+                  >
+                    {project.title}
+                  </ExternalLink>
+                  <span className={`line-clamp-2 text-sm ${muted}`}>
+                    {project.description}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </section>
       </main>
       <FOOTER />
     </div>

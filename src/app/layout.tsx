@@ -405,15 +405,15 @@ export default function RootLayout({
         <link
           rel="icon"
           type="image/png"
-          href="/favicon-96x96.png?v=2"
+          href="/favicon-96x96.png?v=3"
           sizes="96x96"
         />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-        <link rel="shortcut icon" href="/favicon.ico?v=2" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+        <link rel="shortcut icon" href="/favicon.ico?v=3" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/apple-touch-icon.png?v=2"
+          href="/apple-touch-icon.png?v=3"
         />
 
         {/* IndieAuth - using Indiko for passkey-based authentication */}
@@ -472,13 +472,15 @@ export default function RootLayout({
         <meta name="googlebot" content="index, follow" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="theme-color" content="#56ba8e" />
-        <meta name="msapplication-TileColor" content="#56ba8e" />
+        <meta name="theme-color" content="#4c6b57" />
+        <meta name="msapplication-TileColor" content="#4c6b57" />
         <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
 
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body className={`${cuteNotes.variable} ${balgin.variable} font-sans`}>
+      <body
+        className={`${cuteNotes.variable} ${balgin.variable} font-[family-name:var(--font-balgin),sans-serif]`}
+      >
         <HCard />
         <ThemeProvider
           attribute="class"

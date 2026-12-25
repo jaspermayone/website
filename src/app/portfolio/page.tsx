@@ -1,9 +1,9 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
+import { link, muted, rule, sectionTitle, soft, titleLink } from "@/lib/styles";
 import { projects } from "@/lib/defs";
-import { GithubLogoIcon, PaperclipIcon } from "@phosphor-icons/react/dist/ssr";
+import { getLanguageColor, primaryLanguage } from "@/lib/languages";
+import type { ProjectItem } from "@/lib/types";
 import { Metadata } from "next";
-import Image from "next/image";
 import ExternalLink from "@/components/ExternalLink";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
@@ -95,6 +95,54 @@ const portfolioSchema = {
   ],
 };
 
+// The title of a project, as a link to the project (or to its source when
+// it has no site of its own).
+function ProjectTitle({ project }: { project: ProjectItem }) {
+  const href =
+    project.link ??
+    (project.github ? `https://github.com/${project.github}` : undefined);
+  if (!href) return <>{project.title}</>;
+  return (
+    <ExternalLink href={href} className={titleLink}>
+      {project.title}
+    </ExternalLink>
+  );
+}
+
+// The main language of a project, with its colour dot. A project with no
+// language tag shows its first tag.
+function Language({ tags }: { tags?: string[] }) {
+  const language = primaryLanguage(tags);
+  const label = language ?? tags?.[0];
+  if (!label) return null;
+  return (
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+      <span
+        aria-hidden
+        className="size-2 shrink-0 rounded-full"
+        style={{
+          backgroundColor: language ? getLanguageColor(language) : "#a1a1aa",
+        }}
+      />
+      {label}
+    </span>
+  );
+}
+
+// A link to the source, for a project whose title goes to its own site.
+function Source({ project }: { project: ProjectItem }) {
+  if (!project.link || !project.github) return null;
+  return (
+    <ExternalLink
+      href={`https://github.com/${project.github}`}
+      className={link}
+      aria-label={`Source of ${project.title}`}
+    >
+      Source
+    </ExternalLink>
+  );
+}
+
 export default function Portfolio() {
   // Sort projects by order field, with projects without order at the end
   const sortedProjects = projects.toSorted((a, b) => {
@@ -103,6 +151,10 @@ export default function Portfolio() {
     if (b.order === undefined) return -1;
     return a.order - b.order;
   });
+
+  // The first three are the ones to look at first.
+  const featured = sortedProjects.slice(0, 3);
+  const rest = sortedProjects.slice(3);
 
   return (
     <>
@@ -113,97 +165,71 @@ export default function Portfolio() {
           __html: safeJsonLd(portfolioSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Portfolio" />
-        <main className="m-5 flex-1">
-          <div className="mb-8">
-            <p className="mb-3 text-zinc-700 dark:text-white/70">
-              A collection of projects I&apos;ve worked on, ranging from web
-              applications to creative tools and experiments.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {sortedProjects.map((project, index) => (
-              <div
-                key={project.title}
-                className="overflow-hidden rounded-lg border border-zinc-200 transition-shadow duration-200 hover:shadow-lg dark:border-zinc-700"
-              >
-                <div className="relative h-48 w-full bg-zinc-100 dark:bg-zinc-800">
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover"
-                      priority={index < 3}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      placeholder="blur"
-                      blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAE0lEQVR42mNk+P+fgYGBgQEAAP8A/ueJdwEAAAAASUVORK5CYII="
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-sm text-zinc-400 dark:text-zinc-600">
-                      No image provided
-                    </div>
-                  )}
-                </div>
-                <div className="p-6">
-                  <div className="mb-3 flex items-start justify-between">
-                    <h2 className="text-xl font-semibold text-zinc-900 dark:text-white">
-                      {project.title}
-                    </h2>
-                    <div className="flex gap-2">
-                      {project.link && (
-                        <ExternalLink
-                          href={project.link}
-                          className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-                          aria-label="Visit project"
-                        >
-                          <PaperclipIcon className="size-5" />
-                        </ExternalLink>
-                      )}
-                      {project.github && (
-                        <ExternalLink
-                          href={`https://github.com/${project.github}`}
-                          className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-                          aria-label="View on GitHub"
-                        >
-                          <GithubLogoIcon className="size-5" />
-                        </ExternalLink>
-                      )}
-                    </div>
-                  </div>
-
-                  <p className="mb-4 text-sm text-zinc-600 dark:text-white/70">
-                    {project.description}
-                  </p>
-
-                  {project.tags && project.tags.length > 0 && (
-                    <div className="mb-3 flex flex-wrap gap-2">
-                      {project.tags.map((tag, tagIndex) => (
-                        <span
-                          key={tagIndex}
-                          className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
-                          style={{ fontFamily: "var(--font-balgin)" }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {project.date && (
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                      {project.date}
-                    </p>
-                  )}
-                </div>
-              </div>
+      <PageShell
+        title="Portfolio"
+        back={false}
+        intro="A collection of projects I've worked on, ranging from web applications to creative tools and experiments."
+      >
+        <section
+          aria-labelledby="featured"
+          className="grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-[12rem_minmax(0,1fr)]"
+        >
+          <h2 id="featured" className={sectionTitle}>
+            Start here
+          </h2>
+          <ul className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-3">
+            {featured.map((project) => (
+              <li key={project.title} className="flex flex-col gap-1">
+                <h3 className="text-2xl leading-tight tracking-[-0.02em]">
+                  <ProjectTitle project={project} />
+                </h3>
+                <p className={soft}>{project.description}</p>
+                <p
+                  className={`flex flex-wrap items-center gap-x-3 text-sm ${muted}`}
+                >
+                  <Language tags={project.tags} />
+                  <span>{project.date}</span>
+                  <Source project={project} />
+                </p>
+              </li>
             ))}
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+          </ul>
+        </section>
+
+        <section
+          aria-labelledby="all-projects"
+          className={`mt-8 grid grid-cols-1 gap-x-10 gap-y-3 border-t pt-5 md:grid-cols-[12rem_minmax(0,1fr)] ${rule}`}
+        >
+          <h2 id="all-projects" className={sectionTitle}>
+            Everything else
+          </h2>
+          <ul>
+            {rest.map((project) => (
+              <li
+                key={project.title}
+                className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 border-b py-2.5 first:pt-0 lg:grid-cols-[13rem_minmax(0,1fr)_10rem_3rem_4rem] ${rule}`}
+              >
+                <h3 className="text-lg leading-snug">
+                  <ProjectTitle project={project} />
+                </h3>
+                <p
+                  className={`order-last col-span-2 text-sm lg:order-none lg:col-span-1 lg:truncate ${muted}`}
+                  title={project.description}
+                >
+                  {project.description}
+                </p>
+                <p className={`hidden text-sm lg:block ${muted}`}>
+                  <Language tags={project.tags} />
+                </p>
+                <p className={`text-sm ${muted}`}>{project.date}</p>
+                <p className="hidden text-sm lg:block">
+                  <Source project={project} />
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </PageShell>
     </>
   );
 }

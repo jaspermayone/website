@@ -1,18 +1,27 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import CopyButton from "./CopyButton";
 import { safeJsonLd } from "@/lib/jsonld";
+import { link, muted, rule, sectionTitle, soft } from "@/lib/styles";
 import {
   buildDirectURL,
   buildDownloadURL,
   getKeyByTitle,
   getKeysIndex,
 } from "./data";
+
+// A section of the page: its heading on the left, its content on the right.
+const section = `grid grid-cols-1 gap-x-10 gap-y-3 border-t pt-5 md:grid-cols-[12rem_minmax(0,1fr)] ${rule}`;
+
+// Outline buttons without a fill or a shadow, for the buttons inside.
+const flatButtons =
+  "[&_button]:rounded-lg [&_button]:border [&_button]:border-zinc-300 [&_button]:bg-transparent [&_button]:font-normal [&_button]:text-[#4c6b57] [&_button]:shadow-none [&_button:hover]:bg-transparent [&_button:hover]:text-[#34493c] dark:[&_button]:border-zinc-700 dark:[&_button]:text-[#a8d0b8] dark:[&_button:hover]:text-[#c9e4d5]";
+
+// The flat block around key material.
+const block = `rounded-lg border px-4 py-3 ${rule}`;
 
 export async function generateStaticParams() {
   const keys = await getKeysIndex();
@@ -110,89 +119,59 @@ export default async function Page({
           __html: safeJsonLd(keyPageSchema),
         }}
       />
-      <div>
-        <MENU
-          pageFirstWord="Keys"
-          pageSecondWord="~"
-          pageThirdWord={`${title}`}
-        />
-        <main className="min-h-screen">
-          <div
-            className="mx-auto max-w-4xl px-4 py-8 md:py-12"
-            style={{ fontFamily: "var(--font-balgin)" }}
-          >
-            {/* Header */}
-            <div className="mb-8">
-              <h1 className="mb-2 text-3xl font-semibold text-zinc-900 md:text-4xl dark:text-white">
-                {title.toUpperCase()} Key
-              </h1>
-              <p className="text-zinc-600 dark:text-zinc-400">
-                Public {title.toUpperCase()} key for secure authentication
-              </p>
+      <PageShell
+        title={`Keys ~ ${title}`}
+        intro={`Public ${title.toUpperCase()} key for secure authentication`}
+      >
+        <div className="flex flex-col gap-8">
+          {/* Quick Actions */}
+          <section className={`${section} border-t-0 pt-0`}>
+            <h2 className={sectionTitle}>Quick Actions</h2>
+            <div className={`flex flex-col gap-3 sm:flex-row ${flatButtons}`}>
+              <CopyButton label="Copy Key" valueToCopy={keyData} />
+              {/* A plain link: the target is a file, not a page. */}
+              <a href={downloadURL} className="flex-1 sm:flex-initial">
+                <Button variant="outline" className="w-full">
+                  Download Key
+                </Button>
+              </a>
             </div>
+          </section>
 
-            {/* Quick Actions Card */}
-            <div className="mb-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
-              <h2 className="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">
-                Quick Actions
-              </h2>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <CopyButton label="Copy Key" valueToCopy={keyData} />
-                <Link href={downloadURL} className="flex-1 sm:flex-initial">
-                  <Button variant="outline" className="w-full">
-                    Download Key
-                  </Button>
-                </Link>
-              </div>
-            </div>
-
-            {/* Key Details Card */}
-            <div className="mb-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
-              <h2 className="mb-5 text-lg font-semibold text-zinc-900 dark:text-white">
-                Key Information
-              </h2>
-
-              <div className="space-y-5">
-                <div>
-                  <div className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    Fingerprint
-                  </div>
-                  <div className="rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-700 dark:bg-zinc-900">
-                    <code className="font-mono text-sm break-all text-zinc-800 dark:text-zinc-200">
-                      {fingerprint}
-                    </code>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    Direct Link
-                  </div>
-                  <div className="rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-700 dark:bg-zinc-900">
-                    <Link
-                      href={directURL}
-                      className="font-mono text-sm break-all text-blue-600 hover:underline dark:text-blue-400"
-                    >
-                      {fullDirectURL}
-                    </Link>
-                  </div>
+          {/* Key Details */}
+          <section className={section}>
+            <h2 className={sectionTitle}>Key Information</h2>
+            <div className="min-w-0 space-y-5">
+              <div>
+                <div className={`mb-2 text-sm ${muted}`}>Fingerprint</div>
+                <div className={block}>
+                  <code className="font-mono text-sm break-all">
+                    {fingerprint}
+                  </code>
                 </div>
               </div>
-            </div>
 
-            {/* Import Command Card */}
-            {(title === "ssh" || title === "gpg") && (
-              <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
-                <h2 className="mb-3 text-lg font-semibold text-zinc-900 dark:text-white">
-                  Import Command
-                </h2>
-                <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">
+              <div>
+                <div className={`mb-1 text-sm ${muted}`}>Direct Link</div>
+                <a href={directURL} className={`break-all ${link}`}>
+                  {fullDirectURL}
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Import Command */}
+          {(title === "ssh" || title === "gpg") && (
+            <section className={section}>
+              <h2 className={sectionTitle}>Import Command</h2>
+              <div className="min-w-0">
+                <p className={`mb-3 ${soft}`}>
                   Run this command in your terminal to import the key:
                 </p>
 
-                <div className="space-y-3">
-                  <div className="overflow-x-auto rounded-lg border border-zinc-700 bg-zinc-900 p-4 dark:bg-zinc-950">
-                    <code className="block font-mono text-sm whitespace-nowrap text-green-400">
+                <div className={`space-y-3 ${flatButtons}`}>
+                  <div className={`overflow-x-auto ${block}`}>
+                    <code className="block font-[family-name:var(--font-balgin)] whitespace-nowrap">
                       {title === "ssh" ? sshImportCommand : gpgImportCommand}
                     </code>
                   </div>
@@ -204,11 +183,10 @@ export default async function Page({
                   />
                 </div>
               </div>
-            )}
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+            </section>
+          )}
+        </div>
+      </PageShell>
     </>
   );
 }

@@ -5,7 +5,7 @@ import { BlogPost } from "./types";
 import { OGImageData } from "./og-utils";
 
 // Matches the squiggly-line accent used by MENU / PageNavigation.
-const ACCENT = "#56ba8e";
+const ACCENT = "#4c6b57";
 const INK = "#27272a"; // zinc-800, the site's heading color
 const MUTED = "#52525b"; // zinc-600, the site's body color
 

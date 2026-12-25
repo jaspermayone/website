@@ -52,6 +52,7 @@ export interface ProjectItem {
 }
 
 export interface Concert {
+  image?: string; // 4:3 photo in /public/images
   headliner: string;
   openers?: string[];
   setlist?: string;
@@ -67,6 +68,7 @@ export interface YearGroup {
 }
 
 export interface Conference {
+  image?: string; // 4:3 photo in /public/images
   name: string;
   role?: "attended" | "worked" | "organized";
   note?: string; // e.g., "Crew", "Expo Pass"
@@ -79,6 +81,7 @@ export interface Conference {
 }
 
 export interface Hackathon {
+  image?: string; // 4:3 photo in /public/images
   name: string;
   role?: "attended" | "worked" | "organized";
   note?: string; // e.g., "MLH Coach", "Founder & Event Director"
@@ -102,6 +105,7 @@ export interface Appearance {
 
 export interface Podcast {
   name: string;
+  image?: string; // square cover art in /public/images/podcasts
   description: string;
   url: string;
 }
@@ -235,6 +239,10 @@ export interface NowPlaying {
   artist: string;
   url: string;
   playing: boolean;
+  /** When the last song ended. Not set for a song that plays or is paused. */
+  playedAt?: number;
+  /** The album cover. */
+  image?: string;
 }
 
 export interface NowPlayingResponse {

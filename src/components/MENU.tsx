@@ -1,7 +1,5 @@
 // components/MENU.tsx
-import AnimatedTitle from "@/components/AnimatedTitle";
-import PageNavigation from "@/components/PageNavigation";
-import SquigglyLine from "@/components/SquigglyLine";
+import Masthead from "@/components/Masthead";
 
 interface MENUProps {
   pageFirstWord: string;
@@ -9,9 +7,18 @@ interface MENUProps {
   pageThirdWord?: string;
   color?: string;
   disableSquig?: boolean;
+  // false hides the title row (a blog post has its own heading).
+  showTitle?: boolean;
+  // "p" when the page has its own h1.
+  titleAs?: "h1" | "p";
+  /** @deprecated The v6 header has no pill background. */
   addBackground?: boolean;
 }
 
+/**
+ * The header of every page but the home page: the masthead in the page
+ * column, with the page title below it.
+ */
 const MENU = (props: MENUProps) => {
   const {
     pageFirstWord,
@@ -19,45 +26,22 @@ const MENU = (props: MENUProps) => {
     pageThirdWord,
     color,
     disableSquig,
-    addBackground,
+    titleAs,
+    showTitle,
   } = props;
+  const title = [pageFirstWord, pageSecondWord, pageThirdWord]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div className="w-full pb-1">
-      <div className="w-full pt-3">
-        <div className="mb-4 flex w-full items-center justify-center text-center">
-          <div
-            style={
-              addBackground
-                ? {
-                    background: "#e0eb60",
-                    padding: "1rem 3rem",
-                    borderRadius: "50px",
-                    boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
-                  }
-                : {}
-            }
-          >
-            <AnimatedTitle
-              firstWord={pageFirstWord}
-              secondWord={pageSecondWord}
-              thirdWord={pageThirdWord}
-              color={color}
-              addTextShadow={addBackground}
-            />
-          </div>
-        </div>
-        <div className="flex w-full justify-center">
-          <PageNavigation color={color} addTextShadow={addBackground} />
-        </div>
-      </div>
-      {!disableSquig && (
-        <SquigglyLine
-          frequency={50}
-          amplitude={0.4}
-          className="w-full"
-          color="#56ba8e"
-        />
-      )}
+    <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8">
+      <Masthead
+        title={title}
+        titleAs={titleAs}
+        showTitle={showTitle}
+        color={color}
+        squiggle={!disableSquig}
+      />
     </div>
   );
 };

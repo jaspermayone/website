@@ -1,6 +1,7 @@
+import PageShell from "@/components/PageShell";
 import { links } from "@/lib/defs";
+import { link, muted, rule } from "@/lib/styles";
 import { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Links - Jasper Mayone",
@@ -11,51 +12,32 @@ export const metadata: Metadata = {
 };
 
 export default function ToIndex() {
-  const toRoutes = links.filter((link) => link.slashToLink);
+  const toRoutes = links.filter((route) => route.slashToLink);
 
   return (
-    <div className="bg-background text-foreground min-h-screen">
-      <div className="container mx-auto px-4 py-8">
-        <h1
-          className="mb-8 text-3xl font-semibold"
-          style={{ fontFamily: "var(--font-balgin)" }}
-        >
-          All /to Routes
-        </h1>
-
-        <div className="grid gap-4">
-          {toRoutes.map((link) => (
-            <div
-              key={link.slug}
-              className="hover:bg-accent/50 rounded-lg border p-4 transition-colors"
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="decoration-greeen text-greeen hover:decoration-linkHover text-lg font-semibold underline decoration-wavy">
-                    {link.slug}
-                  </h3>
-                  <p className="text-muted-foreground text-sm break-all">
-                    {link.destination}
-                  </p>
-                </div>
-                <Link
-                  href={`/to/${link.slug}`}
-                  prefetch={false}
-                  className="text-primary text-sm hover:underline"
-                >
-                  Visit →
-                </Link>
-              </div>
+    <PageShell title="All /to Routes">
+      <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+        {toRoutes.map((route) => (
+          <li
+            key={route.slug}
+            className={`flex items-baseline justify-between gap-4 border-b py-3 ${rule}`}
+          >
+            <div className="min-w-0">
+              <h2 className="text-xl leading-snug">{route.slug}</h2>
+              <p className={`truncate text-sm ${muted}`}>{route.destination}</p>
             </div>
-          ))}
-        </div>
+            {/* A plain anchor: the route redirects to another site. */}
+            <a
+              href={`/to/${route.slug}`}
+              className={`shrink-0 text-sm ${link}`}
+            >
+              Visit
+            </a>
+          </li>
+        ))}
+      </ul>
 
-        <div className="mt-8 text-center">
-          <p className="text-muted-foreground">
-            Total routes: {toRoutes.length}
-          </p>
-        </div>
-      </div>
-    </div>
+      <p className={`mt-6 ${muted}`}>Total routes: {toRoutes.length}</p>
+    </PageShell>
   );
 }

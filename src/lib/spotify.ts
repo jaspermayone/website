@@ -3,12 +3,15 @@ import { NowPlaying, NowPlayingResponse } from "./types";
 const API = "https://api.spotify.com/v1/me";
 const HOME = "https://open.spotify.com";
 const TOP_ARTIST_CACHE = 6 * 60 * 60 * 1000;
-const RESULT_CACHE = 30 * 1000;
+// Short, so the widget is close to live, but many visitors at one time cause
+// one Spotify request and not many.
+const RESULT_CACHE = 5 * 1000;
 
 interface SpotifyTrack {
   name: string;
   artists: { name: string }[];
   external_urls?: { spotify?: string };
+  album?: { images?: { url: string; width?: number }[] };
 }
 
 let token: { value: string; expiresAt: number } | undefined;
@@ -62,12 +65,20 @@ async function spotify(path: string, accessToken: string) {
   return response.json();
 }
 
-function toNowPlaying(track: SpotifyTrack, playing: boolean): NowPlaying {
+function toNowPlaying(
+  track: SpotifyTrack,
+  playing: boolean,
+  playedAt?: string
+): NowPlaying {
+  const at = playedAt ? Date.parse(playedAt) : NaN;
   return {
+    ...(Number.isNaN(at) ? {} : { playedAt: at }),
     track: track.name,
     artist: track.artists.map((artist) => artist.name).join(", "),
     url: track.external_urls?.spotify ?? HOME,
     playing,
+    // Spotify lists the cover from large to small. 300 px is the middle one.
+    image: (track.album?.images?.[1] ?? track.album?.images?.[0])?.url,
   };
 }
 
@@ -77,8 +88,8 @@ async function getCurrent(accessToken: string): Promise<NowPlaying | null> {
   // A paused song is not in the recent list yet, so use it as the last one.
   if (now?.item?.artists) return toNowPlaying(now.item, now.is_playing);
   const recent = await spotify("/player/recently-played?limit=1", accessToken);
-  const last = recent?.items?.[0]?.track;
-  return last ? toNowPlaying(last, false) : null;
+  const last = recent?.items?.[0];
+  return last?.track ? toNowPlaying(last.track, false, last.played_at) : null;
 }
 
 async function getTopArtist(accessToken: string): Promise<TopArtist> {
@@ -99,12 +110,16 @@ async function getTopArtist(accessToken: string): Promise<TopArtist> {
   return topArtist.value;
 }
 
-/** Never throws: a part that fails is null, and the site hides it. */
-export async function getNowPlaying(): Promise<NowPlayingResponse> {
-  if (result && Date.now() - result.readAt < RESULT_CACHE) return result.value;
+// After an error, wait before the next try, so a Spotify block does not get
+// a new request every few seconds.
+const ERROR_CACHE = 60 * 1000;
+let pending: Promise<NowPlayingResponse> | undefined;
 
+async function readNowPlaying(): Promise<NowPlayingResponse> {
   const value: NowPlayingResponse = { current: null, topArtist: null };
+  let failed = false;
   const report = (error: unknown) => {
+    failed = true;
     console.error("Error reading Spotify:", error);
     return null;
   };
@@ -112,9 +127,33 @@ export async function getNowPlaying(): Promise<NowPlayingResponse> {
   if (accessToken) {
     [value.current, value.topArtist] = await Promise.all([
       getCurrent(accessToken).catch(report),
-      getTopArtist(accessToken).catch(report),
+      // The site does not show the top artist, so its failure must not hold
+      // the song back.
+      getTopArtist(accessToken).catch((error) => {
+        console.error("Error reading the Spotify top artist:", error);
+        return null;
+      }),
     ]);
   }
-  result = { value, readAt: Date.now() };
+  // A failed read keeps the last good song, and stays for a minute.
+  if (failed && !value.current && result?.value.current) {
+    value.current = { ...result.value.current, playing: false };
+  }
+  result = {
+    value,
+    readAt: Date.now() + (failed ? ERROR_CACHE - RESULT_CACHE : 0),
+  };
   return value;
+}
+
+/**
+ * Never throws: a part that fails is null, and the site hides it. Requests
+ * that come while one read is in progress share that read.
+ */
+export async function getNowPlaying(): Promise<NowPlayingResponse> {
+  if (result && Date.now() - result.readAt < RESULT_CACHE) return result.value;
+  pending ??= readNowPlaying().finally(() => {
+    pending = undefined;
+  });
+  return pending;
 }

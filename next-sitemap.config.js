@@ -16,12 +16,13 @@ module.exports = {
   // Dynamically rendered routes are absent from the prerender manifest and
   // must be listed here to appear in the sitemap.
   additionalPaths: async (config) => [
+    await config.transform(config, "/"),
     await config.transform(config, "/photos"),
   ],
   transform: async (config, path) => {
     // Higher priority for main pages
     const highPriority = ["/", "/portfolio", "/contact"];
-    const mediumPriority = ["/uses", "/elsewhere", "/colophon", "/photos"];
+    const mediumPriority = ["/elsewhere", "/photos"];
 
     let priority = 0.5;
     let changefreq = "monthly";

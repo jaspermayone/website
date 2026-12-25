@@ -1,10 +1,10 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
-import { Coffee, Heart } from "lucide-react";
+import PageShell from "@/components/PageShell";
 import { Link } from "next-view-transitions";
 import { Metadata } from "next";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
+import { featuredProjects, projectHref } from "@/lib/lately";
+import { link, muted, rule, sectionTitle, soft, titleLink } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Support Me",
@@ -54,7 +54,30 @@ const supportPageSchema = {
   ],
 };
 
+const freeWays = [
+  {
+    label: "Star a repo",
+    text: "Stars help other people find the projects.",
+    href: "/open-source",
+    linkText: "See my open source work",
+  },
+  {
+    label: "Share a project",
+    text: "Send one to somebody who would use it.",
+    href: "/portfolio",
+    linkText: "Look through the portfolio",
+  },
+  {
+    label: "Say hi",
+    text: "I really do like hearing what people built with my stuff.",
+    href: "/contact",
+    linkText: "Ways to reach me",
+  },
+];
+
 export default function SupportMe() {
+  const working = featuredProjects(3);
+
   return (
     <>
       <Script
@@ -64,59 +87,85 @@ export default function SupportMe() {
           __html: safeJsonLd(supportPageSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Support" />
-        <main className="flex-1">
-          <div className="mx-5 mt-4 mb-4">
-            <h1
-              className="mb-2 text-xl font-semibold text-zinc-800 dark:text-white"
-              style={{ fontFamily: "var(--font-balgin)" }}
-            >
-              Support My Work
-            </h1>
-            <p className="mb-6 text-zinc-600 dark:text-white/70">
+      <PageShell title="Support">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-[minmax(0,1fr)_21rem]">
+          <section className="flex min-w-0 flex-col gap-4">
+            <p className={`text-sm ${muted}`}>If you want to chip in</p>
+            <p className="text-[clamp(1.5rem,4.2vw,3rem)] leading-[1.1] tracking-[-0.02em] text-balance">
+              You can{" "}
+              <a
+                href="/to/buy-me-a-coffee"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link}
+              >
+                buy me a coffee
+              </a>
+            </p>
+            <p className={`max-w-[34em] text-lg ${soft}`}>
               If you&apos;ve found my open source projects, writing, or other
               work helpful, consider supporting me. It&apos;s entirely optional
               but greatly appreciated!
             </p>
-
-            <div className="max-w-md">
-              <Link
-                href="/to/buy-me-a-coffee"
-                className="group flex items-center gap-4 rounded-lg border border-zinc-200 bg-white/50 p-5 transition-[border-color,background-color,box-shadow] hover:border-yellow-400 hover:bg-yellow-50 hover:shadow-md dark:border-zinc-700 dark:bg-zinc-800/20 dark:hover:border-yellow-500 dark:hover:bg-yellow-900/20"
+            <p className={`max-w-[34em] ${muted}`}>
+              I&apos;m also on{" "}
+              <a
+                href="/to/cloudflare-pay"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link}
               >
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-yellow-100 text-yellow-600 transition-colors group-hover:bg-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400">
-                  <Coffee size={24} />
-                </div>
-                <div>
-                  <div
-                    className="font-semibold text-zinc-800 dark:text-zinc-100"
-                    style={{ fontFamily: "var(--font-balgin)" }}
-                  >
-                    Buy Me a Coffee
-                  </div>
-                  <div className="text-sm text-zinc-500 dark:text-zinc-400">
-                    @jaspermayone
-                  </div>
-                </div>
-              </Link>
-            </div>
+                Cloudflare Wallet
+              </a>{" "}
+              as @jaspermayone.
+            </p>
+          </section>
 
-            <div className="mt-8 flex items-start gap-2 rounded-lg border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-700 dark:bg-zinc-800/30">
-              <Heart
-                size={18}
-                className="mt-0.5 shrink-0 text-pink-500 dark:text-pink-400"
-              />
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                No pressure at all! Starring my repos on GitHub, sharing my
-                projects, or just saying hi is also a wonderful way to show
-                support.
-              </p>
-            </div>
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+          <aside
+            className={`min-w-0 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8 ${rule}`}
+          >
+            <h2 className="text-lg">Free ways</h2>
+            <ul>
+              {freeWays.map((way) => (
+                <li
+                  key={way.label}
+                  className={`flex flex-col gap-0.5 border-b py-2.5 last:border-b-0 ${rule}`}
+                >
+                  <span className={`text-sm ${muted}`}>{way.label}</span>
+                  <span className={soft}>
+                    {way.text}{" "}
+                    <Link className={link} href={way.href}>
+                      {way.linkText}
+                    </Link>
+                    .
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+
+        <section
+          className={`mt-10 grid grid-cols-1 gap-x-10 gap-y-4 border-t pt-5 md:grid-cols-[12rem_minmax(0,1fr)] ${rule}`}
+        >
+          <h2 className={sectionTitle}>What I&apos;m working on</h2>
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-3">
+            {working.map((project) => (
+              <li key={project.title} className="flex flex-col gap-1">
+                <a
+                  href={projectHref(project)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`text-xl leading-tight ${titleLink}`}
+                >
+                  {project.title}
+                </a>
+                <p className={`text-sm ${soft}`}>{project.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </PageShell>
     </>
   );
 }
