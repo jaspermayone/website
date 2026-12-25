@@ -33,14 +33,10 @@ export async function GET(request: Request) {
           .filter(Boolean)
           .join(" ")
       : null;
-    // The profile README uses the place to version and label its map.
-    return Response.json(
-      { sentence, place: location?.place ?? null },
-      { headers }
-    );
+    return Response.json({ sentence }, { headers });
   } catch (error) {
     console.error("Error reading the location:", error);
-    return Response.json({ sentence: null, place: null }, { headers });
+    return Response.json({ sentence: null }, { headers });
   }
 }
 
