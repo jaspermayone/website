@@ -21,7 +21,7 @@ module.exports = {
   transform: async (config, path) => {
     // Higher priority for main pages
     const highPriority = ["/", "/portfolio", "/contact"];
-    const mediumPriority = ["/uses", "/elsewhere", "/photos"];
+    const mediumPriority = ["/elsewhere", "/photos"];
 
     let priority = 0.5;
     let changefreq = "monthly";
