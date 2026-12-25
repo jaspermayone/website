@@ -86,7 +86,9 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
         setMorph(null);
         setOpen(index);
       });
-      dialog.current?.showModal();
+      // A double click starts this two times, and a dialog that is open
+      // throws on a second showModal.
+      if (!dialog.current?.open) dialog.current?.showModal();
       closeButton.current?.focus();
     }, true);
   };
