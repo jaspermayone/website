@@ -52,6 +52,7 @@ export interface ProjectItem {
 }
 
 export interface Concert {
+  image?: string; // 4:3 photo in /public/images
   headliner: string;
   openers?: string[];
   setlist?: string;
@@ -67,6 +68,7 @@ export interface YearGroup {
 }
 
 export interface Conference {
+  image?: string; // 4:3 photo in /public/images
   name: string;
   role?: "attended" | "worked" | "organized";
   note?: string; // e.g., "Crew", "Expo Pass"
@@ -79,6 +81,7 @@ export interface Conference {
 }
 
 export interface Hackathon {
+  image?: string; // 4:3 photo in /public/images
   name: string;
   role?: "attended" | "worked" | "organized";
   note?: string; // e.g., "MLH Coach", "Founder & Event Director"
@@ -102,6 +105,7 @@ export interface Appearance {
 
 export interface Podcast {
   name: string;
+  image?: string; // square cover art in /public/images/podcasts
   description: string;
   url: string;
 }
@@ -161,9 +165,10 @@ export interface BlogPost {
   slug: string; // route is /blog/<slug>
   title: string;
   description: string;
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD; a later date schedules the post (see blog.ts)
   tags?: string[];
   draft?: boolean; // a draft has a page but is not in the index or the feed
+  social?: string; // the text for Bluesky, X and Threads; default: title + description
 }
 
 // Props of a post body component (src/app/blog/<slug>/content.tsx).
@@ -198,4 +203,50 @@ export interface HardwareItem {
     | "smart-home"
     | "3d-printer"
     | "networking";
+}
+
+export interface HomeArea {
+  name: string;
+  /** Two-letter US state code. */
+  region: string;
+  lat: number;
+  lng: number;
+  /** The area is a circle, or a box (west, south, east, north). */
+  radiusKm?: number;
+  bounds?: [number, number, number, number];
+  /** Upper-case states inside the box that are not home. */
+  neighbors?: string[];
+}
+
+/** The stored location. It never holds exact coordinates. */
+export interface LiveLocation {
+  /** "Pittsburgh, PA", "Paris, France", or the name of a home area. */
+  place: string;
+  /** Two-letter US state code. Empty outside the US. */
+  region: string;
+  home: boolean;
+  lat: number;
+  lng: number;
+  updatedAt: number;
+  /** Phone battery in percent, and when the phone sent it. */
+  battery?: { level: number; at: number };
+  /** The last value sent to the GitHub profile. */
+  githubLocation?: string;
+}
+
+export interface NowPlaying {
+  track: string;
+  artist: string;
+  url: string;
+  playing: boolean;
+  /** When the last song ended. Not set for a song that plays or is paused. */
+  playedAt?: number;
+  /** The album cover. */
+  image?: string;
+}
+
+export interface NowPlayingResponse {
+  current: NowPlaying | null;
+  /** The most played artist of about the last four weeks. */
+  topArtist: { name: string; url: string } | null;
 }

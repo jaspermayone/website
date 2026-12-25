@@ -1,43 +1,10 @@
 "use client";
 
-import { Star, GitFork, ArrowUpRight } from "lucide-react";
+import { Star, GitFork } from "lucide-react";
 import ExternalLink from "@/components/ExternalLink";
+import { getLanguageColor } from "@/lib/languages";
 import { RepoStats } from "@/lib/types";
-import { SiGithub } from "react-icons/si";
-
-// GitHub linguist language colors
-const languageColors: Record<string, string> = {
-  TypeScript: "#3178c6",
-  JavaScript: "#f1e05a",
-  Python: "#3572A5",
-  Rust: "#dea584",
-  Go: "#00ADD8",
-  Ruby: "#701516",
-  Java: "#b07219",
-  "C++": "#f34b7d",
-  C: "#555555",
-  "C#": "#178600",
-  PHP: "#4F5D95",
-  Swift: "#F05138",
-  Kotlin: "#A97BFF",
-  HTML: "#e34c26",
-  CSS: "#663399",
-  Shell: "#89e051",
-  Lua: "#000080",
-  Dart: "#00B4AB",
-  Scala: "#c22d40",
-  Elixir: "#6e4a7e",
-  Haskell: "#5e5086",
-  Vue: "#41b883",
-  SCSS: "#c6538c",
-  Dockerfile: "#384d54",
-  Makefile: "#427819",
-};
-
-function getLanguageColor(language: string | null): string {
-  if (!language) return "#56ba8e"; // Site green fallback
-  return languageColors[language] || "#56ba8e"; // Site green fallback
-}
+import { link, muted, rule, titleLink } from "@/lib/styles";
 
 interface OpenSourceCardProps {
   name: string;
@@ -63,63 +30,28 @@ export function OpenSourceCard({
   const repoUrl = `https://github.com/${repo}`;
 
   return (
-    <div
-      className={`rounded-lg border p-4 transition-all hover:shadow-md ${
-        featured
-          ? "border-blue-200 bg-blue-50/50 dark:border-blue-800 dark:bg-blue-900/10"
-          : "border-zinc-200 bg-white dark:border-zinc-700 dark:bg-slate-800"
-      }`}
-    >
-      <div className="mb-2 flex items-start justify-between">
-        <div className="flex items-center gap-2">
-          <h3 className="font-semibold text-zinc-900 dark:text-white">
-            {name}
-          </h3>
-          {status === "alpha" && (
-            <span className="rounded-full bg-purple-100 px-2 py-0.5 text-xs text-purple-800 dark:bg-purple-900/30 dark:text-purple-300">
-              Alpha
-            </span>
-          )}
-          {status === "beta" && (
-            <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
-              Beta
-            </span>
-          )}
-          {status === "deprecated" && (
-            <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-800 dark:bg-red-900/30 dark:text-red-300">
-              Deprecated
-            </span>
-          )}
-        </div>
-        <div className="flex gap-2">
-          {liveUrl && (
-            <ExternalLink
-              href={liveUrl}
-              className="text-zinc-500 hover:text-blue-600 dark:text-zinc-400 dark:hover:text-blue-400"
-              aria-label="Visit live site"
-            >
-              <ArrowUpRight className="size-4" />
-            </ExternalLink>
-          )}
-          <ExternalLink
-            href={repoUrl}
-            className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-            aria-label="View repository"
-          >
-            <SiGithub className="size-4" />
-          </ExternalLink>
-        </div>
-      </div>
-
-      <p className="mb-3 text-sm text-zinc-600 dark:text-white/70">
-        {description}
-      </p>
+    <li className={`flex flex-col gap-0.5 border-b py-3 ${rule}`}>
+      <h3 className="text-xl leading-snug">
+        <ExternalLink href={repoUrl} className={titleLink}>
+          {name}
+        </ExternalLink>
+        {featured && <span className={`text-sm ${muted}`}> · featured</span>}
+        {status && status !== "active" && (
+          <span className={`text-sm ${muted}`}> · {status}</span>
+        )}
+      </h3>
+      <p className={`text-sm ${muted}`}>{description}</p>
 
       {/* Stats row */}
-      <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
-        {loading ? (
-          <span className="animate-pulse">Loading stats…</span>
-        ) : stats && !stats.error ? (
+      <div
+        className={`flex min-h-5 flex-wrap items-center gap-3 text-xs ${muted}`}
+      >
+        {liveUrl && (
+          <ExternalLink href={liveUrl} className={link}>
+            Visit
+          </ExternalLink>
+        )}
+        {!loading && stats && !stats.error ? (
           <>
             {stats.language && (
               <span className="flex items-center gap-1">
@@ -143,6 +75,6 @@ export function OpenSourceCard({
           </>
         ) : null}
       </div>
-    </div>
+    </li>
   );
 }

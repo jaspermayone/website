@@ -1,9 +1,10 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
 import { conferences, hackathons } from "@/lib/defs";
 import { safeJsonLd } from "@/lib/jsonld";
+import { formatDays } from "@/lib/lately";
+import { muted, rule, sectionTitle, soft, titleLink } from "@/lib/styles";
 import { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import Script from "next/script";
 
 const description =
@@ -28,20 +29,18 @@ interface EventItem {
   date?: string;
   endDate?: string;
   url?: string;
+  image?: string;
 }
 
 const sections: {
   id: string;
   title: string;
-  intro: string;
   showBy: boolean;
   items: EventItem[];
 }[] = [
   {
     id: "conferences",
     title: "Conferences",
-    intro:
-      "A running list of conferences I've attended or worked over the years.",
     // The conferences page did not show the organizer, so this one does not.
     showBy: false,
     items: conferences.map(({ organizer, ...rest }) => ({
@@ -52,8 +51,6 @@ const sections: {
   {
     id: "hackathons",
     title: "Hackathons",
-    intro:
-      "A running list of hackathons I've attended, worked, or helped organize over the years.",
     showBy: true,
     items: hackathons.map(({ host, ...rest }) => ({ ...rest, by: host })),
   },
@@ -125,24 +122,21 @@ const eventsPageSchema = {
   ],
 };
 
-// Group events by year, newest first
-function groupByYear(items: EventItem[]) {
-  return items
-    .toSorted((a, b) => {
-      const dateA = a.date ? new Date(a.date).getTime() : 0;
-      const dateB = b.date ? new Date(b.date).getTime() : 0;
-      return dateB - dateA;
-    })
-    .reduce<{ year: number; items: EventItem[] }[]>((groups, event) => {
-      const year = event.date ? parseInt(event.date.slice(0, 4), 10) : 0;
-      const group = groups.find((g) => g.year === year);
-      if (group) {
-        group.items.push(event);
-      } else {
-        groups.push({ year, items: [event] });
-      }
-      return groups;
-    }, []);
+// Newest first. The list is short, so the year is part of the date and the
+// events are not grouped by year.
+function newestFirst(items: EventItem[]) {
+  return items.toSorted((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+}
+
+// "Crew · Hack Club". A plain role ("attended") starts with a capital letter.
+function details(event: EventItem, showBy: boolean) {
+  const what = event.note ?? event.role;
+  return [
+    what && what.charAt(0).toUpperCase() + what.slice(1),
+    showBy ? event.by : undefined,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 export default function Events() {
@@ -155,114 +149,77 @@ export default function Events() {
           __html: safeJsonLd(eventsPageSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Events" />
-        <main className="flex-1">
-          <div className="mx-5 mt-4 mb-4">
-            <p
-              className="mb-6 text-sm text-zinc-600 dark:text-white/70"
-              style={{ fontFamily: "var(--font-balgin)" }}
+      <PageShell
+        title="Events"
+        intro="Conferences and hackathons I've attended, worked, or helped organize."
+      >
+        <div className="grid grid-cols-1 gap-x-12 gap-y-12 lg:grid-cols-2">
+          {sections.map((section, index) => (
+            <section
+              key={section.id}
+              id={section.id}
+              className={
+                index > 0
+                  ? `scroll-mt-8 lg:border-l lg:pl-12 ${rule}`
+                  : "scroll-mt-8"
+              }
             >
-              Jump to{" "}
-              {sections.map((section, index) => (
-                <span key={section.id}>
-                  {index > 0 && " or "}
-                  <a className="lnk" href={`#${section.id}`}>
-                    {section.title.toLowerCase()}
-                  </a>
-                </span>
-              ))}
-              .
-            </p>
-
-            <div className="space-y-12">
-              {sections.map((section) => (
-                <section
-                  key={section.id}
-                  id={section.id}
-                  className="scroll-mt-8"
-                >
-                  <h1
-                    className="mb-4 text-xl font-semibold text-zinc-800 dark:text-white"
-                    style={{ fontFamily: "var(--font-balgin)" }}
+              <h2 className="text-3xl leading-tight tracking-[-0.02em]">
+                {section.title}
+              </h2>
+              <ul className="pt-3">
+                {newestFirst(section.items).map((event) => (
+                  <li
+                    key={`${event.name}-${event.date ?? ""}`}
+                    className={`flex items-center gap-5 border-t py-4 ${rule}`}
                   >
-                    {section.title}
-                  </h1>
-
-                  <p className="mb-6 text-zinc-600 dark:text-white/70">
-                    {section.intro}
-                  </p>
-
-                  <div className="space-y-8">
-                    {groupByYear(section.items).map((yearGroup) => (
-                      <div key={yearGroup.year}>
-                        <h2
-                          className="mb-3 text-lg font-semibold text-zinc-900 dark:text-white"
-                          style={{ fontFamily: "var(--font-balgin)" }}
-                        >
-                          {yearGroup.year}
-                        </h2>
-                        <ul className="space-y-3">
-                          {yearGroup.items.map((event) => (
-                            <li
-                              key={`${yearGroup.year}-${event.name}-${event.date ?? ""}`}
-                              className="border-l-2 border-zinc-300 pl-4 dark:border-zinc-600"
-                            >
-                              <div className="font-medium text-zinc-900 dark:text-white">
-                                {event.name}
-                              </div>
-                              {(event.note || event.role) && (
-                                <div
-                                  className="text-sm text-zinc-600 dark:text-zinc-400"
-                                  style={{ fontFamily: "var(--font-balgin)" }}
-                                >
-                                  {event.note ?? event.role}
-                                </div>
-                              )}
-                              {section.showBy && event.by && (
-                                <div
-                                  className="text-sm text-zinc-600 dark:text-zinc-400"
-                                  style={{ fontFamily: "var(--font-balgin)" }}
-                                >
-                                  {event.by}
-                                </div>
-                              )}
-                              {event.location && (
-                                <div className="text-xs text-zinc-500 dark:text-zinc-500">
-                                  {event.location}
-                                  {event.date && ` • ${event.date}`}
-                                  {event.endDate && ` – ${event.endDate}`}
-                                </div>
-                              )}
-                              {event.url && (
-                                <div
-                                  className="mt-1 text-xs"
-                                  style={{ fontFamily: "var(--font-balgin)" }}
-                                >
-                                  <Link
-                                    href={event.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    prefetch={false}
-                                    className="text-blue-600 hover:underline dark:text-blue-400"
-                                  >
-                                    Website →
-                                  </Link>
-                                </div>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+                    {/* The box stays when an event has no photo, so the
+                        text of every row starts at the same place. */}
+                    <div className="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg bg-zinc-200 sm:w-32 dark:bg-zinc-800">
+                      {event.image && (
+                        <Image
+                          src={event.image}
+                          alt=""
+                          width={640}
+                          height={480}
+                          sizes="128px"
+                          className="size-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1">
+                      <h3 className={sectionTitle}>
+                        {event.url ? (
+                          <a
+                            href={event.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={titleLink}
+                          >
+                            {event.name}
+                          </a>
+                        ) : (
+                          event.name
+                        )}
+                      </h3>
+                      <p className={`text-sm ${muted}`}>
+                        {event.date &&
+                          `${formatDays(event.date, event.endDate)}, ${event.date.slice(0, 4)}`}
+                      </p>
+                      <p className={`col-span-2 ${soft}`}>
+                        {details(event, section.showBy)}
+                      </p>
+                      <p className={`col-span-2 text-sm ${muted}`}>
+                        {event.location}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </PageShell>
     </>
   );
 }

@@ -1,9 +1,10 @@
 // components/FOOTER.tsx
-"use client";
+import CurrentYear from "@/components/CurrentYear";
 import { socialLinks } from "@/lib/defs";
+import { muted, rule } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import LilHeart from "@public/images/lil-heart.png";
 import Image from "next/image";
-import Link from "next/link";
 
 interface FooterProps {
   color?: string;
@@ -11,55 +12,54 @@ interface FooterProps {
 }
 
 export default function FOOTER({ color, addBackground }: FooterProps) {
-  const textColor = addBackground ? "#1d4321" : color || "#4a5565";
-  const currentYear = new Date().getFullYear().toString();
+  // With no colour given, the text takes the muted grey of the page.
+  const textColor = addBackground ? "#1d4321" : color;
 
   return (
-    <footer className="flex w-full justify-center">
+    <footer
+      className={
+        addBackground ? "flex w-full justify-center" : `border-t ${rule}`
+      }
+    >
+      {/* One line, like the dateline under the masthead: who on the left,
+          where else on the right. The page index is on /slashes, which is in
+          the top nav, so the footer does not repeat it. */}
       <div
-        className={
-          addBackground
-            ? "m-4 rounded-[28px] bg-[#e0eb60] px-8 py-3 shadow-md"
-            : "px-5"
-        }
-        style={{ viewTransitionName: "footer" }}
+        className={cn(
+          "flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-3 text-sm",
+          addBackground && "m-4 rounded-[28px] bg-[#e0eb60] px-8 shadow-md",
+          !textColor && muted
+        )}
+        style={{ color: textColor }}
       >
-        {/* One line. The page index is on /slashes, which is in the top nav,
-            so the footer does not repeat it. */}
-        <div
-          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-3 text-xs"
-          style={{ fontFamily: "var(--font-balgin)", color: textColor }}
-        >
-          <p>© {currentYear} Jasper Mayone</p>
-          <p>
-            Made with{" "}
-            <Image
-              src={LilHeart}
-              alt="love"
-              width={14}
-              height={14}
-              className="inline-block align-[-2px]"
-            />{" "}
-            in <i>Boston, Massachusetts</i>
-          </p>
-          <ul className="flex items-center gap-x-3">
-            {socialLinks.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <Link
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  prefetch={false}
-                  className="inline-flex items-center justify-center transition-colors duration-200 hover:!text-[#56ba8e]"
-                  style={{ color: textColor }}
-                >
-                  <Icon size={14} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p>
+          © <CurrentYear buildYear={new Date().getFullYear()} /> Jasper Mayone
+          {" · "}Made with{" "}
+          <Image
+            src={LilHeart}
+            alt="love"
+            width={20}
+            height={20}
+            className="inline-block size-[1.2em] align-[-0.25em]"
+          />{" "}
+          in Boston
+        </p>
+        <ul className="flex flex-wrap gap-x-4">
+          {socialLinks.map(({ href, label }) => (
+            <li key={label}>
+              {/* A plain link: /to/* is a redirect to another site, so
+                  there is nothing to prefetch or transition to. */}
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#4c6b57] dark:hover:text-[#a8d0b8]"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

@@ -392,36 +392,28 @@ export default function RootLayout({
           title="slash pages"
           href="/feed.xml"
         />
-        <link
-          rel="preconnect"
-          href="https://kit.fontawesome.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://ka-f.fontawesome.com"
-          crossOrigin="anonymous"
-        />
 
         <Script
           strategy="afterInteractive"
           src="https://umami.hogwarts.dev/script.js"
           data-website-id="00bdf44f-0b0b-4c26-bc25-730672583d82"
+          // Count the live site only, not localhost or preview deploys.
+          data-domains="jaspermayone.com"
         />
 
         {/* Enhanced favicon setup */}
         <link
           rel="icon"
           type="image/png"
-          href="/favicon-96x96.png?v=2"
+          href="/favicon-96x96.png?v=3"
           sizes="96x96"
         />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-        <link rel="shortcut icon" href="/favicon.ico?v=2" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+        <link rel="shortcut icon" href="/favicon.ico?v=3" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/apple-touch-icon.png?v=2"
+          href="/apple-touch-icon.png?v=3"
         />
 
         {/* IndieAuth - using Indiko for passkey-based authentication */}
@@ -480,13 +472,15 @@ export default function RootLayout({
         <meta name="googlebot" content="index, follow" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="theme-color" content="#56ba8e" />
-        <meta name="msapplication-TileColor" content="#56ba8e" />
+        <meta name="theme-color" content="#4c6b57" />
+        <meta name="msapplication-TileColor" content="#4c6b57" />
         <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
 
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body className={`${cuteNotes.variable} ${balgin.variable} font-sans`}>
+      <body
+        className={`${cuteNotes.variable} ${balgin.variable} font-[family-name:var(--font-balgin),sans-serif]`}
+      >
         <HCard />
         <ThemeProvider
           attribute="class"
@@ -495,10 +489,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ThemeUpdater />
-          <Script
-            src="https://kit.fontawesome.com/96163f3b63.js"
-            crossOrigin="anonymous"
-          />
           <ViewTransitions>{children}</ViewTransitions>
           <SpeedInsights />
         </ThemeProvider>

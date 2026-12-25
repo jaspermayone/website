@@ -14,6 +14,7 @@ import {
   Friend,
   Hackathon,
   HardwareItem,
+  HomeArea,
   HostedService,
   MaintainedProject,
   OpenSourceContribution,
@@ -30,6 +31,35 @@ import {
 // Site-wide constants - single source of truth
 export const siteUrl = "https://jaspermayone.com";
 export const primaryEmail = "me@jaspermayone.com";
+
+// The live location shows these places only as "home", never the town.
+// The first match wins. Coordinates are the middle of each area.
+export const homeAreas: HomeArea[] = [
+  { name: "Boston", region: "MA", lat: 42.36, lng: -71.06, radiusKm: 40 },
+  {
+    name: "Vermont",
+    region: "VT",
+    lat: 44.0,
+    lng: -72.7,
+    // West, south, east, north. The box also covers parts of the neighbors,
+    // so those need their own state name to count as travel.
+    bounds: [-73.44, 42.72, -71.46, 45.02],
+    neighbors: [
+      "NH",
+      "NEW HAMPSHIRE",
+      "NY",
+      "NEW YORK",
+      "MA",
+      "MASSACHUSETTS",
+      "QC",
+      "QUEBEC",
+      "QUÉBEC",
+    ],
+  },
+];
+
+// The GitHub profile location while at home. Travel replaces it with the city.
+export const homeGitHubLocation = "Boston, USA / Vermont, USA";
 
 const birthDate = new Date("2006-08-05T00:00:00Z");
 
@@ -66,10 +96,8 @@ export function pageHref(slug: string): string {
   "ssh",
   "pfp",
   "panera",
-  "uses",
   "podroll",
   "green",
-  "colophon",
 */
 export const pages: PageItem[] = [
   // The top nav shows the pages with showInNav, in "order". The /slashes page
@@ -91,14 +119,14 @@ export const pages: PageItem[] = [
     group: "identity",
   },
   {
-    text: "Slashes",
+    // The page is /slashes. The nav says what it is: the list of all pages.
+    text: "All pages",
     slug: "slashes",
     showInNav: true,
     order: 6,
     group: "pages",
   },
   { text: "CV", slug: "cv", showInNav: false, order: 99, group: "work" },
-  { text: "Uses", slug: "uses", showInNav: false, order: 99, group: "pages" },
   {
     text: "Concerts",
     slug: "concerts",
@@ -152,13 +180,6 @@ export const pages: PageItem[] = [
   {
     text: "Friends",
     slug: "friends",
-    showInNav: false,
-    order: 99,
-    group: "pages",
-  },
-  {
-    text: "Colophon",
-    slug: "colophon",
     showInNav: false,
     order: 99,
     group: "pages",
@@ -540,6 +561,71 @@ export const domains: Domain[] = [
  */
 export const projects: ProjectItem[] = [
   {
+    title: "Phial",
+    description:
+      "A memory server for coding agents. One record per memory, served over MCP.",
+    github: "jaspermayone/phial",
+    tags: ["Go", "MCP"],
+    date: "2026",
+    order: 1,
+  },
+  {
+    title: "phish.directory",
+    description:
+      "A community-driven anti-phishing tool that helps catch, prevent and catalog phishing links. I'm the lead maintainer.",
+    link: "https://phish.directory",
+    github: "phishdirectory/core",
+    tags: ["Ruby", "Ruby on Rails"],
+    date: "2026",
+    order: 2,
+  },
+  {
+    title: "Weave",
+    description: "The central identity provider for Patchwork Labs.",
+    link: "https://weave.patchworklabs.org",
+    github: "patchworklabsorg/weave",
+    tags: ["Ruby", "Ruby on Rails"],
+    date: "2026",
+    order: 3,
+  },
+  {
+    title: "Find the Link",
+    description:
+      'An agent skill that finds the link behind a "comment LINK and I\'ll DM you" post, without the comment.',
+    github: "jaspermayone/find-the-link",
+    tags: ["Agent skill"],
+    date: "2026",
+    order: 4,
+  },
+  {
+    title: "Construction Tape",
+    description:
+      "Browser extension that marks each environment and account with hazard-tape page borders, a banner and a tab favicon.",
+    github: "jaspermayone/construction-tape",
+    tags: ["Browser extension"],
+    date: "2026",
+    order: 5,
+  },
+  {
+    title: "Asset Scanner",
+    description:
+      "Use your phone as a barcode scanner for your laptop. Two-field asset inventory, no dependencies, no app.",
+    github: "jaspermayone/asset-scanner",
+    tags: ["HTML"],
+    date: "2026",
+    order: 6,
+  },
+  {
+    title: "LeopardPlan",
+    description:
+      "Course schedule planner for Wentworth, built on the public WIT Coding Club catalog API.",
+    link: "https://pathfinders-eight.vercel.app",
+    github: "jaspermayone/pathfinders-leopardplan",
+    tags: ["TypeScript"],
+    date: "2026",
+    order: 7,
+  },
+  {
     title: "Personal Website",
     description: "My personal website showcasing my projects and skills.",
     link: "https://jaspermayone.com",
@@ -547,7 +633,33 @@ export const projects: ProjectItem[] = [
     tags: ["Next.js", "TypeScript", "Tailwind"],
     date: "2025",
     image: "/images/projects/website.webp",
-    order: 1,
+    order: 8,
+  },
+  {
+    title: "Strings",
+    description:
+      "Simple strings server for the Wentworth Coding Club and personal use.",
+    github: "jaspermayone/strings",
+    tags: ["TypeScript"],
+    date: "2026",
+    order: 9,
+  },
+  {
+    title: "ZipMerge",
+    description:
+      "Simple app to help make it through COMP1050 with a professor who won't use version control.",
+    github: "jaspermayone/ZipMerge",
+    tags: ["Swift"],
+    date: "2026",
+    order: 10,
+  },
+  {
+    title: "Boxcar",
+    description: "My opinionated Ruby on Rails template.",
+    github: "jaspermayone/boxcar",
+    tags: ["Ruby", "Ruby on Rails"],
+    date: "2025",
+    order: 11,
   },
   {
     title: "Slack Profile CLI",
@@ -557,7 +669,7 @@ export const projects: ProjectItem[] = [
     github: "jaspermayone/slack-profile-cli",
     tags: ["Node.js", "Ruby", "CLI", "Slack API"],
     date: "2025",
-    order: 2,
+    order: 12,
   },
   {
     title: "LaTex Generated CV/Resume",
@@ -567,7 +679,43 @@ export const projects: ProjectItem[] = [
     tags: ["LaTex", "Github Actions"],
     date: "2025",
     image: "https://jasper.cv/jaspermayone-cv.jpeg",
-    order: 3,
+    order: 13,
+  },
+  {
+    title: "Calendar Backend",
+    description:
+      "Backend service that fetches Wentworth University courses and helps students add them to Google Calendar.",
+    github: "WITCodingClub/calendar-backend",
+    tags: ["Ruby", "Ruby on Rails"],
+    date: "2025",
+    order: 14,
+  },
+  {
+    title: "Obsidian AI Tagger",
+    description:
+      "An Obsidian plugin that uses AI to automatically tag your notes based on their content.",
+    github: "jaspermayone/obsidian-ai-tagger",
+    tags: ["TypeScript", "Obsidian", "AI"],
+    date: "2025",
+    order: 15,
+  },
+  {
+    title: "Receipt Printer Business Card",
+    description:
+      "A creative business card that prints on thermal receipt paper.",
+    github: "jaspermayone/receipt-printer-biz-card",
+    tags: ["HTML"],
+    date: "2025",
+    order: 16,
+  },
+  {
+    title: "MLH Discord Integration",
+    description:
+      "Discord bot that integrates with MyMLH identity platform for tighter linking of roles and user experience enhancement.",
+    tags: ["Discord", "Ruby", "Ruby on Rails"],
+    date: "2025",
+    image: "/images/projects/mlh-discord.webp",
+    order: 17,
   },
   {
     title: "WIP - Metro",
@@ -578,76 +726,14 @@ export const projects: ProjectItem[] = [
     tags: ["Next.js", "TypeScript", "Tailwind"],
     date: "2024",
     image: "/images/projects/metro.webp",
-    order: 4,
-  },
-  {
-    title: "Receipt Printer Business Card",
-    description:
-      "A creative business card that prints on thermal receipt paper.",
-    github: "jaspermayone/receipt-printer-biz-card",
-    tags: ["HTML"],
-    date: "2025",
-    order: 5,
-  },
-  {
-    title: "Obsidian AI Tagger",
-    description:
-      "An Obsidian plugin that uses AI to automatically tag your notes based on their content.",
-    github: "jaspermayone/obsidian-ai-tagger",
-    tags: ["TypeScript", "Obsidian", "AI"],
-    date: "2025",
-    order: 6,
-  },
-  {
-    title: "Calendar Backend",
-    description:
-      "Backend service that fetches Wentworth University courses and helps students add them to Google Calendar.",
-    github: "WITCodingClub/calendar-backend",
-    tags: ["Ruby", "Ruby on Rails"],
-    date: "2025",
-    order: 7,
-  },
-  {
-    title: "MLH Discord Integration",
-    description:
-      "Discord bot that integrates with MyMLH identity platform for tighter linking of roles and user experience enhancement.",
-    tags: ["Discord", "Ruby", "Ruby on Rails"],
-    date: "2025",
-    image: "/images/projects/mlh-discord.webp",
-    order: 8,
+    order: 18,
   },
   {
     title: "Hack Club - Arcadius",
     description:
       "A freindly dino (slack bot) that managed the onboarding flow for Hack Club's 2024 summer event Arcade. (https://arcade.hackclub.com)",
     github: "hackclub/arcadius",
-    order: 9,
-  },
-  {
-    title: "Strings",
-    description:
-      "Simple strings server for the Wentworth Coding Club and personal use.",
-    github: "jaspermayone/strings",
-    tags: ["TypeScript"],
-    date: "2026",
-    order: 10,
-  },
-  {
-    title: "ZipMerge",
-    description:
-      "Simple app to help make it through COMP1050 with a professor who won't use version control.",
-    github: "jaspermayone/ZipMerge",
-    tags: ["Swift"],
-    date: "2026",
-    order: 11,
-  },
-  {
-    title: "Boxcar",
-    description: "My opinionated Ruby on Rails template.",
-    github: "jaspermayone/boxcar",
-    tags: ["Ruby", "Ruby on Rails"],
-    date: "2025",
-    order: 12,
+    order: 19,
   },
 ];
 
@@ -660,6 +746,7 @@ export const concertsByYear: YearGroup[] = [
         openers: ["Couch"],
         venue: "Shelburne Museum, Shelburne, VT",
         date: "2026-08-11",
+        image: "/images/concerts/lake-street-dive-2026.webp",
       },
       {
         headliner: "The Neighbourhood",
@@ -668,6 +755,7 @@ export const concertsByYear: YearGroup[] = [
         tour: "The World Tour",
         venue: "TD Garden, Boston, MA",
         date: "2026-04-08",
+        image: "/images/concerts/the-neighbourhood-2026.webp",
       },
     ],
   },
@@ -683,6 +771,7 @@ export const concertsByYear: YearGroup[] = [
         openers: ["Sammy Rae & the Friends"],
         venue: "Thompson Point, Portland, ME",
         date: "2025-08-17",
+        image: "/images/concerts/lake-street-dive-2025.webp",
         favorite: true,
       },
       {
@@ -693,6 +782,7 @@ export const concertsByYear: YearGroup[] = [
         openers: ["Madilyn Mei", "Cavetown", "Valley"],
         venue: "Xfinity Center, Mansfield, MA",
         date: "2025-08-09",
+        image: "/images/concerts/ajr-2025.webp",
       },
     ],
   },
@@ -705,7 +795,8 @@ export const concertsByYear: YearGroup[] = [
           "https://www.setlist.fm/setlist/sammy-rae-and-the-friends/2024/flynn-center-for-the-performing-arts-burlington-vt-73534a95.html",
         tour: "Something for Everybody Tour",
         venue: "Flynn Theater for the Performing Arts, Burlington, VT",
-        date: "2024-11-1",
+        date: "2024-11-01",
+        image: "/images/concerts/sammy-rae-2024.webp",
         favorite: false,
       },
       {
@@ -715,6 +806,7 @@ export const concertsByYear: YearGroup[] = [
         setlist:
           "https://www.setlist.fm/setlist/lake-street-dive/2024/the-green-at-shelburne-museum-shelburne-vt-6353c6cb.html",
         date: "2024-09-19",
+        image: "/images/concerts/lake-street-dive-2024.webp",
       },
       {
         headliner: "AJR",
@@ -724,6 +816,7 @@ export const concertsByYear: YearGroup[] = [
         openers: ["mxmtoon", "almost monday"],
         venue: "TD Garden, Boston, MA",
         date: "2024-08-03",
+        image: "/images/concerts/ajr-2024.webp",
         favorite: true,
       },
     ],
@@ -738,6 +831,7 @@ export const concertsByYear: YearGroup[] = [
         tour: "Camp Tour",
         venue: "Higher Ground, Burlington, VT",
         date: "2023-09-18",
+        image: "/images/concerts/sammy-rae-2023.webp",
         favorite: false,
       },
     ],
@@ -750,6 +844,7 @@ export const conferences: Conference[] = [
     organizer: "Foxglove",
     location: "Fort Mason Center, San Francisco, CA",
     date: "2026-08-18",
+    image: "/images/events/actuate-26.webp",
     endDate: "2026-08-19",
     role: "attended",
     url: "https://foxglove.dev/actuate",
@@ -759,18 +854,10 @@ export const conferences: Conference[] = [
     organizer: "See Change Sessions",
     location: "Burlington, VT",
     date: "2024-09-17",
+    image: "/images/events/see-change-sessions-2024.webp",
     endDate: "2024-09-19",
     role: "worked",
     note: "Crew",
-    url: "https://www.seechangesessions.com",
-  },
-  {
-    name: "See Change Sessions Pop-Up",
-    organizer: "See Change Sessions",
-    location: "Hula, Burlington, VT",
-    date: "2024-02-20",
-    endDate: "2024-02-22",
-    role: "worked",
     url: "https://www.seechangesessions.com",
   },
   {
@@ -778,6 +865,7 @@ export const conferences: Conference[] = [
     organizer: "See Change Sessions",
     location: "Burlington, VT",
     date: "2023-09-12",
+    image: "/images/events/see-change-sessions-2023.webp",
     endDate: "2023-09-14",
     role: "worked",
     note: "Event Registration Coordinator & Bookshop Manager",
@@ -800,6 +888,7 @@ export const hackathons: Hackathon[] = [
     host: "University of Pittsburgh",
     location: "Pittsburgh, PA",
     date: "2025-09-20",
+    image: "/images/events/steelhacks-xii.webp",
     endDate: "2025-09-21",
     role: "worked",
     note: "MLH Coach",
@@ -810,6 +899,7 @@ export const hackathons: Hackathon[] = [
     host: "Hack Club",
     location: "Shopify, Toronto, ON",
     date: "2024-05-17",
+    image: "/images/events/apocalypse.webp",
     endDate: "2024-05-19",
     role: "attended",
     note: "Attendee & Hack Club staff",
@@ -820,6 +910,7 @@ export const hackathons: Hackathon[] = [
     host: "Hack Club",
     location: "San Francisco, CA",
     date: "2024-02-09",
+    image: "/images/events/the-summit.webp",
     endDate: "2024-02-11",
     role: "organized",
     note: "Logistics Lead",
@@ -830,6 +921,7 @@ export const hackathons: Hackathon[] = [
     host: "Hack Club",
     location: "Karma Bird House, Burlington, VT",
     date: "2023-10-28",
+    image: "/images/events/harvest.webp",
     role: "attended",
     note: "My first hackathon!",
     url: "https://harvest.hackclub.com",
@@ -979,30 +1071,35 @@ export const friends: Friend[] = [
 export const podcasts: Podcast[] = [
   {
     name: "Mac Power Users",
+    image: "/images/podcasts/mac-power-users.webp",
     description:
       "Learn about getting the most from your Apple technology with focused topics and workflow guests.",
     url: "https://www.relay.fm/mpu",
   },
   {
     name: "Hard Fork",
+    image: "/images/podcasts/hard-fork.webp",
     description:
       "Each week, journalists Kevin Roose and Casey Newton explore the rapidly changing world of tech.",
     url: "https://www.nytimes.com/column/hard-fork",
   },
   {
     name: "Startups For the Rest of Us",
+    image: "/images/podcasts/startups-for-the-rest-of-us.webp",
     description:
       "Following founders as they start, acquire, and grow SaaS companies through success and failure.",
     url: "https://www.startupsfortherestofus.com/",
   },
   {
     name: "Accidental Tech Podcast",
+    image: "/images/podcasts/accidental-tech-podcast.webp",
     description:
       "Three nerds discussing tech, Apple, programming, and loosely related matters.",
     url: "https://atp.fm/",
   },
   {
     name: "Automators",
+    image: "/images/podcasts/automators.webp",
     url: "https://www.relay.fm/automators",
     description:
       "Automation makes your life easier and everyone can do it. Hosted by David Sparks and Rosemary Orchard.",
@@ -1244,6 +1341,14 @@ export const hostedServices: HostedService[] = [
 // a page at src/app/blog/<slug>/page.tsx and an entry in src/lib/blog-content.ts.
 export const posts: BlogPost[] = [
   {
+    slug: "git-patches",
+    title: "My first patches in Git",
+    description:
+      "Six versions, three patches, and none of them do what I set out to do. What sending patches to the Git mailing list is like.",
+    date: "2026-12-25",
+    tags: ["git", "open source"],
+  },
+  {
     slug: "find-the-link",
     title: "I got tired of commenting LINK",
     description:
@@ -1284,11 +1389,6 @@ export const slashPages: SlashPage[] = [
     description: "Short posts about things I build",
   },
   {
-    slug: "uses",
-    name: "Uses",
-    description: "Software, tools, and hardware I use daily",
-  },
-  {
     slug: "elsewhere",
     name: "Elsewhere",
     description: "Find me on other platforms",
@@ -1326,14 +1426,9 @@ export const slashPages: SlashPage[] = [
     description: "How I try to live sustainably",
   },
   {
-    slug: "colophon",
-    name: "Colophon",
-    description: "The tech stack and tools behind this site",
-  },
-  {
     slug: "contact",
     name: "Contact",
-    description: "Ways to reach me, and my profile photos",
+    description: "Ways to reach me",
   },
   {
     slug: "verify",

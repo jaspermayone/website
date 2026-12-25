@@ -9,8 +9,11 @@ import {
   HostedService,
 } from "@/lib/types";
 import ExternalLink from "@/components/ExternalLink";
-import { SiGithub } from "react-icons/si";
-import { ArrowUpRight } from "lucide-react";
+import { link, muted, rule, sectionTitle, titleLink } from "@/lib/styles";
+
+// The heading on the left, the items on the right.
+const section =
+  "grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-[12rem_minmax(0,1fr)]";
 
 interface OpenSourceContentProps {
   projects: MaintainedProject[];
@@ -50,27 +53,16 @@ export function OpenSourceContent({
   }, [projects, stats]);
 
   return (
-    <div className="mx-5 mt-4 mb-8">
-      {/* Page intro */}
-      <div className="mb-8">
-        <p className="text-zinc-600 dark:text-white/70">
-          I believe in open source software. Here are the projects I maintain,
-          my contributions to others, and the services I host.
-        </p>
-      </div>
-
+    <div className="flex flex-col gap-8">
       {/* Section 1: Maintained Projects */}
-      <section className="mb-12">
-        <h2
-          className="mb-4 text-xl font-semibold text-zinc-900 dark:text-white"
-          style={{ fontFamily: "var(--font-balgin)" }}
-        >
-          Maintained Projects
-        </h2>
-        <p className="mb-4 text-sm text-zinc-600 dark:text-white/70">
-          Projects I actively maintain and develop.
-        </p>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <section className={section}>
+        <div className="flex flex-col gap-1">
+          <h2 className={sectionTitle}>Maintained Projects</h2>
+          <p className={`text-sm ${muted}`}>
+            Projects I actively maintain and develop.
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
           {sortedProjects.map((project) => (
             <OpenSourceCard
               key={project.repo}
@@ -82,117 +74,84 @@ export function OpenSourceContent({
               featured={project.featured}
             />
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Section 2: Contributions */}
       {contributions.length > 0 && (
-        <section className="mb-12">
-          <h2
-            className="mb-4 text-xl font-semibold text-zinc-900 dark:text-white"
-            style={{ fontFamily: "var(--font-balgin)" }}
-          >
-            Contributions to Other Projects
-          </h2>
-          <p className="mb-4 text-sm text-zinc-600 dark:text-white/70">
-            Open source projects I&apos;ve contributed to.
-          </p>
-          <div className="space-y-3">
-            {contributions.map((contribution) => (
-              <ExternalLink
-                key={contribution.repo}
-                href={`https://github.com/${contribution.repo}`}
-                className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-zinc-600 dark:hover:bg-zinc-700"
-              >
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-medium text-zinc-900 dark:text-white">
-                      {contribution.project}
-                    </span>
-                    <span
-                      className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300"
-                      style={{ fontFamily: "var(--font-balgin)" }}
-                    >
-                      {contribution.contributionType}
-                    </span>
-                  </div>
-                  {contribution.description && (
-                    <p className="mt-1 text-sm text-zinc-600 dark:text-white/70">
-                      {contribution.description}
-                    </p>
-                  )}
-                </div>
-                <SiGithub className="size-4 text-zinc-400" />
-              </ExternalLink>
-            ))}
+        <section className={`${section} border-t pt-5 ${rule}`}>
+          <div className="flex flex-col gap-1">
+            <h2 className={sectionTitle}>Contributions to Other Projects</h2>
+            <p className={`text-sm ${muted}`}>
+              Open source projects I&apos;ve contributed to.
+            </p>
           </div>
+          <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+            {contributions.map((contribution) => (
+              <li
+                key={contribution.repo}
+                className={`flex flex-col gap-0.5 border-b py-3 ${rule}`}
+              >
+                <span className={`text-sm ${muted}`}>
+                  {contribution.contributionType}
+                </span>
+                <ExternalLink
+                  href={`https://github.com/${contribution.repo}`}
+                  className={`text-xl leading-snug ${titleLink}`}
+                >
+                  {contribution.project}
+                </ExternalLink>
+                {contribution.description && (
+                  <p className={`text-sm ${muted}`}>
+                    {contribution.description}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
       {/* Section 3: Hosted Services */}
       {services.length > 0 && (
-        <section>
-          <h2
-            className="mb-4 text-xl font-semibold text-zinc-900 dark:text-white"
-            style={{ fontFamily: "var(--font-balgin)" }}
-          >
-            Hosted Services
-          </h2>
-          <p className="mb-4 text-sm text-zinc-600 dark:text-white/70">
-            Live services and applications I host and maintain.
-          </p>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {services.map((service) => (
-              <div
-                key={service.name}
-                className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-800"
-              >
-                <div className="mb-2 flex items-start justify-between">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-semibold text-zinc-900 dark:text-white">
-                      {service.name}
-                    </h3>
-                    {service.status === "alpha" && (
-                      <span className="rounded-full bg-purple-100 px-2 py-0.5 text-xs text-purple-800 dark:bg-purple-900/30 dark:text-purple-300">
-                        Alpha
-                      </span>
-                    )}
-                    {service.status === "beta" && (
-                      <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
-                        Beta
-                      </span>
-                    )}
-                    {service.status === "deprecated" && (
-                      <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-800 dark:bg-red-900/30 dark:text-red-300">
-                        Deprecated
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex gap-2">
-                    <ExternalLink
-                      href={service.url}
-                      className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-                      aria-label="Visit service"
-                    >
-                      <ArrowUpRight className="size-4" />
-                    </ExternalLink>
-                    {service.repo && (
-                      <ExternalLink
-                        href={`https://github.com/${service.repo}`}
-                        className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
-                        aria-label="View source"
-                      >
-                        <SiGithub className="size-4" />
-                      </ExternalLink>
-                    )}
-                  </div>
-                </div>
-                <p className="text-sm text-zinc-600 dark:text-white/70">
-                  {service.description}
-                </p>
-              </div>
-            ))}
+        <section className={`${section} border-t pt-5 ${rule}`}>
+          <div className="flex flex-col gap-1">
+            <h2 className={sectionTitle}>Hosted Services</h2>
+            <p className={`text-sm ${muted}`}>
+              Live services and applications I host and maintain.
+            </p>
           </div>
+          <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+            {services.map((service) => (
+              <li
+                key={service.name}
+                className={`flex flex-col gap-0.5 border-b py-3 ${rule}`}
+              >
+                <h3 className="text-xl leading-snug">
+                  <ExternalLink href={service.url} className={titleLink}>
+                    {service.name}
+                  </ExternalLink>
+                  {service.status && service.status !== "active" && (
+                    <span className={`text-sm ${muted}`}>
+                      {" · "}
+                      {service.status}
+                    </span>
+                  )}
+                </h3>
+                <p className={`text-sm ${muted}`}>{service.description}</p>
+                {service.repo && (
+                  <p className="text-sm">
+                    <ExternalLink
+                      href={`https://github.com/${service.repo}`}
+                      className={link}
+                    >
+                      Source
+                    </ExternalLink>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </div>

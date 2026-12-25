@@ -1,10 +1,11 @@
-import FOOTER from "@/components/FOOTER";
-import MENU from "@/components/MENU";
+import PageShell from "@/components/PageShell";
 import { concertsByYear } from "@/lib/defs";
 import { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
+import { formatDays } from "@/lib/lately";
+import { link, muted, rule, sectionTitle, soft } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Concerts",
@@ -104,18 +105,10 @@ const concertsPageSchema = {
 };
 
 export default function Concerts() {
-  // Sort years in descending order and concerts within each year by date (newest first)
-  const sortedConcerts = concertsByYear
-    .map((yearGroup) => ({
-      ...yearGroup,
-      concerts: yearGroup.concerts.toSorted((a, b) => {
-        // Sort by date in descending order (newest first)
-        const dateA = a.date ? new Date(a.date).getTime() : 0;
-        const dateB = b.date ? new Date(b.date).getTime() : 0;
-        return dateB - dateA;
-      }),
-    }))
-    .sort((a, b) => b.year - a.year); // Sort years in descending order
+  // One list, newest first. The year is part of the date.
+  const concerts = allConcerts.toSorted((a, b) =>
+    (b.date ?? "").localeCompare(a.date ?? "")
+  );
 
   return (
     <>
@@ -126,92 +119,66 @@ export default function Concerts() {
           __html: safeJsonLd(concertsPageSchema),
         }}
       />
-      <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Concerts" />
-        <main className="flex-1">
-          <div className="mx-5 mt-4 mb-4">
-            <h1
-              className="mb-4 text-xl font-semibold text-zinc-800 dark:text-white"
-              style={{ fontFamily: "var(--font-balgin)" }}
+      <PageShell
+        title="Concerts"
+        intro={
+          <>
+            A running list of live shows and concerts I&apos;ve been to over the
+            years.
+          </>
+        }
+      >
+        <ul className="grid grid-cols-1 gap-x-12 lg:grid-cols-2">
+          {concerts.map((concert) => (
+            <li
+              key={`${concert.headliner}-${concert.date ?? ""}`}
+              className={`flex items-center gap-5 border-b py-4 ${rule}`}
             >
-              Concerts I&apos;ve Attended
-            </h1>
-
-            <p className="mb-6 text-zinc-600 dark:text-white/70">
-              A running list of live shows and concerts I&apos;ve been to over
-              the years.
-            </p>
-
-            <div className="space-y-8">
-              {sortedConcerts.map((yearGroup) => (
-                <div key={yearGroup.year}>
-                  <h2
-                    className="mb-3 text-lg font-semibold text-zinc-900 dark:text-white"
-                    style={{ fontFamily: "var(--font-balgin)" }}
-                  >
-                    {yearGroup.year}
-                  </h2>
-                  <ul className="space-y-3">
-                    {yearGroup.concerts.map((concert) => (
-                      <li
-                        key={`${yearGroup.year}-${concert.headliner}-${concert.date ?? ""}`}
-                        className="border-l-2 border-zinc-300 pl-4 dark:border-zinc-600"
-                      >
-                        <div className="flex items-start gap-2">
-                          <div className="flex-1">
-                            <div className="font-medium text-zinc-900 dark:text-white">
-                              {concert.headliner}
-                            </div>
-                            {concert.openers && concert.openers.length > 0 && (
-                              <div
-                                className="text-sm text-zinc-600 dark:text-zinc-400"
-                                style={{ fontFamily: "var(--font-balgin)" }}
-                              >
-                                with {concert.openers.join(", ")}
-                              </div>
-                            )}
-                            {concert.tour && (
-                              <div
-                                className="text-sm text-zinc-600 dark:text-zinc-400"
-                                style={{ fontFamily: "var(--font-balgin)" }}
-                              >
-                                {concert.tour}
-                              </div>
-                            )}
-                            {concert.venue && (
-                              <div className="text-xs text-zinc-500 dark:text-zinc-500">
-                                {concert.venue}
-                                {concert.date && ` • ${concert.date}`}
-                              </div>
-                            )}
-                            {concert.setlist && (
-                              <div
-                                className="mt-1 text-xs"
-                                style={{ fontFamily: "var(--font-balgin)" }}
-                              >
-                                <Link
-                                  href={concert.setlist}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  prefetch={false}
-                                  className="text-blue-600 hover:underline dark:text-blue-400"
-                                >
-                                  View Setlist →
-                                </Link>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </main>
-        <FOOTER />
-      </div>
+              {/* The box stays when a concert has no photo, so the text of
+                  every row starts at the same place. */}
+              <div className="aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-lg bg-zinc-200 sm:w-40 dark:bg-zinc-800">
+                {concert.image && (
+                  <Image
+                    src={concert.image}
+                    alt=""
+                    width={640}
+                    height={480}
+                    sizes="160px"
+                    className="size-full object-cover"
+                  />
+                )}
+              </div>
+              <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1">
+                <h2 className={sectionTitle}>{concert.headliner}</h2>
+                <p className={`text-sm ${muted}`}>
+                  {concert.date &&
+                    `${formatDays(concert.date)}, ${concert.date.slice(0, 4)}`}
+                </p>
+                {concert.openers && concert.openers.length > 0 && (
+                  <p className={`col-span-2 ${soft}`}>
+                    with {concert.openers.join(", ")}
+                  </p>
+                )}
+                <p className={`col-span-2 text-sm ${muted}`}>
+                  {[concert.tour, concert.venue].filter(Boolean).join(" · ")}
+                </p>
+                {concert.setlist && (
+                  <p className="col-span-2 text-sm">
+                    <a
+                      href={concert.setlist}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={link}
+                    >
+                      Setlist
+                    </a>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </PageShell>
     </>
   );
 }

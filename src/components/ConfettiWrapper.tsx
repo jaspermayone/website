@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { CONFETTI_IMAGES } from "@/lib/confetti";
 import { useEffect, useReducer, useRef, useSyncExternalStore } from "react";
 
 const ImageConfetti = ({ imagePath, duration = 3000 }) => {
@@ -221,59 +222,12 @@ function getDarkModeServerSnapshot() {
   return false;
 }
 
-enum confettiTrigger {
-  wit = "wit",
-  socraticaW25 = "socraticaW25",
-  pwl = "pwl",
-  pd = "pd",
-  mlh = "mlh",
-}
-
-const CONFETTI_IMAGES = [
-  {
-    trigger: confettiTrigger.wit,
-    imagePath: "/images/confetti/wit.webp",
-    invertedImagePath: "/images/confetti/wit.webp",
-    urlParam: "wit",
-    trackingEvent: "WIT_Confetti",
-  },
-  {
-    trigger: confettiTrigger.socraticaW25,
-    imagePath: "/images/confetti/ss.webp",
-    invertedImagePath: "/images/confetti/ss-inverted.webp",
-    urlParam: "socraticaW25",
-    trackingEvent: "SocraticaSymposiumW25_Confetti",
-  },
-  {
-    trigger: confettiTrigger.pwl,
-    imagePath: "/images/confetti/pwl.webp",
-    invertedImagePath: "/images/confetti/pwl.webp",
-    urlParam: "pwl",
-    trackingEvent: "PWL_Confetti",
-  },
-  {
-    trigger: confettiTrigger.pd,
-    imagePath: "/images/confetti/pd.webp",
-    invertedImagePath: "/images/confetti/pd.webp",
-    urlParam: "pd",
-    trackingEvent: "PD_Confetti",
-  },
-  {
-    trigger: confettiTrigger.mlh,
-    imagePath: "/images/confetti/mlh.webp",
-    invertedImagePath: "/images/confetti/mlh.webp",
-    urlParam: "mlh",
-    trackingEvent: "MLH_Confetti",
-  },
-];
-
 type ConfettiState = {
   show: boolean;
   activeImage: (typeof CONFETTI_IMAGES)[0] | null;
 };
 type ConfettiAction =
-  | { type: "show"; image: (typeof CONFETTI_IMAGES)[0] }
-  | { type: "hide" };
+  { type: "show"; image: (typeof CONFETTI_IMAGES)[0] } | { type: "hide" };
 
 function confettiReducer(
   _: ConfettiState,

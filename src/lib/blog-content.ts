@@ -1,5 +1,6 @@
 import FindTheLinkContent from "@/app/blog/find-the-link/content";
 import PhialContent from "@/app/blog/phial/content";
+import GitPatchesContent from "@/app/blog/git-patches/content";
 import { PostContentProps } from "@/lib/types";
 import { ComponentType } from "react";
 
@@ -7,5 +8,6 @@ import { ComponentType } from "react";
 // put the full text of each post in the feed.
 export const postContent: Record<string, ComponentType<PostContentProps>> = {
   "find-the-link": FindTheLinkContent,
-  phial: PhialContent,
+  "git-patches": GitPatchesContent,
+   "phial": PhialContent,
 };
