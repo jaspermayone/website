@@ -1,3 +1,4 @@
+import Image from "next/image";
 import PageShell from "@/components/PageShell";
 import { muted, rule, titleLink } from "@/lib/styles";
 import { podcasts } from "@/lib/defs";
@@ -82,19 +83,30 @@ export default function Podroll() {
         }}
       />
       <PageShell title="Podcasts">
-        <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
           {podcasts.map((podcast) => (
             <li key={podcast.url} className={`border-b ${rule}`}>
               <ExternalLink
                 href={podcast.url}
-                className="group flex flex-col gap-0.5 py-3"
+                className="group flex items-center gap-5 py-4"
               >
-                <h2
-                  className={`text-xl leading-snug ${titleLink} group-hover:text-[#34493c] dark:group-hover:text-[#c9e4d5]`}
-                >
-                  {podcast.name}
-                </h2>
-                <p className={`text-sm ${muted}`}>{podcast.description}</p>
+                {podcast.image && (
+                  <Image
+                    src={podcast.image}
+                    alt=""
+                    width={112}
+                    height={112}
+                    className="size-24 shrink-0 rounded-lg sm:size-28"
+                  />
+                )}
+                <span className="flex min-w-0 flex-col gap-1">
+                  <h2
+                    className={`text-xl leading-snug ${titleLink} group-hover:text-[#34493c] dark:group-hover:text-[#c9e4d5]`}
+                  >
+                    {podcast.name}
+                  </h2>
+                  <p className={`text-sm ${muted}`}>{podcast.description}</p>
+                </span>
               </ExternalLink>
             </li>
           ))}

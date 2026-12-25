@@ -1035,30 +1035,35 @@ export const friends: Friend[] = [
 export const podcasts: Podcast[] = [
   {
     name: "Mac Power Users",
+    image: "/images/podcasts/mac-power-users.webp",
     description:
       "Learn about getting the most from your Apple technology with focused topics and workflow guests.",
     url: "https://www.relay.fm/mpu",
   },
   {
     name: "Hard Fork",
+    image: "/images/podcasts/hard-fork.webp",
     description:
       "Each week, journalists Kevin Roose and Casey Newton explore the rapidly changing world of tech.",
     url: "https://www.nytimes.com/column/hard-fork",
   },
   {
     name: "Startups For the Rest of Us",
+    image: "/images/podcasts/startups-for-the-rest-of-us.webp",
     description:
       "Following founders as they start, acquire, and grow SaaS companies through success and failure.",
     url: "https://www.startupsfortherestofus.com/",
   },
   {
     name: "Accidental Tech Podcast",
+    image: "/images/podcasts/accidental-tech-podcast.webp",
     description:
       "Three nerds discussing tech, Apple, programming, and loosely related matters.",
     url: "https://atp.fm/",
   },
   {
     name: "Automators",
+    image: "/images/podcasts/automators.webp",
     url: "https://www.relay.fm/automators",
     description:
       "Automation makes your life easier and everyone can do it. Hosted by David Sparks and Rosemary Orchard.",

@@ -102,6 +102,7 @@ export interface Appearance {
 
 export interface Podcast {
   name: string;
+  image?: string; // square cover art in /public/images/podcasts
   description: string;
   url: string;
 }
