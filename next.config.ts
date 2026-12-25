@@ -255,6 +255,12 @@ const nextConfig = {
         permanent: false,
       },
       {
+        // The colophon page was removed in v6.
+        source: "/colophon",
+        destination: "/",
+        permanent: false,
+      },
+      {
         source: "/keys",
         destination: "/verify#keys",
         permanent: false,

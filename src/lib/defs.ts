@@ -69,7 +69,6 @@ export function pageHref(slug: string): string {
   "uses",
   "podroll",
   "green",
-  "colophon",
 */
 export const pages: PageItem[] = [
   // The top nav shows the pages with showInNav, in "order". The /slashes page
@@ -153,13 +152,6 @@ export const pages: PageItem[] = [
   {
     text: "Friends",
     slug: "friends",
-    showInNav: false,
-    order: 99,
-    group: "pages",
-  },
-  {
-    text: "Colophon",
-    slug: "colophon",
     showInNav: false,
     order: 99,
     group: "pages",
@@ -1381,11 +1373,6 @@ export const slashPages: SlashPage[] = [
     slug: "green",
     name: "Green",
     description: "How I try to live sustainably",
-  },
-  {
-    slug: "colophon",
-    name: "Colophon",
-    description: "The tech stack and tools behind this site",
   },
   {
     slug: "contact",
