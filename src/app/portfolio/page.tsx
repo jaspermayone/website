@@ -2,7 +2,6 @@ import PageShell from "@/components/PageShell";
 import { link, muted, rule, soft } from "@/lib/styles";
 import { projects } from "@/lib/defs";
 import { Metadata } from "next";
-import Image from "next/image";
 import ExternalLink from "@/components/ExternalLink";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
@@ -117,7 +116,7 @@ export default function Portfolio() {
         intro="A collection of projects I've worked on, ranging from web applications to creative tools and experiments."
       >
         <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
-          {sortedProjects.map((project, index) => (
+          {sortedProjects.map((project) => (
             <li
               key={project.title}
               className={`flex items-start gap-4 border-b py-4 ${rule}`}
@@ -154,19 +153,6 @@ export default function Portfolio() {
                   )}
                 </p>
               </div>
-              {project.image && (
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  width={288}
-                  height={192}
-                  className="aspect-[3/2] w-24 shrink-0 rounded-lg object-cover sm:w-36"
-                  priority={index < 3}
-                  sizes="(min-width: 640px) 9rem, 6rem"
-                  placeholder="blur"
-                  blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAE0lEQVR42mNk+P+fgYGBgQEAAP8A/ueJdwEAAAAASUVORK5CYII="
-                />
-              )}
             </li>
           ))}
         </ul>

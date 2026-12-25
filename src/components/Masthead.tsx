@@ -20,7 +20,10 @@ interface MastheadProps {
   // The title of the page. The home page has none: there the name is the
   // heading. On every other page the name is a link to the home page.
   title?: string;
-  // "p" when the page has its own h1 (a blog post: the post title).
+  // false hides the title row. The name stays a link (a blog post: the
+  // post title is the heading of the page).
+  showTitle?: boolean;
+  // "p" when the page has its own h1.
   titleAs?: "h1" | "p";
   // One or two sentences next to the title.
   intro?: React.ReactNode;
@@ -37,6 +40,7 @@ interface MastheadProps {
 export default function Masthead({
   title,
   titleAs: Title = "h1",
+  showTitle = true,
   intro,
   color,
   squiggle = true,
@@ -88,7 +92,7 @@ export default function Masthead({
           color="#56ba8e"
         />
       )}
-      {title && (
+      {title && showTitle && (
         <div
           className={`flex flex-wrap items-baseline gap-x-10 gap-y-2 pt-7 pb-5 ${color ? "" : `border-b ${rule}`}`}
         >

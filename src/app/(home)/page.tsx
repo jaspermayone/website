@@ -215,7 +215,7 @@ export default function Home() {
                   >
                     {project.title}
                   </ExternalLink>
-                  <span className={`truncate text-sm ${muted}`}>
+                  <span className={`line-clamp-2 text-sm ${muted}`}>
                     {project.description}
                   </span>
                 </li>

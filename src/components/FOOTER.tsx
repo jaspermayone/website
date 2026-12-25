@@ -10,7 +10,8 @@ interface FooterProps {
 }
 
 export default function FOOTER({ color, addBackground }: FooterProps) {
-  const textColor = addBackground ? "#1d4321" : color || "#4a5565";
+  // With no colour given, the text takes the muted grey of the page.
+  const textColor = addBackground ? "#1d4321" : color;
 
   return (
     <footer className="flex w-full justify-center">
@@ -25,7 +26,7 @@ export default function FOOTER({ color, addBackground }: FooterProps) {
         {/* One line. The page index is on /slashes, which is in the top nav,
             so the footer does not repeat it. */}
         <div
-          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-3 text-xs"
+          className={`flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-3 text-[0.8125rem] ${textColor ? "" : "text-zinc-600 dark:text-zinc-400"}`}
           style={{ fontFamily: "var(--font-balgin)", color: textColor }}
         >
           <p>

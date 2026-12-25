@@ -125,7 +125,7 @@ export default async function Page({
       >
         <div className="flex flex-col gap-8">
           {/* Quick Actions */}
-          <section className={section}>
+          <section className={`${section} border-t-0 pt-0`}>
             <h2 className={sectionTitle}>Quick Actions</h2>
             <div className={`flex flex-col gap-3 sm:flex-row ${flatButtons}`}>
               <CopyButton label="Copy Key" valueToCopy={keyData} />

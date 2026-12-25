@@ -13,7 +13,7 @@ import { link, muted, rule, sectionTitle, titleLink } from "@/lib/styles";
 
 // The heading on the left, the items on the right.
 const section =
-  "grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-[14rem_minmax(0,1fr)]";
+  "grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-[12rem_minmax(0,1fr)]";
 
 interface OpenSourceContentProps {
   projects: MaintainedProject[];

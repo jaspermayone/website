@@ -24,9 +24,7 @@ export default function ToIndex() {
           >
             <div className="min-w-0">
               <h2 className="text-xl leading-snug">{route.slug}</h2>
-              <p className={`text-sm break-all ${muted}`}>
-                {route.destination}
-              </p>
+              <p className={`truncate text-sm ${muted}`}>{route.destination}</p>
             </div>
             {/* A plain anchor: the route redirects to another site. */}
             <a

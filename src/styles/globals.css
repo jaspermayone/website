@@ -25,11 +25,11 @@ body {
 
 /* The v6 home page (.home-fit) fits one screen on a desktop: the root font
    size follows the smaller of the viewport width and height, so every rem on
-   the page grows and shrinks with the window. 79rem by 58.5rem is the size the
+   the page grows and shrinks with the window. 79rem by 61rem is the size the
    page is drawn for. A narrow screen keeps 16px and scrolls. */
 @media (min-width: 1024px) {
   :root:has(.home-fit) {
-    font-size: clamp(12px, min(100vw / 79, 100vh / 58.5), 28px);
+    font-size: clamp(12px, min(100vw / 79, 100vh / 61), 28px);
   }
 }
 

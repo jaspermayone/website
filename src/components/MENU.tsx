@@ -7,7 +7,9 @@ interface MENUProps {
   pageThirdWord?: string;
   color?: string;
   disableSquig?: boolean;
-  // "p" when the page has its own h1 (a blog post: the post title).
+  // false hides the title row (a blog post has its own heading).
+  showTitle?: boolean;
+  // "p" when the page has its own h1.
   titleAs?: "h1" | "p";
   /** @deprecated The v6 header has no pill background. */
   addBackground?: boolean;
@@ -25,6 +27,7 @@ const MENU = (props: MENUProps) => {
     color,
     disableSquig,
     titleAs,
+    showTitle,
   } = props;
   const title = [pageFirstWord, pageSecondWord, pageThirdWord]
     .filter(Boolean)
@@ -35,6 +38,7 @@ const MENU = (props: MENUProps) => {
       <Masthead
         title={title}
         titleAs={titleAs}
+        showTitle={showTitle}
         color={color}
         squiggle={!disableSquig}
       />

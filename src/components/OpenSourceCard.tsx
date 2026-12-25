@@ -84,9 +84,7 @@ export function OpenSourceCard({
             Visit
           </ExternalLink>
         )}
-        {loading ? (
-          <span className="animate-pulse">Loading stats…</span>
-        ) : stats && !stats.error ? (
+        {!loading && stats && !stats.error ? (
           <>
             {stats.language && (
               <span className="flex items-center gap-1">

@@ -55,9 +55,9 @@ const PostLayout = (props: PostLayoutProps) => {
         dangerouslySetInnerHTML={{ __html: safeJsonLd(postSchema) }}
       />
       <div className="flex min-h-screen flex-col">
-        <MENU pageFirstWord="Blog" titleAs="p" />
+        <MENU pageFirstWord="Blog" showTitle={false} />
         <main className="mx-auto w-full max-w-[74rem] flex-1 px-5 sm:px-8">
-          <article className="max-w-[44rem] py-12 text-zinc-900 dark:text-zinc-100">
+          <article className="mx-auto max-w-[44rem] py-10 text-zinc-900 dark:text-zinc-100">
             <header className="mb-10">
               <p className={`mb-3 text-sm ${muted}`}>
                 <Link href="/blog" className={link}>
