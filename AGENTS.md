@@ -49,7 +49,7 @@ The confetti redirects send visitors to `/?socraticaW25=true`, `?wit=true`, `?pw
 
 Use `Link` and `useTransitionRouter` from `next-view-transitions` for internal navigation. Never use `next/link` or `useRouter` from `next/navigation`: they break the transitions. The root layout wraps the app in `<ViewTransitions>`. Transitions work only for same-origin navigation, and Firefox degrades to instant navigation.
 
-A shared element needs two parts that must change together: `viewTransitionName: "<name>"` in the element's style prop, and a `::view-transition-old(<name>)` / `::view-transition-new(<name>)` rule with its `animation-duration` in `/src/styles/globals.css`. The current names are `page-title`, `main-navigation`, `profile-image` and `footer`.
+A shared element needs two parts that must change together: `viewTransitionName: "<name>"` in the element's style prop, and a `::view-transition-old(<name>)` / `::view-transition-new(<name>)` rule with its `animation-duration` in `/src/styles/globals.css`. The current names are `masthead` (the nav, the name and the squiggle, which stay in place between pages), `profile-image`, and `photo` and `photo-viewer` on `/photos`.
 
 ## Styling gotchas
 

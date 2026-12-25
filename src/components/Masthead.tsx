@@ -56,51 +56,51 @@ export default function Masthead({
 }: MastheadProps) {
   return (
     <header className="flex flex-col gap-2" style={color ? { color } : {}}>
-      <nav
-        aria-label="main menu"
-        className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 md:grid md:grid-cols-[1fr_auto_1fr]"
-        style={{ viewTransitionName: "main-navigation" }}
+      {/* The nav, the name and the squiggle are one shared element: they stay
+          in place while the content below changes between pages. */}
+      <div
+        className="flex flex-col gap-2"
+        style={{ viewTransitionName: "masthead" }}
       >
-        {groups.map((group, index) => (
-          <ul
-            key={index}
-            className={`flex gap-6 ${index === 0 ? "md:justify-self-start" : "md:order-last md:justify-self-end"}`}
-          >
-            {group.map((item) => (
-              <li key={item.slug}>
-                <MastheadLink href={pageHref(item.slug)} inherit={!!color}>
-                  {item.text}
-                </MastheadLink>
-              </li>
-            ))}
-          </ul>
-        ))}
-        {title ? (
-          <Link
-            href="/"
-            className={`${nameClass} transition-colors hover:text-[#4c6b57] dark:hover:text-[#a8d0b8]`}
-            style={{ viewTransitionName: "page-title" }}
-          >
-            Jasper Mayone
-          </Link>
-        ) : (
-          <h1
-            className={nameClass}
-            style={{ viewTransitionName: "page-title" }}
-          >
-            Jasper Mayone
-          </h1>
+        <nav
+          aria-label="main menu"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 md:grid md:grid-cols-[1fr_auto_1fr]"
+        >
+          {groups.map((group, index) => (
+            <ul
+              key={index}
+              className={`flex gap-6 ${index === 0 ? "md:justify-self-start" : "md:order-last md:justify-self-end"}`}
+            >
+              {group.map((item) => (
+                <li key={item.slug}>
+                  <MastheadLink href={pageHref(item.slug)} inherit={!!color}>
+                    {item.text}
+                  </MastheadLink>
+                </li>
+              ))}
+            </ul>
+          ))}
+          {title ? (
+            <Link
+              href="/"
+              className={`${nameClass} transition-colors hover:text-[#4c6b57] dark:hover:text-[#a8d0b8]`}
+            >
+              Jasper Mayone
+            </Link>
+          ) : (
+            <h1 className={nameClass}>Jasper Mayone</h1>
+          )}
+        </nav>
+        {squiggle && (
+          <SquigglyLine
+            frequency={40}
+            amplitude={1.2}
+            height="14"
+            className="w-full text-[#4c6b57] dark:text-[#a8d0b8]"
+            color="currentColor"
+          />
         )}
-      </nav>
-      {squiggle && (
-        <SquigglyLine
-          frequency={40}
-          amplitude={1.2}
-          height="14"
-          className="w-full text-[#4c6b57] dark:text-[#a8d0b8]"
-          color="currentColor"
-        />
-      )}
+      </div>
       {title && showTitle && back && (
         <p className="-mb-5 pt-4">
           <BackLink />

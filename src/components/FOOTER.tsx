@@ -30,7 +30,7 @@ export default function FOOTER({ color, addBackground }: FooterProps) {
           addBackground && "m-4 rounded-[28px] bg-[#e0eb60] px-8 shadow-md",
           !textColor && muted
         )}
-        style={{ viewTransitionName: "footer", color: textColor }}
+        style={{ color: textColor }}
       >
         <p>
           © <CurrentYear buildYear={new Date().getFullYear()} /> Jasper Mayone

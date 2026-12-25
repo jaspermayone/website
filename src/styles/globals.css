@@ -106,32 +106,31 @@ a {
   font-family: var(--font-balgin), sans-serif;
 }
 
-/* View Transitions API Styles */
+/* View transitions between pages: the masthead stays in place. Below it,
+   the old content fades out fast, then the new content fades in and rises a
+   little. The footer is part of the content. */
 @layer base {
-  /* Default page transition - smooth crossfade */
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.3s;
-  }
-
-  /* Slide and fade transition for page changes */
   ::view-transition-old(root) {
-    animation-name: fade-out;
+    animation: fade-out 0.12s ease-out both;
   }
 
   ::view-transition-new(root) {
-    animation-name: fade-in;
+    animation: page-in 0.2s cubic-bezier(0.2, 0, 0, 1) 0.12s both;
   }
 
-  /* Shared element transitions for specific elements */
-  ::view-transition-old(page-title),
-  ::view-transition-new(page-title) {
-    animation-duration: 0.4s;
+  /* The masthead is the same on every page, so only the new one shows. The
+     home page draws it at a slightly different size, which the group
+     animates. */
+  ::view-transition-group(masthead) {
+    animation-duration: 0.25s;
   }
 
-  ::view-transition-old(main-navigation),
-  ::view-transition-new(main-navigation) {
-    animation-duration: 0.35s;
+  ::view-transition-old(masthead) {
+    display: none;
+  }
+
+  ::view-transition-new(masthead) {
+    animation: none;
   }
 
   /* Profile image shared element transition */
@@ -140,11 +139,24 @@ a {
     animation-duration: 0.5s;
     mix-blend-mode: normal;
   }
+}
 
-  /* Footer stays in place */
-  ::view-transition-old(footer),
-  ::view-transition-new(footer) {
-    animation-duration: 0.2s;
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
