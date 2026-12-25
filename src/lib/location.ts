@@ -147,7 +147,7 @@ export async function saveLocation(
   let github: "updated" | "unchanged" | "failed" = "unchanged";
 
   // The daily refresh also sends it again, to repair a profile that drifted.
-  const token = process.env.GITHUB_PROFILE_TOKEN;
+  const token = process.env.GITHUB_TOKEN;
   if (token && (githubLocation !== wanted || old)) {
     try {
       await updateGitHubProfile(token, wanted);
