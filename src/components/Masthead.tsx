@@ -42,7 +42,7 @@ export default function Masthead() {
           </ul>
         ))}
         <h1
-          className="order-first w-full text-center text-[clamp(2rem,4.4vw,3rem)] leading-none tracking-[-0.02em] md:order-none md:w-auto"
+          className="order-first w-full text-center text-[clamp(2rem,7vw,3rem)] leading-none tracking-[-0.02em] md:order-none md:w-auto lg:text-[3rem]"
           style={{ viewTransitionName: "page-title" }}
         >
           Jasper Mayone

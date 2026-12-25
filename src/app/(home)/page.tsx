@@ -29,11 +29,16 @@ const titleLink =
   "text-[#177a4e] transition-colors hover:text-[#0e5235] dark:text-[#6fd3a4] dark:hover:text-[#a5e6c8]";
 const muted = "text-zinc-600 dark:text-zinc-400";
 const rule = "border-zinc-300 dark:border-zinc-700";
-const sectionTitle = "text-2xl leading-tight tracking-[-0.02em]";
+const sectionTitle = "text-xl leading-tight tracking-[-0.02em]";
+// A row of the page: the main column and the side column, which stack on a
+// narrow screen.
+const row =
+  "grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-[minmax(0,1fr)_19rem]";
+const side = `min-w-0 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8 ${rule}`;
 
 // The pages that the top nav does not show, for the "More corners" line.
 const corners = pages
-  .filter((item) => !item.showInNav && item.slug !== "blank")
+  .filter((item) => !item.showInNav && !["blank", "photos"].includes(item.slug))
   .toSorted((a, b) => a.text.localeCompare(b.text));
 
 function photoCaption(date?: string, camera?: string): string {
@@ -44,32 +49,30 @@ export default function Home() {
   const [post] = publishedPosts();
   const lately = latelyItems();
   const homePhotos = randomPhotos(3);
-  const projects = featuredProjects(4);
+  const projects = featuredProjects(3);
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-[1080px] flex-col gap-10 px-5 pt-6 font-[family-name:var(--font-balgin)] text-base leading-normal text-zinc-900 sm:px-8 dark:text-zinc-100">
+    <div className="home-fit mx-auto flex min-h-dvh w-full max-w-[74rem] flex-col gap-6 px-5 pt-5 font-[family-name:var(--font-balgin)] text-base leading-normal text-zinc-900 sm:px-8 dark:text-zinc-100">
       <ConfettiGate />
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2">
         <Masthead />
         <p
           className={`flex flex-wrap justify-between gap-x-6 text-sm ${muted}`}
         >
-          <span>Boston, Massachusetts · {todayInWords()}</span>
-          <span>
-            <i>he/they</i>
-          </span>
+          <span>Boston, Massachusetts</span>
+          <span>{todayInWords()}</span>
         </p>
       </div>
 
-      <main className="flex flex-1 flex-col gap-11">
-        <section className="flex flex-wrap gap-x-12 gap-y-9">
-          <div className="flex min-w-0 flex-[999_1_30rem] flex-col gap-4">
+      <main className="flex flex-1 flex-col">
+        <section className={`${row} pb-7`}>
+          <div className="flex min-w-0 flex-col gap-6">
             {post && (
-              <article className="flex flex-col gap-4">
+              <article className="flex flex-col gap-3">
                 <p className={`text-sm ${muted}`}>
                   Latest post · {formatPostDate(post)}
                 </p>
-                <h2 className="text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.05] tracking-[-0.02em] text-balance">
+                <h2 className="text-[clamp(2rem,7vw,3.25rem)] leading-[1.05] tracking-[-0.02em] text-balance lg:text-[3.25rem]">
                   <Link
                     href={`/blog/${post.slug}`}
                     className="transition-colors hover:text-[#177a4e] dark:hover:text-[#6fd3a4]"
@@ -91,7 +94,7 @@ export default function Home() {
               </article>
             )}
             <div
-              className={`mt-auto flex flex-wrap items-center gap-x-5 gap-y-4 ${post ? `border-t pt-6 ${rule}` : ""}`}
+              className={`flex flex-wrap items-center gap-x-5 gap-y-4 ${post ? `border-t pt-6 ${rule}` : ""}`}
             >
               <Image
                 src={JmLight}
@@ -100,11 +103,12 @@ export default function Home() {
                 height={88}
                 priority
                 placeholder="blur"
-                className="aspect-square shrink-0 rounded-[5px] object-cover object-top"
+                className="aspect-square size-[5.5rem] shrink-0 rounded-[0.3rem] object-cover object-top"
                 style={{ viewTransitionName: "profile-image" }}
               />
-              <p className="max-w-[36em] flex-[1_1_20rem] text-zinc-700 dark:text-zinc-300">
-                I&apos;m Jasper. I&apos;m a computer science student at{" "}
+              <p className="flex-[1_1_20rem] text-zinc-700 dark:text-zinc-300">
+                I&apos;m Jasper (he/they). I&apos;m a computer science student
+                at{" "}
                 <ExternalLink className={link} href="https://wit.edu">
                   Wentworth
                 </ExternalLink>{" "}
@@ -125,13 +129,13 @@ export default function Home() {
           </div>
 
           {lately.length > 0 && (
-            <aside className={`min-w-0 flex-[1_1_17rem] border-t ${rule}`}>
-              <h2 className="pt-3 pb-1 text-lg">Also lately</h2>
+            <aside className={side}>
+              <h2 className="text-lg">Also lately</h2>
               <ul>
                 {lately.map((item) => (
                   <li
                     key={`${item.kind}-${item.title}`}
-                    className={`flex flex-col gap-0.5 border-b py-3 last:border-b-0 ${rule}`}
+                    className={`flex flex-col gap-0.5 border-b py-2.5 last:border-b-0 last:pb-0 ${rule}`}
                   >
                     <span className={`text-sm ${muted}`}>
                       {item.kind} · {formatLooseDate(item.date)}
@@ -152,7 +156,9 @@ export default function Home() {
                       </Link>
                     )}
                     {item.detail && (
-                      <span className={`text-sm ${muted}`}>{item.detail}</span>
+                      <span className={`truncate text-sm ${muted}`}>
+                        {item.detail}
+                      </span>
                     )}
                   </li>
                 ))}
@@ -161,65 +167,72 @@ export default function Home() {
           )}
         </section>
 
-        <section className={`flex flex-col gap-4 border-t pt-3.5 ${rule}`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 className={sectionTitle}>Photos</h2>
-            <Link href="/photos" className={link}>
-              All {photos.length} photos
-            </Link>
+        <section
+          className={`${row} flex-1 border-t py-5 lg:grid-rows-[minmax(0,1fr)] ${rule}`}
+        >
+          <div className="flex min-h-0 min-w-0 flex-col gap-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 className={sectionTitle}>Photos</h2>
+              <Link href="/photos" className={`text-sm ${link}`}>
+                All {photos.length} photos
+              </Link>
+            </div>
+            <PhotoShield className="flex min-h-0 flex-1 flex-col">
+              <ul className="grid min-h-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-3">
+                {homePhotos.map((photo) => (
+                  <li key={photo.image.src} className="min-h-0">
+                    <figure className="flex h-full flex-col gap-1.5">
+                      <div className="relative aspect-[3/2] overflow-hidden rounded-lg lg:aspect-auto lg:min-h-28 lg:flex-1">
+                        <Image
+                          src={photo.image}
+                          alt="A photo by Jasper Mayone"
+                          fill
+                          placeholder="blur"
+                          sizes="(min-width: 640px) 25vw, 100vw"
+                          draggable={false}
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className={`truncate text-xs ${muted}`}>
+                        {photoCaption(photo.exif?.date, photo.exif?.camera)}
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </PhotoShield>
           </div>
-          <PhotoShield>
-            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-              {homePhotos.map((photo) => (
-                <li key={photo.image.src}>
-                  <figure className="flex flex-col gap-2">
-                    <Image
-                      src={photo.image}
-                      alt="A photo by Jasper Mayone"
-                      placeholder="blur"
-                      sizes="(min-width: 640px) 33vw, 100vw"
-                      draggable={false}
-                      className="aspect-[3/2] w-full rounded-lg object-cover"
-                    />
-                    <figcaption className={`text-sm ${muted}`}>
-                      {photoCaption(photo.exif?.date, photo.exif?.camera)}
-                    </figcaption>
-                  </figure>
+
+          <aside className={side}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 className={sectionTitle}>Projects</h2>
+              <Link href="/portfolio" className={`text-sm ${link}`}>
+                The full portfolio
+              </Link>
+            </div>
+            <ul className="flex flex-col gap-2.5 pt-3">
+              {projects.map((project) => (
+                <li key={project.title} className="flex min-w-0 flex-col">
+                  <ExternalLink
+                    href={projectHref(project)!}
+                    className={`leading-snug ${titleLink}`}
+                  >
+                    {project.title}
+                  </ExternalLink>
+                  <span className={`truncate text-sm ${muted}`}>
+                    {project.description}
+                  </span>
                 </li>
               ))}
             </ul>
-          </PhotoShield>
-        </section>
-
-        <section className={`flex flex-col gap-5 border-t pt-3.5 ${rule}`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 className={sectionTitle}>Projects</h2>
-            <Link href="/portfolio" className={link}>
-              The full portfolio
-            </Link>
-          </div>
-          <ul className="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-            {projects.map((project) => (
-              <li key={project.title} className="flex flex-col gap-1.5">
-                <ExternalLink
-                  href={projectHref(project)!}
-                  className={`text-xl leading-tight tracking-[-0.02em] ${titleLink}`}
-                >
-                  {project.title}
-                </ExternalLink>
-                <span className="text-[15px] text-zinc-700 dark:text-zinc-300">
-                  {project.description}
-                </span>
-              </li>
-            ))}
-          </ul>
+          </aside>
         </section>
 
         <section
-          className={`flex flex-wrap items-baseline gap-x-14 gap-y-3 border-t pt-3.5 ${rule}`}
+          className={`flex flex-wrap items-baseline gap-x-10 gap-y-2 border-t pt-4 ${rule}`}
         >
           <h2 className={sectionTitle}>More corners</h2>
-          <p className="flex-[1_1_26rem] text-[17px] leading-[1.7]">
+          <p className="flex-[1_1_26rem] text-[0.95rem] leading-[1.7]">
             {corners.map((item, index) => (
               <span key={item.slug}>
                 <Link href={pageHref(item.slug)} className={link}>
