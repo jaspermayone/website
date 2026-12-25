@@ -1,6 +1,7 @@
 import PageShell from "@/components/PageShell";
 import { concertsByYear } from "@/lib/defs";
 import { Metadata } from "next";
+import Image from "next/image";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
 import { formatDays } from "@/lib/lately";
@@ -104,18 +105,10 @@ const concertsPageSchema = {
 };
 
 export default function Concerts() {
-  // Sort years in descending order and concerts within each year by date (newest first)
-  const sortedConcerts = concertsByYear
-    .map((yearGroup) => ({
-      ...yearGroup,
-      concerts: yearGroup.concerts.toSorted((a, b) => {
-        // Sort by date in descending order (newest first)
-        const dateA = a.date ? new Date(a.date).getTime() : 0;
-        const dateB = b.date ? new Date(b.date).getTime() : 0;
-        return dateB - dateA;
-      }),
-    }))
-    .sort((a, b) => b.year - a.year); // Sort years in descending order
+  // One list, newest first. The year is part of the date.
+  const concerts = allConcerts.toSorted((a, b) =>
+    (b.date ?? "").localeCompare(a.date ?? "")
+  );
 
   return (
     <>
@@ -135,62 +128,56 @@ export default function Concerts() {
           </>
         }
       >
-        <div className="flex flex-col gap-8">
-          {sortedConcerts.map((yearGroup) => (
-            <section
-              key={yearGroup.year}
-              aria-labelledby={`year-${yearGroup.year}`}
-              className="grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-[8rem_minmax(0,1fr)]"
+        <ul className="grid grid-cols-1 gap-x-12 lg:grid-cols-2">
+          {concerts.map((concert) => (
+            <li
+              key={`${concert.headliner}-${concert.date ?? ""}`}
+              className={`flex items-center gap-5 border-b py-4 ${rule}`}
             >
-              <h2 id={`year-${yearGroup.year}`} className={sectionTitle}>
-                {yearGroup.year}
-              </h2>
-              <ul>
-                {yearGroup.concerts.map((concert) => (
-                  <li
-                    key={`${yearGroup.year}-${concert.headliner}-${concert.date ?? ""}`}
-                    className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 border-b py-2 first:pt-0 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)_4.5rem_4rem] ${rule}`}
-                  >
-                    <h3 className="text-lg leading-snug">
-                      {concert.headliner}
-                      {concert.openers && concert.openers.length > 0 && (
-                        <span className={`text-sm ${muted}`}>
-                          {" "}
-                          with {concert.openers.join(", ")}
-                        </span>
-                      )}
-                    </h3>
-                    <p
-                      className={`order-last col-span-2 text-sm lg:order-none lg:col-span-1 ${soft}`}
+              {/* The box stays when a concert has no photo, so the text of
+                  every row starts at the same place. */}
+              <div className="aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-lg bg-zinc-200 sm:w-40 dark:bg-zinc-800">
+                {concert.image && (
+                  <Image
+                    src={concert.image}
+                    alt=""
+                    width={640}
+                    height={480}
+                    sizes="160px"
+                    className="size-full object-cover"
+                  />
+                )}
+              </div>
+              <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1">
+                <h2 className={sectionTitle}>{concert.headliner}</h2>
+                <p className={`text-sm ${muted}`}>
+                  {concert.date &&
+                    `${formatDays(concert.date)}, ${concert.date.slice(0, 4)}`}
+                </p>
+                {concert.openers && concert.openers.length > 0 && (
+                  <p className={`col-span-2 ${soft}`}>
+                    with {concert.openers.join(", ")}
+                  </p>
+                )}
+                <p className={`col-span-2 text-sm ${muted}`}>
+                  {[concert.tour, concert.venue].filter(Boolean).join(" · ")}
+                </p>
+                {concert.setlist && (
+                  <p className="col-span-2 text-sm">
+                    <a
+                      href={concert.setlist}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={link}
                     >
-                      {concert.tour}
-                    </p>
-                    <p
-                      className={`order-last col-span-2 text-sm lg:order-none lg:col-span-1 ${muted}`}
-                    >
-                      {concert.venue}
-                    </p>
-                    <p className={`text-sm lg:text-right ${muted}`}>
-                      {concert.date && formatDays(concert.date)}
-                    </p>
-                    <p className="order-last text-sm lg:order-none lg:text-right">
-                      {concert.setlist && (
-                        <a
-                          href={concert.setlist}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={link}
-                        >
-                          Setlist
-                        </a>
-                      )}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
+                      Setlist
+                    </a>
+                  </p>
+                )}
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </PageShell>
     </>
   );

@@ -4,6 +4,7 @@ import { safeJsonLd } from "@/lib/jsonld";
 import { formatDays } from "@/lib/lately";
 import { muted, rule, sectionTitle, soft, titleLink } from "@/lib/styles";
 import { Metadata } from "next";
+import Image from "next/image";
 import Script from "next/script";
 
 const description =
@@ -28,6 +29,7 @@ interface EventItem {
   date?: string;
   endDate?: string;
   url?: string;
+  image?: string;
 }
 
 const sections: {
@@ -169,32 +171,48 @@ export default function Events() {
                 {newestFirst(section.items).map((event) => (
                   <li
                     key={`${event.name}-${event.date ?? ""}`}
-                    className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 border-t py-4 ${rule}`}
+                    className={`flex items-center gap-5 border-t py-4 ${rule}`}
                   >
-                    <h3 className={sectionTitle}>
-                      {event.url ? (
-                        <a
-                          href={event.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={titleLink}
-                        >
-                          {event.name}
-                        </a>
-                      ) : (
-                        event.name
+                    {/* The box stays when an event has no photo, so the
+                        text of every row starts at the same place. */}
+                    <div className="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg bg-zinc-200 sm:w-32 dark:bg-zinc-800">
+                      {event.image && (
+                        <Image
+                          src={event.image}
+                          alt=""
+                          width={640}
+                          height={480}
+                          sizes="128px"
+                          className="size-full object-cover"
+                        />
                       )}
-                    </h3>
-                    <p className={`text-sm ${muted}`}>
-                      {event.date &&
-                        `${formatDays(event.date, event.endDate)}, ${event.date.slice(0, 4)}`}
-                    </p>
-                    <p className={`col-span-2 ${soft}`}>
-                      {details(event, section.showBy)}
-                    </p>
-                    <p className={`col-span-2 text-sm ${muted}`}>
-                      {event.location}
-                    </p>
+                    </div>
+                    <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1">
+                      <h3 className={sectionTitle}>
+                        {event.url ? (
+                          <a
+                            href={event.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={titleLink}
+                          >
+                            {event.name}
+                          </a>
+                        ) : (
+                          event.name
+                        )}
+                      </h3>
+                      <p className={`text-sm ${muted}`}>
+                        {event.date &&
+                          `${formatDays(event.date, event.endDate)}, ${event.date.slice(0, 4)}`}
+                      </p>
+                      <p className={`col-span-2 ${soft}`}>
+                        {details(event, section.showBy)}
+                      </p>
+                      <p className={`col-span-2 text-sm ${muted}`}>
+                        {event.location}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ul>

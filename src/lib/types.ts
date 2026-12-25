@@ -52,6 +52,7 @@ export interface ProjectItem {
 }
 
 export interface Concert {
+  image?: string; // 4:3 photo in /public/images
   headliner: string;
   openers?: string[];
   setlist?: string;
@@ -67,6 +68,7 @@ export interface YearGroup {
 }
 
 export interface Conference {
+  image?: string; // 4:3 photo in /public/images
   name: string;
   role?: "attended" | "worked" | "organized";
   note?: string; // e.g., "Crew", "Expo Pass"
@@ -79,6 +81,7 @@ export interface Conference {
 }
 
 export interface Hackathon {
+  image?: string; // 4:3 photo in /public/images
   name: string;
   role?: "attended" | "worked" | "organized";
   note?: string; // e.g., "MLH Coach", "Founder & Event Director"
