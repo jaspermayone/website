@@ -41,6 +41,10 @@ For an external link with UTM tracking, add it to `links` in `defs.ts` with `sla
 
 The confetti redirects send visitors to `/?socraticaW25=true`, `?wit=true`, `?pwl=true`, `?pd=true` or `?mlh=true` (for example `/ss`). `ConfettiWrapper` reads these query parameters.
 
+## Live location and music
+
+`/api/location` (`src/lib/location.ts`) and `/api/now-playing` (`src/lib/spotify.ts`) are the only live data on the site. The location is one JSON record in a private Vercel Blob. Never store or return exact coordinates or the town inside a `homeAreas` entry. Setup and variables are in `README.md`.
+
 ## View transitions
 
 Use `Link` and `useTransitionRouter` from `next-view-transitions` for internal navigation. Never use `next/link` or `useRouter` from `next/navigation`: they break the transitions. The root layout wraps the app in `<ViewTransitions>`. Transitions work only for same-origin navigation, and Firefox degrades to instant navigation.

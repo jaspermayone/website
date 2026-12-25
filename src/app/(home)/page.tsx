@@ -1,6 +1,7 @@
 import ConfettiGate from "@/components/ConfettiGate";
 import ExternalLink from "@/components/ExternalLink";
 import FOOTER from "@/components/FOOTER";
+import LiveStatus from "@/components/LiveStatus";
 import MENU from "@/components/MENU";
 import RoundedImage from "@/components/RoundedImage";
 import { getAge } from "@/lib/defs";
@@ -38,6 +39,7 @@ export default function Home() {
                   currently residing in Boston.
                 </span>
               </p>
+              <LiveStatus />
               <p className="text-sm text-zinc-600 dark:text-white/70">
                 A computer science major at{" "}
                 <ExternalLink className="lnk" href="https://wit.edu">
