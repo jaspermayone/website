@@ -239,6 +239,8 @@ export interface NowPlaying {
   artist: string;
   url: string;
   playing: boolean;
+  /** When the last song ended. Not set for a song that plays or is paused. */
+  playedAt?: number;
   /** The album cover. */
   image?: string;
 }

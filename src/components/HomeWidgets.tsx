@@ -6,7 +6,7 @@ import {
   locationFacts,
   lowBattery,
 } from "@/lib/location";
-import { getNowPlaying } from "@/lib/spotify";
+import { getNowPlaying, timeAgo } from "@/lib/spotify";
 import { muted, rule, titleLink } from "@/lib/styles";
 import { headers } from "next/headers";
 import { Suspense } from "react";
@@ -115,7 +115,9 @@ async function MusicWidget() {
         <>
           {/* Spotify asks for its icon and a link next to its data. */}
           <SiSpotify size={12} role="img" title="Spotify" />
-          {current.playing ? "Listening to" : "Last played"}
+          {current.playing
+            ? "Listening to"
+            : `Last played${current.playedAt ? ` ${timeAgo(current.playedAt)}` : ""}`}
           {current.playing && (
             <span className="now-playing-bars" aria-hidden>
               <span />
