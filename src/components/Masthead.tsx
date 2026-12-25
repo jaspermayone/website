@@ -68,7 +68,7 @@ export default function Masthead({
         >
           {groups.map((group, index) => (
             <ul
-              key={index}
+              key={group[0]?.slug ?? index}
               className={`flex gap-6 ${index === 0 ? "md:justify-self-start" : "md:order-last md:justify-self-end"}`}
             >
               {group.map((item) => (

@@ -1,7 +1,7 @@
 // components/BackLink.tsx
 "use client";
 
-import { useTransitionRouter } from "next-view-transitions";
+import { Link, useTransitionRouter } from "next-view-transitions";
 
 type NavigationLike = { currentEntry?: { index: number } | null };
 
@@ -14,7 +14,7 @@ export default function BackLink() {
   const router = useTransitionRouter();
 
   return (
-    <a
+    <Link
       href="/slashes"
       className="text-sm text-zinc-600 transition-colors hover:text-[#4c6b57] dark:text-zinc-400 dark:hover:text-[#a8d0b8]"
       onClick={(event) => {
@@ -37,6 +37,6 @@ export default function BackLink() {
       }}
     >
       <span aria-hidden>←</span> Back
-    </a>
+    </Link>
   );
 }
