@@ -1,10 +1,10 @@
 import PageShell from "@/components/PageShell";
-import { Coffee, Heart } from "lucide-react";
 import { Link } from "next-view-transitions";
 import { Metadata } from "next";
 import Script from "next/script";
 import { safeJsonLd } from "@/lib/jsonld";
-import { muted, rule, soft, titleLink } from "@/lib/styles";
+import { featuredProjects, projectHref } from "@/lib/lately";
+import { link, muted, rule, sectionTitle, soft, titleLink } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Support Me",
@@ -54,7 +54,30 @@ const supportPageSchema = {
   ],
 };
 
+const freeWays = [
+  {
+    label: "Star a repo",
+    text: "Stars help other people find the projects.",
+    href: "/open-source",
+    linkText: "See my open source work",
+  },
+  {
+    label: "Share a project",
+    text: "Send one to somebody who would use it.",
+    href: "/portfolio",
+    linkText: "Look through the portfolio",
+  },
+  {
+    label: "Say hi",
+    text: "I really do like hearing what people built with my stuff.",
+    href: "/contact",
+    linkText: "Ways to reach me",
+  },
+];
+
 export default function SupportMe() {
+  const working = featuredProjects(3);
+
   return (
     <>
       <Script
@@ -64,43 +87,84 @@ export default function SupportMe() {
           __html: safeJsonLd(supportPageSchema),
         }}
       />
-      <PageShell
-        title="Support"
-        intro={
-          <>
-            If you&apos;ve found my open source projects, writing, or other work
-            helpful, consider supporting me. It&apos;s entirely optional but
-            greatly appreciated!
-          </>
-        }
-      >
-        <div className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
-          <div className={`border-b pb-4 ${rule}`}>
-            <Link
-              href="/to/buy-me-a-coffee"
-              className={`flex items-center gap-3 ${titleLink}`}
-            >
-              <Coffee size={24} aria-hidden className="shrink-0" />
-              <span className="flex flex-col">
-                <span className="text-xl leading-snug">Buy Me a Coffee</span>
-                <span className={`text-sm ${muted}`}>@jaspermayone</span>
-              </span>
-            </Link>
-          </div>
-
-          <div className={`flex items-start gap-2 border-b pb-4 ${rule}`}>
-            <Heart
-              size={18}
-              aria-hidden
-              className="mt-1 shrink-0 text-pink-600 dark:text-pink-400"
-            />
-            <p className={soft}>
-              No pressure at all! Starring my repos on GitHub, sharing my
-              projects, or just saying hi is also a wonderful way to show
-              support.
+      <PageShell title="Support">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-[minmax(0,1fr)_21rem]">
+          <section className="flex min-w-0 flex-col gap-4">
+            <p className={`text-sm ${muted}`}>If you want to chip in</p>
+            <p className="text-[clamp(1.5rem,4.2vw,3rem)] leading-[1.1] tracking-[-0.02em] text-balance">
+              You can{" "}
+              <a
+                href="/to/buy-me-a-coffee"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link}
+              >
+                buy me a coffee
+              </a>
             </p>
-          </div>
+            <p className={`max-w-[34em] text-lg ${soft}`}>
+              If you&apos;ve found my open source projects, writing, or other
+              work helpful, consider supporting me. It&apos;s entirely optional
+              but greatly appreciated!
+            </p>
+            <p className={`max-w-[34em] ${muted}`}>
+              I&apos;m also on{" "}
+              <a
+                href="/to/cloudflare-pay"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link}
+              >
+                Cloudflare Wallet
+              </a>{" "}
+              as @jaspermayone.
+            </p>
+          </section>
+
+          <aside
+            className={`min-w-0 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8 ${rule}`}
+          >
+            <h2 className="text-lg">Free ways</h2>
+            <ul>
+              {freeWays.map((way) => (
+                <li
+                  key={way.label}
+                  className={`flex flex-col gap-0.5 border-b py-2.5 last:border-b-0 ${rule}`}
+                >
+                  <span className={`text-sm ${muted}`}>{way.label}</span>
+                  <span className={soft}>
+                    {way.text}{" "}
+                    <Link className={link} href={way.href}>
+                      {way.linkText}
+                    </Link>
+                    .
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
+
+        <section
+          className={`mt-10 grid grid-cols-1 gap-x-10 gap-y-4 border-t pt-5 md:grid-cols-[12rem_minmax(0,1fr)] ${rule}`}
+        >
+          <h2 className={sectionTitle}>What I&apos;m working on</h2>
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-3">
+            {working.map((project) => (
+              <li key={project.title} className="flex flex-col gap-1">
+                <a
+                  href={projectHref(project)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`text-xl leading-tight ${titleLink}`}
+                >
+                  {project.title}
+                </a>
+                <p className={`text-sm ${soft}`}>{project.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </PageShell>
     </>
   );

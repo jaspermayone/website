@@ -156,6 +156,33 @@ const getIcon = (platform: string) => {
   }
 };
 
+// Domains in the order the page shows them, one column for each kind.
+const domainGroups = [
+  { title: "Personal", type: domainType.personal },
+  { title: "Business", type: domainType.business },
+  { title: "Projects", type: domainType.project },
+]
+  .map((group) => ({
+    ...group,
+    domains: domains.filter((domain) => domain.type === group.type),
+  }))
+  .filter((group) => group.domains.length > 0);
+
+const proofs = [
+  {
+    label: "Keyoxide",
+    text: "My whole identity, proved with my GPG key.",
+    href: "https://keyoxide.org/00E643C21FAC965FFB28D3B714D0D45A1DADAAFA",
+    linkText: "keyoxide.org",
+  },
+  {
+    label: "Keytrace",
+    text: "The same proofs, tied to my domain.",
+    href: "https://keytrace.dev/@jaspermayone.com",
+    linkText: "keytrace.dev",
+  },
+];
+
 const VerifyPage = () => {
   // Filter links to only show social accounts on verify page
   const socialAccounts = links.filter((item) => item.social);
@@ -171,138 +198,110 @@ const VerifyPage = () => {
       />
       <PageShell
         title="Verify"
-        intro={
-          <>
-            Inspired by{" "}
-            <ExternalLink className={link} href="https://dunkirk.sh/verify/">
-              @Kieran Klukas
-            </ExternalLink>
-            , this page serves as verification of my various accounts.
-          </>
-        }
+        intro="A public record of the domains, addresses and accounts that are really me."
       >
-        <div className={`mb-8 max-w-[44em] space-y-3 ${soft}`}>
-          <p>
-            <span className="text-zinc-900 dark:text-zinc-100">Note:</span> This
-            page is intended to be a public record of my online presence and
-            should not be considered exhaustive. If you find an account that is
-            not listed here, please let me know via email or any of the
-            platforms listed below.
-          </p>
-
-          <p>
-            My entire identity can also be verified at{" "}
-            <ExternalLink
-              href="https://keyoxide.org/00E643C21FAC965FFB28D3B714D0D45A1DADAAFA"
-              className={`${link} break-all`}
-            >
-              keyoxide.org/00E643C21FAC965FFB28D3B714D0D45A1DADAAFA
-            </ExternalLink>{" "}
-            and{" "}
-            <ExternalLink
-              href="https://keytrace.dev/@jaspermayone.com"
-              className={`${link} break-all`}
-            >
-              keytrace.dev/@jaspermayone.com
-            </ExternalLink>
-            .
-          </p>
-
-          <p id="keys" className="scroll-mt-8">
-            To view my public cryptographic keys, visit my{" "}
-            <Link className={link} href="/keys/gpg">
-              GPG key page
-            </Link>{" "}
-            or{" "}
-            <Link className={link} href="/keys/ssh">
-              SSH key page
-            </Link>
-            .
-          </p>
-
-          <p className={`text-sm ${muted}`}>
-            This page is tracked in version control. You can{" "}
-            <ExternalLink
-              href="https://github.com/jaspermayone/website/blob/main/src/app/verify/page.tsx"
-              className={link}
-            >
-              view the source code on GitHub
-            </ExternalLink>
-            . If you find any errors or have any questions, please let me know
-            via email or any of the platforms listed below.
-          </p>
-        </div>
+        {/* The three ways to check, side by side. */}
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-5 pb-8 md:grid-cols-3">
+          {proofs.map((proof) => (
+            <li key={proof.label} className="flex flex-col gap-1">
+              <span className={`text-sm ${muted}`}>{proof.label}</span>
+              <ExternalLink
+                href={proof.href}
+                className={`text-2xl leading-tight ${titleLink}`}
+              >
+                {proof.linkText}
+              </ExternalLink>
+              <span className={`text-sm ${soft}`}>{proof.text}</span>
+            </li>
+          ))}
+          <li id="keys" className="flex scroll-mt-8 flex-col gap-1">
+            <span className={`text-sm ${muted}`}>Public keys</span>
+            <span className="text-2xl leading-tight">
+              <Link className={titleLink} href="/keys/gpg">
+                GPG
+              </Link>{" "}
+              <span className={muted}>and</span>{" "}
+              <Link className={titleLink} href="/keys/ssh">
+                SSH
+              </Link>
+            </span>
+            <span className={`text-sm ${soft}`}>
+              I sign my emails with the GPG key whenever possible.
+            </span>
+          </li>
+        </ul>
 
         <div className="flex flex-col gap-8">
           {/* Domains Section */}
           <section className={section}>
-            <h2 className={sectionTitle}>domains</h2>
+            <h2 className={sectionTitle}>Domains</h2>
             <div>
-              <p className={`mb-3 max-w-[44em] ${soft}`}>
+              <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-3">
+                {domainGroups.map((group) => (
+                  <div key={group.title}>
+                    <h3 className={`text-sm ${muted}`}>{group.title}</h3>
+                    <ul>
+                      {group.domains.map((domain) => (
+                        <li
+                          key={domain.name}
+                          className="text-lg leading-relaxed break-words"
+                        >
+                          {domain.name}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <p className={`mt-4 max-w-[44em] text-sm ${muted}`}>
                 These are the domains I own and operate. I also operate a few
                 other domains for work and clients that are not listed here for
                 privacy reasons.
               </p>
-              <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-                {domains.map((domain) => (
-                  <li key={domain.name} className={`border-b py-3 ${rule}`}>
-                    <h3 className="text-lg leading-snug break-words">
-                      {domain.name}
-                    </h3>
-                    <p className={`text-sm capitalize ${muted}`}>
-                      {domainType[domain.type]}
-                    </p>
-                  </li>
-                ))}
-              </ul>
             </div>
           </section>
 
           {/* Email Section */}
           <section className={section}>
-            <h2 className={sectionTitle}>email</h2>
+            <h2 className={sectionTitle}>Email</h2>
             <div>
-              <p className={`mb-3 max-w-[44em] ${soft}`}>
-                I maintain email addresses across various domains. Some
-                addresses for organizations I am a part of are not published
-                here for privacy reasons.
-              </p>
               <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
                 {emails.map((email) => (
-                  <li key={email.address} className={`border-b py-3 ${rule}`}>
-                    <p className="text-lg leading-snug break-all">
+                  <li
+                    key={email.address}
+                    className={`flex flex-wrap items-baseline justify-between gap-x-4 border-b py-2 ${rule}`}
+                  >
+                    <a
+                      href={`mailto:${email.address}`}
+                      rel="me"
+                      className={`text-lg leading-snug break-all ${titleLink}`}
+                    >
                       {formatEmail(email.address)}
-                    </p>
-                    <p className={`flex flex-wrap gap-x-3 text-sm ${muted}`}>
-                      <a
-                        href={`mailto:${email.address}`}
-                        rel="me"
-                        className={link}
-                      >
-                        Send Email
-                      </a>
-                      {email.primary && <span>Primary</span>}
-                      {email.school && <span>School</span>}
-                      {email.business && <span>Business</span>}
-                    </p>
+                    </a>
+                    <span className={`text-sm ${muted}`}>
+                      {email.primary && "Primary"}
+                      {email.school && "School"}
+                      {email.business && "Business"}
+                    </span>
                   </li>
                 ))}
               </ul>
               <p className={`mt-4 max-w-[44em] text-sm ${muted}`}>
-                If you have questions about my identity at these{" "}
+                Some addresses for organizations I am a part of are not
+                published here for privacy reasons. If you have questions about
+                my identity at these{" "}
                 <span className="text-zinc-900 dark:text-zinc-100">
                   or any other addresses
                 </span>
                 , you can email me at any of the ones you see above to verify
-                it&apos;s me. I also sign my emails with my GPG key (listed
-                below) whenever possible.
+                it&apos;s me.
               </p>
             </div>
           </section>
 
           {/* Accounts Section */}
           <section className={section}>
-            <h2 className={sectionTitle}>accounts</h2>
+            <h2 className={sectionTitle}>Accounts</h2>
             <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {socialAccounts.map((account) => {
                 const platformName =
@@ -310,33 +309,52 @@ const VerifyPage = () => {
                   account.slug.charAt(0).toUpperCase() + account.slug.slice(1);
                 return (
                   <li key={account.slug} className={`border-b ${rule}`}>
-                    <Link
+                    {/* A plain link: /to/* is a redirect to another site. */}
+                    <a
                       href={`/to/${account.slug}`}
                       rel="me"
-                      prefetch={false}
-                      className="group flex h-full flex-col py-3"
+                      className="block py-2"
                     >
-                      <span className={`flex items-center gap-2 ${titleLink}`}>
-                        {getIcon(platformName)}
-                        <span className="text-lg leading-snug">
+                      <span className="flex items-baseline justify-between gap-x-3">
+                        <span
+                          className={`flex shrink-0 items-center gap-2 leading-snug ${titleLink}`}
+                        >
+                          {getIcon(platformName)}
                           {platformName}
                         </span>
-                      </span>
-                      <span className={`text-sm break-all ${muted}`}>
-                        {account.username || "\u00A0"}
+                        <span className={`truncate text-sm ${muted}`}>
+                          {account.username}
+                        </span>
                       </span>
                       {account.socialNote && (
-                        <span className={`text-xs ${muted}`}>
+                        <span className={`block text-xs ${muted}`}>
                           {account.socialNote}
                         </span>
                       )}
-                    </Link>
+                    </a>
                   </li>
                 );
               })}
             </ul>
           </section>
         </div>
+
+        <p className={`mt-8 max-w-[52em] text-sm ${muted}`}>
+          This list is not exhaustive. If you find an account that is not listed
+          here, or an error, please let me know via email or any of the
+          platforms above. The page is tracked in version control, so you can{" "}
+          <ExternalLink
+            href="https://github.com/jaspermayone/website/blob/main/src/app/verify/page.tsx"
+            className={link}
+          >
+            view the source code on GitHub
+          </ExternalLink>
+          . Inspired by{" "}
+          <ExternalLink className={link} href="https://dunkirk.sh/verify/">
+            @Kieran Klukas
+          </ExternalLink>
+          .
+        </p>
       </PageShell>
     </>
   );

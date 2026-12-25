@@ -27,7 +27,10 @@ export const PaneraCard = (props: PaneraCardProps) => {
   return (
     <div
       style={{
-        width: "320px",
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
         borderRadius: "16px",
         boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
         overflow: "hidden",
@@ -52,7 +55,7 @@ export const PaneraCard = (props: PaneraCardProps) => {
           padding: "20px",
           display: "flex",
           flexDirection: "column",
-          minHeight: "140px", // Minimum height instead of fixed height
+          flex: "1",
         }}
       >
         <div
