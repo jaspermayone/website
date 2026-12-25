@@ -38,6 +38,10 @@ const control =
 export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const thumbs = useRef<(HTMLButtonElement | null)[]>([]);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  // The view transition that started last. An older one that ends later must
+  // not remove the classes of this one.
+  const latest = useRef<ViewTransition | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   // The grid photo that has the shared name "photo" for a view transition.
   // The large photo has the name while the viewer is open.
@@ -54,6 +58,8 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       update();
+      // No transition ran, so no grid photo keeps the shared name.
+      setMorph(null);
       return;
     }
     const root = document.documentElement;
@@ -61,28 +67,37 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
     // Between the grid and the viewer the two snapshots are the same photo,
     // so the new one moves alone. A crossfade lets the page show through.
     root.classList.toggle("photo-morph", morph);
-    document
-      .startViewTransition(() => flushSync(update))
-      .finished.finally(() => {
-        root.classList.remove("photo-transition", "photo-morph");
-        setMorph(null);
-      });
+    const started = document.startViewTransition(update);
+    latest.current = started;
+    started.finished.finally(() => {
+      if (latest.current !== started) return;
+      latest.current = null;
+      root.classList.remove("photo-transition", "photo-morph");
+      setMorph(null);
+    });
   };
 
   const show = (index: number) => {
     flushSync(() => setMorph(index));
     transition(() => {
-      setMorph(null);
-      setOpen(index);
+      // The photo and the controls must be in the page before the dialog
+      // opens, so that focus goes to the Close button that the visitor sees.
+      flushSync(() => {
+        setMorph(null);
+        setOpen(index);
+      });
       dialog.current?.showModal();
+      closeButton.current?.focus();
     }, true);
   };
   const close = () => {
     if (open === null) return;
     const index = open;
     transition(() => {
-      setMorph(index);
-      setOpen(null);
+      flushSync(() => {
+        setMorph(index);
+        setOpen(null);
+      });
       dialog.current?.close();
       // After some steps, the photo can be out of view in the grid.
       thumbs.current[index]?.scrollIntoView({ block: "nearest" });
@@ -90,8 +105,10 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   };
   const step = (by: number) =>
     transition(() =>
-      setOpen((index) =>
-        index === null ? index : (index + by + photos.length) % photos.length
+      flushSync(() =>
+        setOpen((index) =>
+          index === null ? index : (index + by + photos.length) % photos.length
+        )
       )
     );
 
@@ -101,6 +118,8 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (event: KeyboardEvent) => {
+      // Cmd, Ctrl and Alt with an arrow are browser shortcuts, such as Back.
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.key === "ArrowRight") step(1);
       if (event.key === "ArrowLeft") step(-1);
     };
@@ -210,7 +229,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                 >
                   ←
                 </button>
-                <span className="tabular-nums">
+                <span className="tabular-nums" aria-live="polite">
                   {open + 1} / {photos.length}
                 </span>
                 <button
@@ -221,7 +240,12 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
                 >
                   →
                 </button>
-                <button type="button" className={control} onClick={close}>
+                <button
+                  ref={closeButton}
+                  type="button"
+                  className={control}
+                  onClick={close}
+                >
                   Close
                 </button>
               </p>

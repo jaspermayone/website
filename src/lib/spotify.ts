@@ -110,12 +110,16 @@ async function getTopArtist(accessToken: string): Promise<TopArtist> {
   return topArtist.value;
 }
 
-/** Never throws: a part that fails is null, and the site hides it. */
-export async function getNowPlaying(): Promise<NowPlayingResponse> {
-  if (result && Date.now() - result.readAt < RESULT_CACHE) return result.value;
+// After an error, wait before the next try, so a Spotify block does not get
+// a new request every few seconds.
+const ERROR_CACHE = 60 * 1000;
+let pending: Promise<NowPlayingResponse> | undefined;
 
+async function readNowPlaying(): Promise<NowPlayingResponse> {
   const value: NowPlayingResponse = { current: null, topArtist: null };
+  let failed = false;
   const report = (error: unknown) => {
+    failed = true;
     console.error("Error reading Spotify:", error);
     return null;
   };
@@ -126,6 +130,25 @@ export async function getNowPlaying(): Promise<NowPlayingResponse> {
       getTopArtist(accessToken).catch(report),
     ]);
   }
-  result = { value, readAt: Date.now() };
+  // A failed read keeps the last good song, and stays for a minute.
+  if (failed && !value.current && result?.value.current) {
+    value.current = { ...result.value.current, playing: false };
+  }
+  result = {
+    value,
+    readAt: Date.now() + (failed ? ERROR_CACHE - RESULT_CACHE : 0),
+  };
   return value;
+}
+
+/**
+ * Never throws: a part that fails is null, and the site hides it. Requests
+ * that come while one read is in progress share that read.
+ */
+export async function getNowPlaying(): Promise<NowPlayingResponse> {
+  if (result && Date.now() - result.readAt < RESULT_CACHE) return result.value;
+  pending ??= readNowPlaying().finally(() => {
+    pending = undefined;
+  });
+  return pending;
 }

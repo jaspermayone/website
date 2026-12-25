@@ -16,6 +16,7 @@ module.exports = {
   // Dynamically rendered routes are absent from the prerender manifest and
   // must be listed here to appear in the sitemap.
   additionalPaths: async (config) => [
+    await config.transform(config, "/"),
     await config.transform(config, "/photos"),
   ],
   transform: async (config, path) => {

@@ -38,17 +38,23 @@ export default function MusicWidget({
         .then((response) => (response.ok ? response.json() : null))
         .catch(() => null);
       if (stopped) return;
-      // Without an answer the last song stays, and its age still counts up.
+      // Without an answer the last song stays, but not as a song that plays.
       setState((last) => ({
-        song: data?.current ?? last.song,
+        song: data?.current ?? { ...last.song, playing: false },
         now: Date.now(),
       }));
     };
+    // A page that the browser brings back from its history has an old song.
+    const onShow = (event: PageTransitionEvent) => {
+      if (event.persisted) refresh();
+    };
+    window.addEventListener("pageshow", onShow);
     const timer = setInterval(refresh, REFRESH);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       stopped = true;
       clearInterval(timer);
+      window.removeEventListener("pageshow", onShow);
       document.removeEventListener("visibilitychange", refresh);
     };
   }, []);

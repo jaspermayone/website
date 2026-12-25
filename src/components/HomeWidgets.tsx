@@ -54,6 +54,7 @@ async function LocationWidget() {
       }
       title={where}
       detail={detail}
+      noSnippet
     />
   );
 }

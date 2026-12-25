@@ -33,10 +33,12 @@ body {
    size follows the height of the viewport, so every rem on the page grows and
    shrinks with the window. The page is drawn 60rem tall and at least 66rem
    wide, and it uses the width of the window up to 1440px. A narrow screen keeps
-   16px and scrolls. */
+   16px and scrolls. The limits are in rem, so the text is never smaller than
+   0.875 of the font size the visitor set, and browser zoom still makes it
+   larger: a short window scrolls. */
 @media (min-width: 1024px) {
   :root:has(.home-fit) {
-    font-size: clamp(12px, min(100vw / 66, 100vh / 60), 28px);
+    font-size: clamp(0.875rem, min(100vw / 66, 100vh / 60), 1.75rem);
   }
 }
 

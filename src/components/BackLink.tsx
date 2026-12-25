@@ -18,6 +18,16 @@ export default function BackLink() {
       href="/slashes"
       className="text-sm text-zinc-600 transition-colors hover:text-[#4c6b57] dark:text-zinc-400 dark:hover:text-[#a8d0b8]"
       onClick={(event) => {
+        // A click with a modifier key opens the link in a new tab or window.
+        if (
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          event.button !== 0
+        ) {
+          return;
+        }
         const navigation = (window as { navigation?: NavigationLike })
           .navigation;
         if ((navigation?.currentEntry?.index ?? 0) > 0) {

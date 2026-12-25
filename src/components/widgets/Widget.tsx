@@ -11,14 +11,17 @@ export default function Widget({
   label,
   title,
   detail,
+  noSnippet,
 }: {
   picture: React.ReactNode;
   label: React.ReactNode;
   title: React.ReactNode;
   detail?: React.ReactNode;
+  // Keep the text out of search result snippets (the live location).
+  noSnippet?: boolean;
 }) {
   return (
-    <li className={widgetCard}>
+    <li className={widgetCard} data-nosnippet={noSnippet ? "" : undefined}>
       <div className={art}>{picture}</div>
       <div className="flex min-w-0 flex-1 flex-col">
         <span className={`flex items-center gap-1.5 text-xs ${muted}`}>
