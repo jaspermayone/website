@@ -1363,7 +1363,6 @@ export const posts: BlogPost[] = [
       "A memory server for my coding and chat agents, with one record for each fact, nothing deleted, and a review queue that I decide.",
     date: "2026-12-12",
     tags: ["phial", "memory", "mcp", "agents"],
-    draft: true,
   },
 ];
 
