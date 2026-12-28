@@ -183,7 +183,7 @@ export default function Home() {
                           alt="A photo by Jasper Mayone"
                           fill
                           placeholder="blur"
-                          sizes="(min-width: 640px) 25vw, 100vw"
+                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 33vw, 320px"
                           draggable={false}
                           className="object-cover"
                         />

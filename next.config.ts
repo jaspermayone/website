@@ -307,7 +307,12 @@ const nextConfig = {
         hostname: "jasper.cv",
       },
     ],
-    minimumCacheTTL: 60,
+    // Remote images change rarely. Keep optimized variants for 31 days.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+    // Gallery sources stop at 1600 pixels. Larger variants add cache use
+    // with no added source detail.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600],
+    qualities: [60, 75],
   },
   env: {
     APP_VERSION: pkg.version,
