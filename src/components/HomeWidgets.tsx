@@ -1,60 +1,39 @@
 // components/HomeWidgets.tsx
+import LocationCard from "@/components/widgets/LocationCard";
 import MusicWidget from "@/components/widgets/MusicWidget";
-import Widget, { widgetCard } from "@/components/widgets/Widget";
+import { widgetCard } from "@/components/widgets/Widget";
 import {
+  batterySentence,
   getLocation,
   getVisitor,
   locationFacts,
+  locationSentence,
   lowBattery,
 } from "@/lib/location";
 import { getNowPlaying } from "@/lib/spotify";
 import { currentTime } from "@/lib/time-ago";
 import { headers } from "next/headers";
 import { Suspense } from "react";
-import { LuMapPin } from "react-icons/lu";
 
 /** Where I am and how far that is from the visitor, with a small map. */
 async function LocationWidget() {
   const location = await getLocation().catch(() => null);
   if (!location) return null;
-  const { where, near } = locationFacts(location, getVisitor(await headers()));
+  const visitor = getVisitor(await headers());
+  const { where, near } = locationFacts(location, visitor);
   const battery = lowBattery(location);
   const detail = [near, battery !== null && `Phone at ${battery}%`]
     .filter(Boolean)
     .join(" · ");
 
   return (
-    <Widget
-      picture={
-        process.env.MAPBOX_TOKEN ? (
-          <picture>
-            <source
-              media="(prefers-color-scheme: dark)"
-              srcSet="/api/location/map?size=thumb&theme=dark"
-            />
-            {/* The route sends the Mapbox image, which next/image cannot
-                size. */}
-            <img
-              src="/api/location/map?size=thumb"
-              alt={`A map of the area around ${location.place}`}
-              width={160}
-              height={160}
-              className="size-full object-cover"
-            />
-          </picture>
-        ) : (
-          <LuMapPin size={22} aria-hidden />
-        )
-      }
-      label={
-        <>
-          <span className="size-1.5 rounded-full bg-[#4c6b57] dark:bg-[#a8d0b8]" />
-          Right now
-        </>
-      }
-      title={where}
+    <LocationCard
+      place={location.place}
+      where={where}
       detail={detail}
-      noSnippet
+      sentence={locationSentence(location, visitor)}
+      battery={batterySentence(location)}
+      hasMap={Boolean(process.env.MAPBOX_TOKEN)}
     />
   );
 }

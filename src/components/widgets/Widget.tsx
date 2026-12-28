@@ -1,5 +1,6 @@
 // components/widgets/Widget.tsx
 import { muted, rule } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
 export const widgetCard = `flex items-center gap-3 rounded-lg border p-2 ${rule}`;
 const art =
@@ -12,6 +13,9 @@ export default function Widget({
   title,
   detail,
   noSnippet,
+  wrap,
+  className,
+  children,
 }: {
   picture: React.ReactNode;
   label: React.ReactNode;
@@ -19,9 +23,15 @@ export default function Widget({
   detail?: React.ReactNode;
   // Keep the text out of search result snippets (the live location).
   noSnippet?: boolean;
+  // Show long text on more lines and do not cut it off.
+  wrap?: boolean;
+  className?: string;
+  // More content that is not in the card itself, such as a popup.
+  children?: React.ReactNode;
 }) {
+  const line = wrap ? "text-pretty wrap-break-word" : "truncate";
   return (
-    <li className={widgetCard}>
+    <li className={cn(widgetCard, className)}>
       {/* Google reads data-nosnippet only on a div, a span or a section. */}
       <div className="contents" data-nosnippet={noSnippet ? "" : undefined}>
         <div className={art}>{picture}</div>
@@ -29,11 +39,12 @@ export default function Widget({
           <span className={`flex items-center gap-1.5 text-xs ${muted}`}>
             {label}
           </span>
-          <span className="truncate text-lg leading-snug">{title}</span>
+          <span className={`text-lg leading-snug ${line}`}>{title}</span>
           {detail && (
-            <span className={`truncate text-sm ${muted}`}>{detail}</span>
+            <span className={`text-sm ${line} ${muted}`}>{detail}</span>
           )}
         </div>
+        {children}
       </div>
     </li>
   );
