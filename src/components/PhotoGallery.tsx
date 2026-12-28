@@ -149,6 +149,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
               src={photo.image}
               alt={altText(photo, index, photos.length)}
               placeholder="blur"
+              quality={60}
               priority={index < 4}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1184px) 33vw, (max-width: 1536px) 374px, 280px"
               className="h-auto w-full rounded-lg"
@@ -215,6 +216,7 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
               src={current.image}
               alt={altText(current, open, photos.length)}
               placeholder="blur"
+              quality={75}
               sizes="100vw"
               className="pointer-events-auto h-auto max-h-[calc(100dvh-8rem)] w-auto max-w-full cursor-default rounded-lg object-contain"
               style={{ viewTransitionName: "photo" }}
