@@ -251,8 +251,10 @@ a {
   }
 }
 
-/* The page behind the photo viewer of /photos does not scroll. */
-:root:has(dialog.photo-viewer[open]) {
+/* The page behind the photo viewer of /photos and behind the location popup
+   does not scroll. */
+:root:has(dialog.photo-viewer[open]),
+:root:has(dialog.location-dialog[open]) {
   overflow: hidden;
 }
 

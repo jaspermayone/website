@@ -4,7 +4,7 @@
 import Widget from "@/components/widgets/Widget";
 import { link, muted, sectionTitle } from "@/lib/styles";
 import { Link } from "next-view-transitions";
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { LuMapPin, LuX } from "react-icons/lu";
 
 /** The map image, light or dark. The route sends an image of a fixed size,
@@ -14,11 +14,14 @@ function LocationMap({
   place,
   width,
   height,
+  onMissing,
 }: {
   size: "thumb" | "large";
   place: string;
   width: number;
   height: number;
+  // The route sends an image 1 pixel high when it has no map.
+  onMissing?: () => void;
 }) {
   const src = `/api/location/map?size=${size}`;
   return (
@@ -35,6 +38,10 @@ function LocationMap({
         width={width}
         height={height}
         loading={size === "large" ? "lazy" : undefined}
+        onLoad={(event) => {
+          if (event.currentTarget.naturalHeight <= 1) onMissing?.();
+        }}
+        onError={onMissing}
         className="size-full object-cover"
       />
     </picture>
@@ -62,6 +69,8 @@ export default function LocationCard({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const [mapMissing, setMapMissing] = useState(false);
+  const showMap = hasMap && !mapMissing;
 
   // Safari has no closedby, so there a click on the backdrop closes the popup
   // here. The press must start outside too, because a text selection can end
@@ -148,15 +157,21 @@ export default function LocationCard({
             <LuX size={20} aria-hidden />
           </button>
         </div>
-        {hasMap && (
+        {showMap && (
           <div className="mt-3 aspect-3/2 overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800">
-            <LocationMap size="large" place={place} width={600} height={400} />
+            <LocationMap
+              size="large"
+              place={place}
+              width={600}
+              height={400}
+              onMissing={() => setMapMissing(true)}
+            />
           </div>
         )}
         <p className="mt-4 text-pretty">{sentence}</p>
         {battery && <p className="mt-2 text-pretty">{battery}</p>}
         <p className={`mt-3 text-sm ${muted}`}>
-          The map only shows the general area.{" "}
+          {showMap && "The map only shows the general area. "}
           <Link href="/contact" className={link}>
             Get in touch
           </Link>
