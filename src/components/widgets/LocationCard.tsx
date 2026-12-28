@@ -14,16 +14,20 @@ function LocationMap({
   place,
   width,
   height,
+  retry = 0,
   onMissing,
 }: {
   size: "thumb" | "large";
   place: string;
   width: number;
   height: number;
+  // How many times this image failed. A new address makes the browser ask
+  // again, because it reuses an image that the page loaded before.
+  retry?: number;
   // The route sends an image 1 pixel high when it has no map.
   onMissing?: () => void;
 }) {
-  const src = `/api/location/map?size=${size}`;
+  const src = `/api/location/map?size=${size}${retry ? `&retry=${retry}` : ""}`;
   return (
     <picture>
       <source
@@ -70,6 +74,7 @@ export default function LocationCard({
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [mapMissing, setMapMissing] = useState(false);
+  const [failures, setFailures] = useState(0);
   const showMap = hasMap && !mapMissing;
 
   // Safari has no closedby, so there a click on the backdrop closes the popup
@@ -126,6 +131,8 @@ export default function LocationCard({
           type="button"
           aria-haspopup="dialog"
           onClick={() => {
+            // A map that failed before can work now, so try it again.
+            setMapMissing(false);
             if (!dialog.current?.open) dialog.current?.showModal();
           }}
           className="cursor-pointer text-left outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[#4c6b57] dark:focus-visible:after:outline-[#a8d0b8]"
@@ -164,7 +171,11 @@ export default function LocationCard({
               place={place}
               width={600}
               height={400}
-              onMissing={() => setMapMissing(true)}
+              retry={failures}
+              onMissing={() => {
+                setMapMissing(true);
+                setFailures((count) => count + 1);
+              }}
             />
           </div>
         )}
