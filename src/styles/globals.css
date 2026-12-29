@@ -21,6 +21,7 @@
    font-cute-notes is defined here. */
 @theme inline {
   --font-cute-notes: var(--font-cuteNotes), sans-serif;
+  --font-im-fell: var(--font-imFell), serif;
 }
 
 body {

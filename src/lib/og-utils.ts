@@ -22,6 +22,11 @@ export const getPageOGData = (path: string): OGImageData => {
       description:
         "Reach out for collaborations, projects, or just to say hello",
     },
+    "/card": {
+      title: "Card",
+      subtitle: "Jasper Mayone",
+      description: "My contact card, as a deck of ten tarot cards",
+    },
     "/photos": {
       title: "Photos",
       subtitle: "Photography by Jasper Mayone",
