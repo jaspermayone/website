@@ -1,5 +1,5 @@
 import FOOTER from "@/components/FOOTER";
-import TarotDeck from "@/components/TarotDeck";
+import ContactCard from "@/components/ContactCard";
 import { siteUrl, socialLinks } from "@/lib/defs";
 import { link, muted, rule, soft, titleLink } from "@/lib/styles";
 import { Metadata } from "next";
@@ -7,7 +7,8 @@ import { Link } from "next-view-transitions";
 
 export const metadata: Metadata = {
   title: "Card",
-  description: "Jasper Mayone's contact card, as a deck of ten tarot cards.",
+  description:
+    "Jasper Mayone's contact card: save my contact, or show the QR code.",
   alternates: {
     canonical: `${siteUrl}/card`,
   },
@@ -21,7 +22,7 @@ export default function Card() {
       <main className="flex flex-1 flex-col justify-center pb-8">
         <h1 className="sr-only">Jasper Mayone</h1>
         <div className="grid grid-cols-1 items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <TarotDeck>
+          <ContactCard>
             {/* A plain link: the .vcf file is not a page. */}
             <a
               href="/card/jasper-mayone.vcf"
@@ -29,12 +30,11 @@ export default function Card() {
             >
               Save my contact
             </a>
-          </TarotDeck>
+          </ContactCard>
 
           <section className="mx-auto flex w-full max-w-[22rem] flex-col gap-5 lg:mx-0 lg:max-w-[28rem]">
             <p className={`text-lg ${soft}`}>
-              Hi, I&apos;m Jasper. It was nice to meet you! There are ten of
-              these cards, one for each thing I can&apos;t stop talking about.
+              Hi, I&apos;m Jasper. It was nice to meet you!
             </p>
             <div className={`flex flex-col gap-1 border-t pt-4 ${rule}`}>
               <h2 className={`text-sm ${muted}`}>Elsewhere</h2>

@@ -30,18 +30,6 @@ const balgin = localFont({
   variable: "--font-balgin",
 });
 
-// The card titles on /card. No preload: the other pages do not use it.
-const imFell = localFont({
-  src: [
-    {
-      path: "../../public/fonts/IMFell/IMFellDoublePicaSC.woff2",
-      style: "normal",
-    },
-  ],
-  variable: "--font-imFell",
-  preload: false,
-});
-
 export function generateMetadata(): Metadata {
   const age = getAge();
   return {
@@ -388,7 +376,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cuteNotes.variable} ${balgin.variable} ${imFell.variable}`}
+      className={`${cuteNotes.variable} ${balgin.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -491,7 +479,7 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body
-        className={`${cuteNotes.variable} ${balgin.variable} ${imFell.variable} font-[family-name:var(--font-balgin),sans-serif]`}
+        className={`${cuteNotes.variable} ${balgin.variable} font-[family-name:var(--font-balgin),sans-serif]`}
       >
         <HCard />
         <ThemeProvider

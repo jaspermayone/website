@@ -182,14 +182,6 @@ export interface SlashPage {
   description: string;
 }
 
-export interface TarotCard {
-  numeral: string;
-  name: string;
-  // The file name of the art in /public/images/card, without ".svg".
-  image: string;
-  alt: string;
-}
-
 export interface PhotoExif {
   camera?: string;
   focalLength?: string;
