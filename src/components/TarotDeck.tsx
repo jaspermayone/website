@@ -43,7 +43,7 @@ export default function TarotDeck({
         tabIndex={-1}
         aria-label={turned ? "Show the card" : "Show my QR code"}
         onClick={() => setTurned(!turned)}
-        className="@container block aspect-[680/1080] w-[max(15rem,33svh)] max-w-full cursor-pointer perspective-[1200px] lg:w-full"
+        className="@container block aspect-[680/1080] w-[max(15rem,(100svh-12rem)*0.63)] max-w-full cursor-pointer perspective-[1200px]"
       >
         <span
           className={cn(
