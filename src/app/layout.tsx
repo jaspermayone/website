@@ -417,15 +417,15 @@ export default function RootLayout({
         <link
           rel="icon"
           type="image/png"
-          href="/favicon-96x96.png?v=3"
+          href="/favicon-96x96.png?v=4"
           sizes="96x96"
         />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
-        <link rel="shortcut icon" href="/favicon.ico?v=3" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+        <link rel="shortcut icon" href="/favicon.ico?v=4" />
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/apple-touch-icon.png?v=3"
+          href="/apple-touch-icon.png?v=4"
         />
 
         {/* IndieAuth - using Indiko for passkey-based authentication */}
