@@ -23,7 +23,6 @@ import {
   ProjectItem,
   RedirectItem,
   SlashPage,
-  TarotCard,
   Tool,
   YearGroup,
   domainType,
@@ -1440,7 +1439,7 @@ export const slashPages: SlashPage[] = [
   {
     slug: "card",
     name: "Card",
-    description: "My contact card, as a deck of ten tarot cards",
+    description: "My contact card",
   },
   {
     slug: "verify",
@@ -1466,70 +1465,5 @@ export const slashPages: SlashPage[] = [
     slug: "support-me",
     name: "Support Me",
     description: "Ways to support my work",
-  },
-];
-
-// The contact card deck on /card. The art has no text: the page sets the
-// numeral, the name and "Jasper Mayone" over it.
-export const tarotCards: TarotCard[] = [
-  {
-    numeral: "I",
-    name: "The Night Sky",
-    image: "the-night-sky",
-    alt: "A camera on a tripod under a great star",
-  },
-  {
-    numeral: "II",
-    name: "The Aerialist",
-    image: "the-aerialist",
-    alt: "An aerialist upside down in silks, with a halo",
-  },
-  {
-    numeral: "III",
-    name: "The Couch",
-    image: "the-couch",
-    alt: "A couch on wheels under a starry canopy, with two cats",
-  },
-  {
-    numeral: "IV",
-    name: "The Homelab",
-    image: "the-homelab",
-    alt: "Lightning strikes a server rack",
-  },
-  {
-    numeral: "V",
-    name: "The Phish",
-    image: "the-phish",
-    alt: "A hook hangs from the moon with a suspicious letter",
-  },
-  {
-    numeral: "VI",
-    name: "The Patch",
-    image: "the-patch",
-    alt: "An angel sounds a trumpet and patches rise",
-  },
-  {
-    numeral: "VII",
-    name: "The Stagehand",
-    image: "the-stagehand",
-    alt: "A stage magician in a headset behind a table",
-  },
-  {
-    numeral: "VIII",
-    name: "The Hackathon",
-    image: "the-hackathon",
-    alt: "The sun rises over a city and an open laptop",
-  },
-  {
-    numeral: "IX",
-    name: "The Green Line",
-    image: "the-green-line",
-    alt: "A trolley rides the top of a great wheel",
-  },
-  {
-    numeral: "X",
-    name: "The Quilt",
-    image: "the-quilt",
-    alt: "A quilt block inside a wreath",
   },
 ];
