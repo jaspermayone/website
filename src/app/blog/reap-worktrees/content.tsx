@@ -50,10 +50,10 @@ export default function ReapWorktreesContent({
         else. Git will stop you if you have uncommitted changes, but it says
         nothing about ignored files, so your <code>.env</code> goes away with
         the folder. The script compares the ignored files with the main checkout
-        (it skips things like <code>node_modules</code> that you can just build
-        again), and if the worktree has the only copy of something, it leaves
-        the worktree alone and tells me. It found eval results and some photos
-        like that.
+        (it skips logs, build output and things like <code>node_modules</code>),
+        and if the worktree has the only copy of something, it leaves the
+        worktree alone and tells me. It found eval results and some photos like
+        that.
       </p>
       <p>
         It also leaves a worktree alone if a process is running in it, if it is
@@ -99,8 +99,9 @@ export default function ReapWorktreesContent({
         somewhere else with <code>mv</code>, it decided the folder was deleted
         and broke the copy you moved. My submodule check also missed a commit if
         the parent repo already pointed at it, even when nobody had ever pushed
-        it. And it deleted whatever was in an ignored <code>tmp</code> folder
-        without telling you.
+        it. I went back and checked my 13, and all of theirs were pushed. And it
+        deleted whatever was in an ignored <code>tmp</code> folder without
+        telling you.
       </p>
       <p>
         It took three rounds until they stopped finding serious ones. Those are
