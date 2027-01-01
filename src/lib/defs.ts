@@ -1354,7 +1354,6 @@ export const posts: BlogPost[] = [
       "My laptop was full of finished Git worktrees, so I made an agent skill that works out which ones are safe to delete.",
     date: "2027-01-02",
     tags: ["git", "skills", "agents", "tools"],
-    draft: true,
   },
   {
     slug: "git-patches",

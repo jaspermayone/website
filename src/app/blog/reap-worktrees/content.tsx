@@ -74,8 +74,8 @@ export default function ReapWorktreesContent({
         because those 13 were almost half of the space. But a worktree keeps its
         own copy of each submodule&apos;s repo, so if you made a commit inside
         the submodule and never pushed it, <code>--force</code> can delete the
-        only copy of that commit. We added a check for that first. All 13 were
-        fine, and then they went too.
+        only copy of that commit. We added a check for that first. All 13 passed
+        it, and then they went too.
       </p>
 
       <ResultBlock
@@ -90,6 +90,23 @@ export default function ReapWorktreesContent({
           ["DISK", "70 GB free before, 117 GB after"],
         ]}
       />
+
+      <h2>Then I had it reviewed</h2>
+      <p>
+        Before I put this online I had four other models try to break the
+        script. I am really glad I did, because the version I had already run on
+        my own laptop had some bad holes in it. If you had moved a worktree
+        somewhere else with <code>mv</code>, it decided the folder was deleted
+        and broke the copy you moved. My submodule check also missed a commit if
+        the parent repo already pointed at it, even when nobody had ever pushed
+        it. And it deleted whatever was in an ignored <code>tmp</code> folder
+        without telling you.
+      </p>
+      <p>
+        It took three rounds until they stopped finding serious ones. Those are
+        all fixed and have tests now, and the new version leaves a lot more
+        worktrees for you to look at yourself, which I am fine with.
+      </p>
 
       <h2>The thing I learned</h2>
       <p>
