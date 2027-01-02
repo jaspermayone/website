@@ -1,6 +1,6 @@
 interface ResultBlockProps {
   label: string;
-  status: "FOUND" | "NOT_PUBLIC" | "UNREADABLE" | "MERGED";
+  status: "FOUND" | "NOT_PUBLIC" | "UNREADABLE" | "MERGED" | "REAPED";
   rows: [string, string][];
   feed?: boolean;
 }
@@ -25,7 +25,7 @@ const ResultBlock = (props: ResultBlockProps) => {
     );
   }
   const statusColor =
-    status === "FOUND" || status === "MERGED" ? "#56ba8e" : "#ed68ab";
+    status === "NOT_PUBLIC" || status === "UNREADABLE" ? "#ed68ab" : "#56ba8e";
   return (
     <div className="my-8 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-700">
       <div

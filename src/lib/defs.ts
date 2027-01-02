@@ -1348,6 +1348,14 @@ export const hostedServices: HostedService[] = [
 // a page at src/app/blog/<slug>/page.tsx and an entry in src/lib/blog-content.ts.
 export const posts: BlogPost[] = [
   {
+    slug: "reap-worktrees",
+    title: "404 worktrees found",
+    description:
+      "My laptop was full of finished Git worktrees, so I made an agent skill that works out which ones are safe to delete.",
+    date: "2027-01-02",
+    tags: ["git", "skills", "agents", "tools"],
+  },
+  {
     slug: "git-patches",
     title: "My first patches in Git",
     description:
